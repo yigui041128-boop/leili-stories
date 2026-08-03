@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🐻</text></svg>">
+<title>泪莉的小故事--画画</title>
+<style>
+  /* ============================================
+     CSS 变量 & 全局重置
+     ============================================ */
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f5f0e8;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #c7512e;
+    --accent-soft: #f2e0d6;
+    --border: #e5ddd0;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 10px;
+    --reading-width: 720px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --bg: #1a1814;
+    --surface: #221f1a;
+    --surface-alt: #2a2620;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #e0784a;
+    --accent-soft: #3a2820;
+    --border: #3a3428;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+  }
+
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    transition: background var(--transition), color var(--transition);
+    min-height: 100vh;
+  }
+
+  /* ============================================
+     顶部导航栏
+     ============================================ */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .topbar-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+
+  .btn-tab {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: inherit;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .btn-tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-tab:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+
+  /* ============================================
+     主体内容区
+     ============================================ */
+  .main {
+    max-width: var(--reading-width);
+    margin: 0 auto;
+    padding: 88px 32px 80px;
+  }
+
+  .content-section { display: none; }
+  .content-section.active { display: block; }
+
+  /* ============================================
+     封面区
+     ============================================ */
+  .hero {
+    text-align: center;
+    padding: 64px 0 48px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .hero .divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    margin: 28px auto;
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+
+  /* ============================================
+     内容排版
+     ============================================ */
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 56px 0 16px;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  h2:first-of-type { margin-top: 0; }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 40px 0 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  p {
+    margin: 0 0 1em;
+    text-indent: 2em;
+    text-align: justify;
+  }
+  p.no-indent { text-indent: 0; }
+
+  .scene-marker {
+    text-align: center;
+    margin: 48px 0 32px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+  .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
+
+  /* 章节分割线 */
+  .chapter-divider {
+    text-align: center; margin: 40px 0; color: var(--accent);
+    font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5;
+    user-select: none;
+  }
+
+  /* 可编辑标题 */
+  [contenteditable] {
+    border-bottom: 2px dashed transparent; border-radius: 4px;
+    padding: 2px 8px; outline: none; transition: border-color var(--transition);
+    cursor: text; display: inline-block;
+  }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--accent); }
+
+  /* 对话样式 */
+  .dialogue {
+    margin: 8px 0 8px 2em;
+    padding: 0;
+    text-indent: 0;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* 分析模块卡片 */
+  .insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 28px 0;
+    box-shadow: var(--shadow);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .insight-card .card-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .insight-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .insight-card li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.8;
+    transition: border-color var(--transition);
+  }
+  .insight-card li:last-child { border-bottom: none; }
+  .insight-card li::before {
+    content: '·';
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  .highlight-block {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 18px 24px;
+    margin: 28px 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+    text-indent: 0;
+  }
+  .highlight-block p { text-indent: 0; margin: 0; }
+
+  .big-quote {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 40px 20px;
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+  }
+  .big-quote::before { content: '「'; }
+  .big-quote::after { content: '」'; }
+
+  /* 标签胶囊 */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 24px;
+  }
+  .tag {
+    font-size: 0.78rem;
+    padding: 3px 12px;
+    border-radius: 16px;
+    background: var(--surface-alt);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    transition: all var(--transition);
+  }
+
+  /* 后记 */
+  .postscript {
+    margin-top: 64px;
+    padding: 32px 28px;
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+    transition: all var(--transition);
+  }
+  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; }
+  .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
+
+  .chapter-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  /* ============================================
+     响应式
+     ============================================ */
+  @media (max-width: 600px) {
+    html { font-size: 15px; }
+    .main { padding: 80px 18px 48px; }
+    .hero h1 { font-size: 1.8rem; }
+    .topbar { padding: 0 12px; }
+    .btn-tab { padding: 5px 12px; font-size: 0.78rem; }
+    .insight-card { padding: 16px 18px; }
+    .topbar-title { font-size: 0.9rem; }
+  }
+
+  @media print {
+    .topbar { position: static; }
+    .main { padding-top: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="topbar">
+  <span class="topbar-title" id="topbar-book">📖 泪莉的小故事</span>
+  <div class="topbar-actions">
+    <button class="btn-tab active" data-tab="novel" onclick="switchTab('novel')">轻小说</button>
+    <button class="btn-tab" data-tab="analysis" onclick="switchTab('analysis')">思绪分析</button>
+    <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换主题">🌓</button>
+  </div>
+</nav>
+
+<!-- 主体 -->
+<main class="main">
+
+  <!-- ====== 轻小说 ====== -->
+  <section class="content-section active" id="tab-novel">
+
+    <div class="hero">
+      <span class="hero-tag">Light Novel · 第一章</span>
+      <h1 id="ch-title" contenteditable="true">卡密的幻影</h1>
+      <p class="subtitle" id="book-subtitle" contenteditable="true">泪莉的小故事</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="scene-marker">【1】</div>
+
+    <p>十一月末的风从窗缝里挤进来，带着北方城市特有的干冷。暖气片的咣当声隔一会儿就响一下，像有人在墙壁深处敲打某种缓慢的节拍器。</p>
+
+    <p>我盘腿坐在宿舍椅上，把腿缩进 oversized 的毛衣里——这件灰蓝色毛衣是去年冬天在淘宝随便买的，洗了三次之后变得松松垮垮，但意外地舒服。桌上摊着一杯凉掉的速溶可可，杯壁内侧结了一圈浅褐色的渍。数位板的指示灯亮着，荧荧的白光映在手背上，把指节的轮廓衬得有些薄。</p>
+
+    <p>屏幕上是一个银发红瞳的少女剑士。柚子上周发来的 OC 设定——"随便画就好！"她发了一长串感叹号，附带一个疯狂点头的柴犬表情包。我答应的时候也很轻松。结果画到现在，推翻重来了四次。</p>
+
+    <p>我放下笔，活动了一下僵硬的肩膀。关节发出轻微的咔哒声，像冬天干燥的树枝被踩断。</p>
+
+    <p>桌角堆着几本高中的速写本。搬家的时候本来打算扔掉的，但最后还是一本不落地塞进了行李箱。纸页已经泛黄，边角卷起毛边，封面上的咖啡渍是三年前某个熬夜临摹的凌晨留下的——那时候我觉得咖啡是画手的标配，其实根本不喜欢喝，每次都搁三块方糖。</p>
+
+    <p>我随手翻开一本。</p>
+
+    <p>然后被暴击了。</p>
+
+    <p>画的是一个水手服角色，脖子歪得像是落枕，眼睛一只大一只小，手藏在背后——因为我根本不会画手。人物的背景是一片莫名其妙的星星，大概是觉得"空白太单调了随便加点什么吧"。</p>
+
+    <p>可是我记得，画完这张的那个晚上，我把速写本举到台灯底下，从各个角度欣赏了至少二十分钟。然后在 QQ 空间发了一条动态："今晚摸了个鱼。"配图是这张画。</p>
+
+    <p>底下有三条评论。一条是"哇好看！"，一条是"这是什么番的角色？"，一条是同桌发的"你是不是觉得自己画得很好"。</p>
+
+    <p>我当时回复她："对啊，我画得不好吗？"</p>
+
+    <p>我是认真的。不是嘴硬，不是逞强。我是真的觉得自己画得挺好的。</p>
+
+    <p>我合上速写本，盯着封面上那个咖啡渍看了很久。窗外有电动车经过，警报器响了几声，又归于沉寂。</p>
+
+    <p>那时候的自信到底是从哪来的呢？</p>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>高二那年第一次遇见她，是十二月中旬的一个周六。</p>
+
+    <p>商场门口的圣诞树已经立起来了，挂了一堆廉价的金色球球和假雪花。门口音响循环播放着变调的《Last Christmas》，保安大叔裹着军大衣在旁边跺脚取暖。我缩着脖子推开玻璃门，暖气和人群的嘈杂声扑面而来，眼镜片上立刻蒙了一层白雾。</p>
+
+    <p>"快快快，太鼓！"同学拽着我的袖子往负一楼跑。她叫鱼鱼鱼，是我高中唯一一个会在周末约我出门的人。主要是因为她也是死宅——她追新番比我勤快，我画画比她勤快，我们之间的友情基本上建立在"互相给对方看自己搞出来的东西然后商业互吹"的基础上。</p>
+
+    <p>电玩城在负一楼，太鼓达人的鼓声在一楼就能听到。那天人不多——可能是太冷了，12月的北方，没人愿意出门。我打完一轮太鼓，震得手臂发麻，心率飙到一百四。鱼鱼鱼去买奶茶了，我一个人在电玩城里溜达。</p>
+
+    <p>然后我看到了那个姐姐。</p>
+
+    <p>她坐在角落的长椅上，那里是电玩城里唯一安静一点的角落——旁边的抓娃娃机坏了，屏幕黑着，贴了一张"维修中"的纸。她低着头，右手拿着触控笔，在手机屏幕上飞快地滑动。左手捧着一杯奶茶——和我后来买的那杯是同一家店，热的，加了珍珠。</p>
+
+    <p>她穿着一件卡其色的牛角扣大衣，围着一条深绿色的格子围巾，围巾的一头垂下来，差点蹭到手机屏幕。马尾扎得不高不低，有几缕碎发从耳后滑出来，被手机的背光照得微微发亮。</p>
+
+    <p>手机屏幕上是一张正在上色的画。二次元少女，银白色的长发，发梢带着浅蓝的渐变。那双眼睛已经接近完成了——瞳孔深处有光，不是简单的高光圆点，而是一层一层叠上去的、细密得近乎偏执的笔触。</p>
+
+    <p>我站在三米外，假装在看旁边的太鼓机台，余光却死死锁在那个屏幕上。</p>
+
+    <p>怎么做到的？在手机上？用那种几十块钱的触控笔？</p>
+
+    <p>"泪莉，你在看什么？"鱼鱼鱼端着两杯奶茶回来了，顺着我的视线望过去。</p>
+
+    <p>我接过奶茶，没说话。热可可的温度从纸杯壁透出来，烫得指尖有点疼，但我没松手。</p>
+
+    <p>那个姐姐似乎感觉到有人在看，微微抬了一下头。她的目光和我对上了一秒——然后她笑了笑。</p>
+
+    <p>不是那种"你瞅啥"的表情。是那种"你也画吗？"的了然。</p>
+
+    <p>我赶紧低头猛吸奶茶，差点被珍珠呛到。</p>
+
+    <p>她旁边坐着一个人。一个戴黑框眼镜的男生，同样围着围巾——浅灰色的，和她那条像是情侣款。他举着 Switch 在打怪物猎人，屏幕上的龙喷出巨大的火球。他小声嘟囔了一句："这个素材又没出。"</p>
+
+    <p>姐姐头也没抬："你太非了。"</p>
+
+    <p>"你欧你去打。"</p>
+
+    <p>"我在画画。"</p>
+
+    <p>"你画了三个小时了，手不冷吗？"</p>
+
+    <p>"奶茶暖的，不冷。"</p>
+
+    <p>一段平淡到没有任何戏剧性的对话。但我站在那里，捧着同样的热可可，突然觉得手里的奶茶变得特别重。</p>
+
+    <p>不是因为羡慕他们有对象。是因为——</p>
+
+    <p>他们并肩坐在那个角落里，两个人都穿着厚厚的外套，围着同款的围巾。一个在画画，一个在打游戏。不用刻意聊天，也不用刻意沉默。就是那么自然地，各自做着各自的事，却又确确实实地——在同一个世界里。</p>
+
+    <p>鱼鱼鱼拽了拽我的袖子："走啦，去打太鼓。"</p>
+
+    <p>"……哦。"</p>
+
+    <p>我走了两步，又回头看了一眼。姐姐已经把手机亮度调高了一些，屏幕上的少女正在一点一点地拥有灵魂。她男朋友——或者是老公？反正就是那个人——把 Switch 往她那边偏了偏，给她看屏幕上什么东西。她瞥了一眼，笑了一下。</p>
+
+    <p>那个笑容被电玩城的霓虹灯染成了浅紫色。</p>
+
+    <p>我当时脑子里只有一个词。</p>
+
+    <p>卡密。</p>
+
+    <p>走出商场的时候天已经黑了。风比来的时候更冷了，刮在脸上像细小的刀片。我把围巾往上拉了拉，遮住下巴。嘴里呼出的白气融进夜色里，一下子就散了。</p>
+
+    <p>鱼鱼鱼在旁边一边走一边拆太鼓的臂套："我跟你说，这玩意儿戴久了真的好重，我胳膊都要断了。"</p>
+
+    <p>"……我也想成为那样的人。"</p>
+
+    <p>"哈？"</p>
+
+    <p>"没什么。"</p>
+
+    <p>我踢了一脚路边的石子。石子滚了两下，停在结了薄冰的水洼边上。</p>
+
+    <p>后来我用攒了三个月的零花钱买了一个一百多块的触控笔，在手机上下载了那个绘画软件——我记得叫 SketchBook。我画了三天。三天。然后我发现指绘这件事的难度和我以为的之间隔着大概一条银河系。我的手指像一头喝醉的熊在屏幕上不受控制地划拉。线条全是锯齿状的。上色？根本不存在的。我能把线条画出来就已经是对这个世界最大的善意了。</p>
+
+    <p>我把触控笔扔进抽屉里，此后再也没有拿出来过。偶尔拉开抽屉找别的东西时，它会骨碌碌滚到角落，然后我又把它推回去。</p>
+
+    <p>但对那个姐姐的憧憬，像一小块碎玻璃，嵌在心里的某个角落。平时不会想起，但每当我看到别人画得好的作品——或者每当我打出一个漂亮的全连——那一小块玻璃就会轻轻地硌你一下。</p>
+
+    <p>她还在画画吗？他们后来怎么样了？她知不知道，在某个十二月的下午，她莫名其妙地成为了一个陌生高中生的神？</p>
+
+    <div class="chapter-divider">· · · ✏ · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>高中时候的我，用鱼鱼鱼的话说，"有一种盲目自信到了令人敬佩的地步"。</p>
+
+    <p>起因是有一次，我把自己画的一张同人图贴在了 QQ 空间。一个平时关系还不错的同学在底下评论："手是不是画得有点小？"</p>
+
+    <p>我秒回："你不懂，这是透视。"</p>
+
+    <p>——其实根本不是什么透视。是我画手画到一半崩了，又不想重画，胡乱改小了一点。</p>
+
+    <p>但我真的不觉得它在撒谎。那是一种很奇妙的状态：理智上你知道自己可能画得有问题，但感情上你百分之百相信这是"风格选择"而非"能力不足"。就像一个还没学过游泳的小孩，站在岸边看到别人在水里游，觉得"这有什么难的，我跳下去也会"。</p>
+
+    <p>然后你跳下去了。然后你呛水了。然后你一边呛水一边还在想"这水的问题吧"。</p>
+
+    <p>鱼鱼鱼是唯一一个敢当面说我画得不好的人。她的方式是——</p>
+
+    <p>"哎，你画这个人是不是刚从车祸现场爬出来的？"</p>
+
+    <p>"滚。"</p>
+
+    <p>但她从来不是恶意的。我画得认真的时候，她会趴在旁边看，下巴搁在胳膊上，小声嘟囔"其实你的线条比之前顺了"。然后我还没来得及感动，她又补一句"不过顺得跟面条似的，一点力度都没有"。</p>
+
+    <p>她就是这样的人。鱼鱼鱼。年级前十的学霸但背番剧播出时间比背课文还熟练。头发总是随便扎一个丸子，但扎得特别好看——那种"我随便弄的"但其实是天分的好看。我们之间的友情建立在打太鼓、追新番、互相吐槽对方的画画成绩、她吐槽我的考试成绩、我吐槽她为什么什么都会的基础上。</p>
+
+    <p>高二那年冬天特别冷。我记得下了好几场雪，学校的台阶被踩得溜光水滑，每天早上都有好几个人摔倒。我和鱼鱼鱼会互相拽着对方的围巾保持平衡，远远看去像两只笨拙的企鹅。</p>
+
+    <p>有一天晚自习后，我没有直接回宿舍。我留在教室里，把速写本摊开，耳机里放着某部番的 OST——大概是那种很好听的弦乐，但现在完全想不起名字了。暖气已经关了，教室里安静得能听到窗外雪花落在树枝上的声音。很轻，像有人在很远的地方用手指轻叩桌面。</p>
+
+    <p>我对着手机上一张图临摹。好像是一个动漫角色的背影，站在夕阳的逆光里，头发被晚风吹散。那张原图的构图极其复杂，光是头发丝就够我研究半个小时的。</p>
+
+    <p>但我完全没有不耐烦。</p>
+
+    <p>我用自动铅笔一笔一笔地描。2B 的笔芯画在素描纸上，发出细小的沙沙声。画错了就用橡皮擦掉重来，手背蹭了一整片铅灰色。不知道画了多久，直到手机屏幕暗了——电量耗尽。</p>
+
+    <p>我一看时间。</p>
+
+    <p>凌晨一点二十四分。</p>
+
+    <p>教室里只有我一个人。走廊的声控灯已经灭了。雪停了，月亮从云层里出来了一小会儿。月光透过窗户照在黑板上，把没擦干净的粉笔字映得像某种古老文明的残迹。</p>
+
+    <p>我把速写本合上，把手揣在口袋里暖了好一会儿。手指冻得僵白，指节发红，但我还记得那种感觉——胸口里有一团小小的暖意。不是胃里，是在更偏上的位置。像刚喝了一口烫嘴的奶茶，热度从喉管慢慢往下走，每经过一个地方，那个地方就醒过来了。</p>
+
+    <p>走出校门的时候，门卫大叔看了我一眼："又忘了时间？"他认识我。这个点还在教室的只有两种人：复习到疯的高三生，和画到疯的高二生。我是后者里面唯一的一个。大叔姓王，五十多岁，喜欢听郭德纲的相声，每天晚上十二点开始在值班室放。他放相声的时候就是我该收拾东西的信号——但那天不知道为什么他没放。可能也忘了。</p>
+
+    <p>"王叔，今天没相声？"</p>
+
+    <p>"收音机坏了。"他叹了口气，把自己手里的热水袋往袖子里塞了塞。"快回去吧，外头零下十五度。"</p>
+
+    <p>我缩着脖子跑向宿舍楼，围巾的尾巴在身后飘起来。嘴里呼出的白气一团一团的，像某种有生命的实体。</p>
+
+    <p>那时候我觉得，只要一直画下去，总有一天我会变得特别厉害。</p>
+
+    <p>不。不是"总有一天"。是"很快"。</p>
+
+    <p>我不知道这种自信是哪来的。但它真实存在过，就像那个夜晚的月亮一样真实。</p>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>初二那年暑假，我妈终于兑现了那个从小学二年级就开始画的饼——给我报了画画班。</p>
+
+    <p>关于这个画画班，有一个前情提要：小学二年级的时候，我上课画画被老师抓了。我妈被请到了学校，但她的反应和别的家长不太一样。她没有骂我。她拿着那张被没收的画——画的是课本上的一幅插图，我把它改成了一个穿裙子的小人——看了很久，然后说："画得挺好看啊。"第二周她就带我去报画画班。</p>
+
+    <p>然后我们被骗了。</p>
+
+    <p>"画画班"设在某个小区的一楼门面房里，门口的招牌写着"某某艺术培训中心"，玻璃门上贴满了奖状和获奖照片。我妈交了钱，我说"不是画画吗"，老师微笑地看着我，递过来一支毛笔。</p>
+
+    <p>于是我在那里写了两年半的毛笔字。</p>
+
+    <p>直到六年级才零零碎碎地学了一学期画画。然后到了初二暑假，我妈终于又找到了一个靠谱的画画班——这次是真的。画室里全是画架和石膏像，进门就能闻到松节油和铅灰混合的气味。我第一次去的时候打了三个喷嚏。</p>
+
+    <p>老师说画素描，从几何体开始。正方体、球、圆锥。画了好几个星期的石膏块之后，终于可以画静物了——苹果、罐子、褶皱的布。</p>
+
+    <p>我在画室里算画得好的。老师有时候会把我的画贴在墙上，说"大家看看这个，明暗过渡处理得不错"。</p>
+
+    <p>只有一个人的画比我贴得更多。</p>
+
+    <p>我只知道他叫学长——画室里大家都这么叫他。画龄比我长五年，从小学三年级开始学素描，基本功扎实得像一台人体打印机。我画一个苹果需要反复修改两个小时，他画一个苹果只需要四十分钟，而且那个苹果就真的像一个苹果——不是"静物台上的苹果"，是"你伸手就能拿起来咬一口的苹果"。</p>
+
+    <p>但他不是那种"天才就算了还特别拽"的类型。他是那种——安静的。</p>
+
+    <p>安静到什么程度呢？整个暑假，我听到他说话不超过二十句。大部分时候是"嗯"、"好"、"谢谢"。他画画的时候几乎不动，只有手腕在动。背影对着一块画板，像一棵树长在了椅子上。</p>
+
+    <p>画室在一栋老建筑的二楼。窗户很大，是那种能推开的木框窗，窗框的绿漆已经斑驳。夏天的时候窗户大开，梧桐树的影子投在画纸上，摇摇晃晃的，像在用水墨画影子。有时候蝉鸣太吵了，老师会走过去把窗户关一半。学长坐在靠窗的位置，阳光透过梧桐叶洒在他画板上，落了一桌子晃动的光斑。</p>
+
+    <p>有一次我偷偷走到他身后看他画画。他在画一个石膏头像——大卫。那个石膏像摆在那里好几天了，我还没敢尝试。他的纸上，大卫的卷发已经有模有样了，每一缕发丝的明暗都区分得清清楚楚。</p>
+
+    <p>我看了好一会儿，什么都没说。他也没回头，不知道有没有发现我在。</p>
+
+    <p>下课的时候，他突然开口了。</p>
+
+    <p>"你画的那个苹果，暗部的反光有点太多了。把这里——"他指了指画纸上苹果底部的位置，"——再压暗一点会更好。"</p>
+
+    <p>我愣住了。不是因为他说得对——是因为他注意到了。这个安静到几乎不存在的人，居然看了我的画。</p>
+
+    <p>"……哦，好。"我说。</p>
+
+    <p>他点了点头，然后就走了。梧桐树影在空椅子上晃了晃。</p>
+
+    <p>后来我在网上看到过他的作品。他现在已经是真的大佬了。接商稿的那种，画风偏韩系写实，每一张发出来都有几万转赞评。我翻过他的微博，从最近的作品一直往下翻——翻到他初中时期的，发现他进步的速度像坐火箭，每一年都是一次质变。</p>
+
+    <p>他又有天赋又努力。特别恐怖。是我见过的最厉害的人。</p>
+
+    <p>不过他的画风我不是很感冒。</p>
+
+    <p>这句话我对自己说了很多遍。到现在我也分不清，是真的不喜欢他的画风，还是需要找这样一个理由，让自己觉得"没关系的，他厉害是因为他画那种风格，我不画那种风格所以没事的"。</p>
+
+    <p>太狡猾了啊，十四岁的我。</p>
+
+    <p>去年冬天我路过那栋老建筑——它在一片旧城区改造中被拆了一半，只剩二楼的半边墙还立着，露出里面褪色的墙纸。梧桐树还在，光秃秃的枝丫伸向灰蒙蒙的天空。风大的时候，整棵树都在晃。</p>
+
+    <p>我站在街对面看了一会儿。没有走过去。</p>
+
+    <div class="chapter-divider">· · · ✏ · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>大一的秋天，我第一次认真开始画画。</p>
+
+    <p>不是高中那种"想画就画"。是每天画。雷打不动地画。</p>
+
+    <p>起因是在微博上刷到一个"100天速写挑战"的tag。我想了想，自己画了好几年二次元，从来没有给任何一张画上过色——线稿，全是线稿，甚至连勾线都嫌麻烦。但不知道为什么，我一直笃定自己"肯定做得到"。那种迷之自信从高中一路延续到了大学。</p>
+
+    <p>"试试吧。"我对自己说。</p>
+
+    <p>反正大学的课排得不密，大一又住六人间，舍友们都挺好相处的——除了空调温度永远在打架。我的床位靠窗，窗帘是学校统一配的那种蓝白格子的，洗了两次之后缩水了，露出窗台下面一小截暖气片。我买了一个二手数位板——Wacom最便宜的入门款，花了三百块从学姐那里收的，上面还有几道浅浅的划痕。学姐说划痕不影响使用，我相信了。确实不影响。</p>
+
+    <p>从十月开始，每天晚上画一张。</p>
+
+    <p>大一的秋天特别美。学校里的银杏大道铺了满地的金黄，踩上去是软的，声音像踩在很薄的饼干上。有时候下午没课，我会抱着速写本坐在银杏树下的长椅上，画路过的人。不是写生——我不太会写生——就是画一些零零碎碎的手、衣褶、头发。风大的时候银杏叶会落我一头，笔下的线条也跟着歪了一下。</p>
+
+    <p>但我画得很开心。那种开心和高中画画的感觉不太一样——高中的开心来自"我画得真好看"的错觉，大一的开心来自"我今天又画了一张"的踏实感。一个是泡沫，一个是积木。泡沫好看但没有重量。积木很慢但你知道它在堆高。</p>
+
+    <p>画到第四十张的时候，我的线条开始顺了。不是那种"好看"的顺——是笔知道该往哪个方向走的顺。画到第八十张的时候，我能画出大体正确的人体比例了。偶尔画错，但至少知道错在哪里。</p>
+
+    <p>画到第一百张的时候——</p>
+
+    <p>那天是十二月三十一号。跨年夜。</p>
+
+    <p>舍友们都出去玩了，有的去解放碑倒数——我们学校在重庆——有的去看电影。我一个人在宿舍里，暖气片烫得能烤肉。外面有人放烟花，不是正规的那种，是学校旁边小摊上卖的仙女棒，在夜空中划出一道一道银白色的弧线。</p>
+
+    <p>我画完了第一百张。</p>
+
+    <p>画的是什么呢？好像就是一个普通的站姿角色。没什么特别的构图，没什么特别的技法。但线条是干净的。人体比例是对的。衣褶的方向是合理的。</p>
+
+    <p>我把它发到了那个挑战的超话里。底下多了十几条评论——比高中 QQ 空间的三条多了好几倍。有人说"第100天恭喜！"，有人说"进步好明显"，还有人问"你用的什么数位板"。</p>
+
+    <p>我把数位板的线拔了，整个人瘫在椅子上。窗外仙女棒的火花还在闪。暖气片咣当咣当响。</p>
+
+    <p>"我做到了。"我想。</p>
+
+    <p>然后我去食堂买了一杯热豆浆——跨年夜食堂居然还开着，大妈给我多加了一勺糖——端着豆浆在银杏大道上走了两个来回。银杏叶已经落光了，树枝光秃秃的，路灯的光穿过树枝洒在地面上，影子像某种破碎的蕾丝。</p>
+
+    <p>我以为这就是开始。我以为从第一百张开始，后面的路会越走越宽。</p>
+
+    <p>那是大一。</p>
+
+    <p>那是进步最快的一年。</p>
+
+    <p>也是最后一年。</p>
+
+    <p>后来，我把那一百张速写翻出来重新看了一遍。在分手之后。在大二的冬天。</p>
+
+    <p>……给我丑哭了。</p>
+
+    <p>真丑啊。人体僵得像木头人。透视全凭感觉——而且是错误的感觉。所谓"好看的线条"不过是抖得比较均匀的抖线。每一张都想当然，每一张都没有真正理解结构。</p>
+
+    <p>我把那叠画纸翻了一遍又一遍。宿舍里没有别人——舍友们去上课了，窗帘拉着，光线很暗。只有暖气片在响，声音忽远忽近，像在提醒我"至少这房间是暖的"。但我觉得冷。是从指尖开始的那种冷。</p>
+
+    <p>那些我以为自己在进步的瞬间——到底是真的进步了，还是自己在骗自己？</p>
+
+    <p>那两年后的我，会不会也在骂现在的我？</p>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>大二那年秋天，我遇到了一个人。</p>
+
+    <p>我们是在学校的动漫社认识的。社团迎新会上，他坐在最后一排——不是那种刻意的"角落里独自一人"，他就是单纯地去晚了，只剩下后排的位置。社长在台上讲本学期活动计划，他在台下举着一本《电锯人》的漫画，用膝盖夹着一杯柠檬水。</p>
+
+    <p>其实我应该注意不到他的。但迎新会结束之后自由活动，我注意到他溜达到了社团活动室的展示墙前面。那面墙上贴着社团前辈们的作品——有板绘、有水彩、有马克笔手绘，还有一张我的。是暑假画的一张原创角色，勉强算是我为数不多的上色作品之一。</p>
+
+    <p>"这张好看。"他指着我的画说。</p>
+
+    <p>"是我画的。"我说。</p>
+
+    <p>他愣了一下，看了看画，又看了看我。然后他说了一句让我记到现在的话——</p>
+
+    <p>"那你画的时候，眼睛里应该住着很温柔的人吧。"</p>
+
+    <p>我当时差点把嘴里的水喷出来。因为这句话真的太羞耻了。但同时——也是真的很受用。</p>
+
+    <p>怎么形容他呢？他是一个很普通的人。不是某种贬义的"普通"——是那种让人舒服的普通。个子比我高一些但不夸张，脸上总是带着一点笑，但不是那种灿烂得晃眼的笑，只是嘴角微微翘起来，像一只心满意足的猫。他穿衣服没有什么特别的风格，卫衣加热衷于在冬天穿短裤，理由是"反正有暖气"——虽然我觉得他只是在逞强。</p>
+
+    <p>他看书很杂，从轻小说到马尔克斯都会看。玩游戏很菜但是很认真——他会为了一只 BOSS 反复死上三十次，然后在第三十一次打赢的时候发一个"YES!"的表情包，精确到每一个感叹号的数量。他话不多，但说出来的话往往很奇怪——比如"为什么所有的云都长得像口袋"，又比如"你觉不觉得冬天的太阳闻起来像烤红薯"。</p>
+
+    <p>我们在一起，大概是社团第三次聚餐之后。</p>
+
+    <p>那天大家去吃了火锅。重庆的火锅，辣到脑浆子都在燃烧的那种。他坐在我对面，辣得眼泪鼻涕一起流，整张脸通红，但还在往锅里涮毛肚。我看他的样子实在太惨了，给他倒了一杯酸梅汤。他抬头看了我一眼，那种眼神很难形容——不像是在看一个"给他倒了杯饮料的人"，而像是被什么东西轻轻击中了一下。</p>
+
+    <p>散场之后，他走在我旁边。十一月的重庆特别湿冷，那种冷和北方的干冷完全不一样——冷是渗到骨头里的。火锅的热气很快就散掉了，夜晚的风吹过来，我打了个哆嗦。</p>
+
+    <p>他把外套脱下来递给我。里面只剩一件卫衣。</p>
+
+    <p>"你不冷吗？"</p>
+
+    <p>"冷。但我觉得给你比较好。"</p>
+
+    <p>我接过外套，穿上了。袖子太长，手指勉强伸出袖口。外套上有火锅的味道，还有一点洗衣液的清香。</p>
+
+    <p>两个月后我们在一起了。</p>
+
+    <p>他的手很暖。冬天的时候他会把我的手塞进他的外套口袋里，两个人挤在一起走路，连体婴儿一样，步伐对不上，经常互相绊。有一次在操场看星星——准确地说不是看星星，是晚自习后不想回宿舍，在操场走了三圈之后瘫在看台上发呆。天很冷，看台的水泥台阶冰得屁股疼。</p>
+
+    <p>"你觉得孤独和自由是一回事吗？"他突然问。</p>
+
+    <p>"哈？"</p>
+
+    <p>"就是——有人说，孤独是自由的代价。但也有人说，自由是孤独的补偿。那它们到底谁先谁后？"</p>
+
+    <p>他经常问这种没头没尾的问题。不是那种刻意的文艺——他是真的在认真思考这些。</p>
+
+    <p>我还没来得及回答，他又说："我觉得它们是同一样东西。像硬币的两面。你没办法把它们分开，只能选择翻不翻面。"</p>
+
+    <p>"……你是不是又看村上了。"</p>
+
+    <p>"没，今天刷微博看到的。"</p>
+
+    <p>"你能不能不要用这种看了村上的语气刷微博。"</p>
+
+    <p>他笑了。呼出的白气在夜色里散开。操场边上的路灯把他的侧脸照得轮廓分明。那一刻我觉得——这个人真好啊。</p>
+
+    <p>他不是那种毫无缺点的人。他有很多缺点。比如拖延症严重到令人发指，比如做饭能把厨房炸了，比如有时候会沉浸在自己的世界里，把别人晾一边也不自知。但他有一个我至今都很珍惜的品质——</p>
+
+    <p>他永远不会否定你。</p>
+
+    <p>即使是一件他完全不理解的事。他会先问"你为什么想这样做"，听完你的理由之后点点头，说"好"。</p>
+
+    <p>我给他看过我的画。他不懂二次元，也分不清"赛璐璐"和"伪厚涂"的区别。但他看着那些画的时候不是敷衍地扫一眼——他会认真看。看线条，看色彩，看构图。</p>
+
+    <p>"你画的眼睛，好像在看着什么东西。"他说。</p>
+
+    <p>"什么？"</p>
+
+    <p>"不知道。但你一直坚持画的话，说不定哪天就看到了。"</p>
+
+    <p>他是这样一个人。一个会把你不经意的话记很久的人。一个在你难过的时候不会说"别难过了"而是说"走，去吃冰粉"的人。一个你不确定他是不是"对的人"，但你和他在一起的时候，你是"对的自己"的人。</p>
+
+    <p>但我那时候不知道，两个好人在一起，不一定会有好的结局。</p>
+
+    <p>它不是那种轰轰烈烈地破碎的。没有争吵，没有狗血。就是慢慢地——齿轮开始对不上了。他开始兼职，我开始被专业课压得喘不过气。见面的时间越来越少。微信聊天从"今天看到一只猫好可爱"变成了"在忙吗""在忙""好的"。再到后来，连"好的"都没了。</p>
+
+    <p>不是谁的错。如果一定要说错，大概是我们的方向不一样了——就像两条一开始交错的线，交叉过后就各自往不同的方向延伸。没有人停下来。没有人知道怎么停下来。</p>
+
+    <p>分手那天，我记得是初冬。校门口那条路上的树已经掉光了叶子。我们站在路灯底下，影子被拉得很长很长，长得像是两个不相干的人。</p>
+
+    <p>沉默了很久。久到路灯都自动换成感应模式，暗了一下，又亮了。</p>
+
+    <p>"谢谢你。"他说。</p>
+
+    <p>"谢什么？"</p>
+
+    <p>"谢谢你让我觉得，原来我也可以是特别的。"</p>
+
+    <p>然后他走了。我看着他的背影慢慢变小，经过银杏大道的拐角，经过食堂门口那只流浪猫经常蹲的地方，经过那个我们第一次接吻的路灯。</p>
+
+    <p>那个路灯暗了一下。又亮了。</p>
+
+    <div class="chapter-divider">· · · ✏ · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>分手之后我做了什么呢？</p>
+
+    <p>什么都没做。</p>
+
+    <p>字面意义上的"什么都没做"。</p>
+
+    <p>那段时间我变得很轻。不是体重——是没有重量。每天上课，吃饭，回宿舍。手机上的绘画 App 就在主屏幕上，每天解锁手机能看到无数遍。但我的拇指会直接绕过那个图标，打开微博，打开 B 站，打开一切可以不用动脑的东西。</p>
+
+    <p>数位板就在桌上。线还插着。指示灯亮着。像一只等了我很久的眼睛。</p>
+
+    <p>"我今天画一下吧。"——说过很多次。然后每次躺到床上关了灯，翻了个身，背对着那个亮着的灯。</p>
+
+    <p>高中时候不是这样的。高中的我还觉得，只要伤心了就画画，压力大了就画画，画到凌晨一点，坐在空荡的教室里，手冻得发僵也要画。那时候画画是我的止痛药。不是因为我画得好。是因为画画的时候，我可以不用想任何别的事。</p>
+
+    <p>可现在连这个也失效了。</p>
+
+    <p>不是药的问题。是我的问题。我好像对所有东西——画画、游戏、新番、甜食、出门散步——都提不起兴趣了。不是刻意的抗拒。是一种更底层的、更安静的撤退。像一个房间，灯一盏一盏地灭了。你不知道是谁在关。也没有人去阻止。</p>
+
+    <p>冬天的白天特别短。下午四点半，天就暗下来了。我经常在傍晚从教学楼出来的时候恍惚一下——明明出门上课的时候天还亮着，出来就已经是夜晚了。就好像中间那段时间被谁偷走了。</p>
+
+    <p>有一天傍晚，我路过那栋画室老楼。或者说——路过它曾经在的地方。</p>
+
+    <p>拆迁工地的围挡围着，围挡上贴满了房产广告。透过缝隙看进去，只有一堆碎砖。梧桐树还在，但树干上绑了一圈安全绳。树上挂了一个小牌子，写着什么编号，被雨打湿了，上面的字糊掉了。</p>
+
+    <p>我站在围挡外面看了一会儿。手指尖冻得发白，我把手揣进口袋。口袋里什么也没有。没有纸巾，没有糖，没有暖宝宝，没有别人塞进去的什么东西。</p>
+
+    <p>风很大。吹得围挡上的铁皮咣咣响。梧桐树枝在头顶晃来晃去，像在说再见。</p>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>"你到底还喜欢画画吗？"</p>
+
+    <p>某个深夜——那种三四点钟的、安静到能听到自己血液流动声音的深夜——我终于问出来了。</p>
+
+    <p>宿舍里一片漆黑。暖气片停了，房间在慢慢变冷。舍友们都睡着了，有一个在磨牙，有一个翻了个身，床板吱呀响了一声。</p>
+
+    <p>我盯着天花板。天花板上的裂纹是一条很细的线，从灯座的位置往东南方向延伸。</p>
+
+    <p>"没那么喜欢了吧。"我想。</p>
+
+    <p>然后就哭了。</p>
+
+    <p>不是嚎啕大哭。是那种安静的眼泪——从眼角滑到枕头上，热了一下就凉了。枕头套是前几天刚换的，蓝白条纹，洗衣液的香味还没散干净。第一滴泪洇在上面，颜色变深了一小块。</p>
+
+    <p>我在为什么哭呢？</p>
+
+    <p>不是因为分手。那件事已经过去了，至少我以为过去了。不是因为画画丑——丑不丑的，早就习惯了。</p>
+
+    <p>我在哭的是——我不确定自己还是不是那个人。</p>
+
+    <p>那个在商场目瞪口呆地看着陌生姐姐画画的人。那个在空荡荡的教室里画到凌晨一点还觉得很快乐的人。那个画完一百天速写后在冬夜的银杏大道上走了一圈又一圈的人。</p>
+
+    <p>那个人是不是不在了？</p>
+
+    <p>取而代之的是这具身体：每天在被窝里刷手机，把绘画 App 挪到文件夹最深处，在最该画画的时间里发呆。然后在失眠的夜晚问自己"你到底还喜欢画画吗"——而答案轻飘飘地回来了，像一片落叶，落在地上没有声音。</p>
+
+    <p>"没那么喜欢了。"</p>
+
+    <p>我想起我妈说过的话——从幼儿园就喜欢涂涂画画。</p>
+
+    <p>我想起小学二年级上课被抓。</p>
+
+    <p>我想起被骗去写毛笔字哭了半天的自己。</p>
+
+    <p>我想起初二画室里的苹果、石膏、梧桐树影。</p>
+
+    <p>我想起大一的每个夜晚——银杏叶、热豆浆、烟花、数位板。</p>
+
+    <p>那么多年的记忆。如果这些都不叫喜欢，那什么才叫？</p>
+
+    <p>但如果真的喜欢，为什么我现在不想画？</p>
+
+    <div class="chapter-divider">· · · ✏ · · ·</div>
+
+    <div class="scene-marker">【9】</div>
+
+    <p>今年二月的一天——具体是二月七号还是八号我忘了——手机震了一下。</p>
+
+    <p>柚子发来的微信。</p>
+
+    <p>"在吗在吗！帮我把OC画一下嘛！求求了！"</p>
+
+    <p>后面跟了三个表情包——一个是跪地磕头，一个是疯狂眨眼，一个是撒娇打滚三连。附带了她的 OC 设定图——银发红瞳少女剑士，配套的人设文档写了整整三页。</p>
+
+    <p>我盯着那条消息看了大概五分钟。手指在键盘上敲了"最近有点"——删掉。"我不确定我还能"——删掉。"你找别人"——删掉。</p>
+
+    <p>最后我打了一个字。</p>
+
+    <p>"好。"</p>
+
+    <p>不是因为我想画。说实话，当时我一点都不想画。但那个"好"字发出去之后，我感觉到了一种奇怪的解脱——就好像有一个人在外面敲门。你不知道外面是谁。但门打开之后，你发现不是什么陌生的东西，只是你自己。站在冷风里，围巾歪了，手套少了一只。但眼睛是亮的。</p>
+
+    <p>他说："来，该走了。"</p>
+
+    <p>我搬到电脑前。把数位板插上——线还是那条线。打开软件。回忆怎么分图层。回忆怎么选笔刷。回忆怎么调整压感。每件事都像隔了一层雾气在做。手指是抖的，线条是扭的。勾线的时候手生了，勾了又擦，擦了又勾。配色方案改了五次，在第六次之后还是不满意。画完第一版已经是三天后了。不好看。不是谦虚，是真的不够好看。</p>
+
+    <p>但我把它发给了柚子。</p>
+
+    <p>柚子秒回。发的语音。</p>
+
+    <p>"天哪天哪天哪！！！太好看了吧！！！你真的进步了好多啊你知不知道！！！我之前就觉得你画得很有天赋！！！这张我真的好喜欢啊啊啊啊啊——"</p>
+
+    <p>七条消息。每一条都有感叹号的浓度超标。最后一条是"你以后一定要多画！我说真的！"后面跟了一个大拇指 emoji，然后又跟了一个大拇指，然后又跟了一个大拇指。三个大拇指，像三个小人在屏幕那头拼命鼓掌。</p>
+
+    <p>我笑了。</p>
+
+    <p>然后眼眶有点热。</p>
+
+    <p>不是因为被夸。好吧，就是因为被夸。有时候我们需要的不是道理。道理都懂，懂的不能再懂了——什么热爱不需要验证，什么量变引起质变，什么坚持就是胜利。这些鸡汤句子我可以倒背如流。但当我连拿起笔的勇气都没有的时候，所有的道理都太远了，远得像课本上关于"地球绕着太阳转"的陈述——"哦，我知道。所以呢？"</p>
+
+    <p>但"你画得好好看"不一样。</p>
+
+    <p>这句话有温度。它在说——有人看见你了。</p>
+
+    <p>哪怕只有一个人。</p>
+
+    <p>哪怕这个人根本不懂画画。</p>
+
+    <p>她只是看到了你的画。然后她觉得好看。然后她告诉你。</p>
+
+    <p>这样就够了。真的够了。</p>
+
+    <div class="scene-marker">【10】</div>
+
+    <p>二月还冷。重庆的冬天没有暖气片那么嚣张——是的，大学宿舍没有暖气片，不像北方老家。唯一的取暖方式是盖厚被子和喝热水。窗台上放了一排空的矿泉水瓶——懒得去水房接水的时候就喝凉白开。</p>
+
+    <p>但那天我给柚子画完画之后，从食堂端了一杯热可可回来。不是冲泡的速溶那种——是食堂阿姨用可可粉和牛奶现做的。她加了很多牛奶。可能是手抖了。也可能是看到我穿得特别厚、鼻子冻得通红，觉得这个姑娘需要多一点热量。</p>
+
+    <p>我捧着杯子回到宿舍。打开数位板。新建了一张画布。</p>
+
+    <p>光标停在空白画布的中心，一闪一闪。</p>
+
+    <p>我犹豫了很久。</p>
+
+    <p>窗外有鸟。不知道什么鸟，在二月就回来了——也可能是根本没迁徙的倒霉鸟。它在光秃秃的树枝上跳来跳去，嘴里叼着什么东西。树枝颤了一下，落了一小撮雪。</p>
+
+    <p>我深吸了一口气。</p>
+
+    <p>然后——啪嗒，啪嗒，啪嗒。</p>
+
+    <p>笔尖敲在数位板表面，发出轻脆的声音。不是在做画。只是在——感受。感受一只很久没有握过的笔在指间的分量。</p>
+
+    <p>我画了一条线。</p>
+
+    <p>歪的。</p>
+
+    <p>撤销。</p>
+
+    <p>又画了一条。还是歪的。但比刚才那条直了一点点。</p>
+
+    <p>我继续画。</p>
+
+    <div class="scene-marker">【11】</div>
+
+    <p>现在是现在。</p>
+
+    <p>现在是坐在你面前读这段文字的现在。桌上热可可的蒸汽往上升，在台灯的光圈里打着旋散开。数位板亮着。窗外是深蓝色的十一月夜空。远处有车灯一闪一闪地亮着——可能是学校外面的那条路，也可能只是哪个晚归的人骑着电动车经过。</p>
+
+    <p>那张银发红瞳的少女像，还是没有画完。</p>
+
+    <p>武器的细节没做。背景是空的。光影关系不太对劲。头发的高光大概还要再叠三层。</p>
+
+    <p>但没关系。</p>
+
+    <p>我可以慢慢画。</p>
+
+    <p>有些问题我不着急需要答案。"我到底喜不喜欢画画？"——不知道。"我会不会成为厉害的人？"——不知道。"两年后的我会不会也在骂现在的我？"——大概会的。百分之九十九的几率会。但没关系。</p>
+
+    <p>我变了很多。我不再是那个高二在电玩城目瞪口呆的小女生了——我还是会为别人画得好的作品感叹，但不会再把某个偶遇的人奉为神明了。神太远了。我够不着神。我只够得着这张桌子、这支笔、这个亮着指示灯的数位板。我也不再是那个大一觉得"我画完了就是成了"的新生了——那是一个很珍贵的时期，但已经过去了。有些东西就是要过去的。</p>
+
+    <p>我只需要知道一件事。</p>
+
+    <p>五岁的我在墙上涂鸦。十二岁的我在书法纸上画小人。十四岁的我在画室的梧桐树影里描石膏。十七岁的我在凌晨一点的教室里搓着冻僵的手指。十九岁的我在跨年夜的烟花声里完成第一百张速写。二十岁的我在路灯下被一个人塞进外套口袋里。二十一岁的我刚刚度过生命里最漫长的一段空白——而二十二岁的我，此刻，正握着笔。</p>
+
+    <p>每一个版本的我都不一样。每一个版本的我都有不同的画法，不同的理由。</p>
+
+    <p>但有一件事从始至终都没变。</p>
+
+    <p>我从来没有真正放下过这支笔。</p>
+
+    <p>就像月亮对潮汐的牵引，就像秋天落下的叶子终究会成为明年春天的土壤。那些迷茫、自我怀疑、好几个月不碰笔的日子——它们不是浪费。它们在酝酿一种更沉的东西。我不知道那是什么。但我知道它在那里。</p>
+
+    <p>窗外有野猫叫了一声。又安静了。树影在窗帘上晃了晃，像有人在外面轻轻摇了摇这栋楼。宿舍的暖气片又开始咣当地工作了——再过一会儿，它就彻底停了。但房间还是暖的。</p>
+
+    <p>我低下头，看着手里那杯还没喝完的热可可。最后一口已经凉了。但我还是端起来，慢慢地喝了下去。</p>
+
+    <p>屏幕上的少女剑士看着我。红色的瞳孔里有一点我自己加上去的、很淡很淡的高光。</p>
+
+    <p>我拿起笔。</p>
+
+    <p>笔尖落下去。一条线在空白的画布上延伸出去，不直，但很稳。</p>
+
+    <p>就像那些蜿蜒了很久终于抵达的答案。</p>
+
+    <p style="text-align:center; color:var(--text-muted); margin-top:48px;">（第一章 · 完）</p>
+
+    <!-- 后记 -->
+    <div class="postscript">
+      <h3>创作后记</h3>
+      <p>本轻小说改编自一段真实的自我独白。从纯粹的心理独白扩展为有场景、有对话、有氛围的叙事。季节感贯穿全篇——秋冬的寒冷与室内的温暖交替。扩写了鱼鱼鱼（高中死党，年级前十学霸）、学长（画室天才）、恋人（大二男友）三个重要配角。恋人形象是温暖而认真的好人——分手不是因为谁不好，而是两条线交叉之后自然分离。大量日常细节：热可可、围巾、暖气片、梧桐树影、速写本的咖啡渍、银杏叶、仙女棒烟花。结尾回到"在画"，但不是口号，而是安静的笃定。</p>
+    </div>
+
+    <div class="chapter-nav">
+      <a href="../目录/index.html" class="tag" style="text-decoration:none;cursor:pointer;">📂 目录</a>
+      <span class="tag">·</span>
+      <span class="tag" style="background:var(--accent);color:#fff;border-color:var(--accent);" id="nav-ch1">第一章</span>
+      <a href="../零食/index.html" class="tag" style="text-decoration:none;cursor:pointer;" id="nav-ch2-link">第二章 →</a>
+    </div>
+
+  </section>
+
+  <!-- ====== 思绪分析 ====== -->
+  <section class="content-section" id="tab-analysis">
+
+    <div class="hero">
+      <span class="hero-tag">Analysis</span>
+      <h1>思绪与情感分析</h1>
+      <p class="subtitle">《自述》深度解读</p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>核心命题：我与画画的关系到底是什么？</h2>
+    <p>这不是一篇关于"如何学画画"的记录，而是一篇关于<strong>自我认知崩塌与重建</strong>的独白。你在追问一个根本性的问题：画画对你而言，究竟是热爱，还是一种习以为常的执念？</p>
+
+    <h2>一、关键情感节点</h2>
+
+    <div class="insight-card">
+      <div class="card-label">节点一</div>
+      <h3>电玩城的"卡密"姐姐 · 高中</h3>
+      <p class="no-indent">一个在手机上指绘、电玩又打得好的姐姐，有同样死宅的男朋友。你将她视为"人生赢家"的模板——画画厉害、游戏厉害、有宅友恋人。这是一个<strong>投射</strong>：你想成为她，或者想拥有她所拥有的一切。</p>
+      <div class="tag-row">
+        <span class="tag">憧憬</span><span class="tag">羡慕</span><span class="tag">理想自我</span>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点二</div>
+      <h3>高中时期的"盲目自信"</h3>
+      <p class="no-indent">"不允许别人说我的画不好看"——但回头再看，那些画"丑得一批"。这不是虚伪的自信，而是一种珍贵的<strong>自我保护机制</strong>。那个阶段的你，需要相信自己"天下第一"，才能在没有任何正反馈的环境中继续画下去。</p>
+      <div class="tag-row">
+        <span class="tag">傲慢</span><span class="tag">保护色</span><span class="tag">少年的勇气</span>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点三</div>
+      <h3>大一 · 100天速写打卡</h3>
+      <p class="no-indent">自认为进步最快的时期。你觉得那时"我画得好厉害"。但现在再看——"真的好丑"。这里的循环很有意思：<strong>每一个阶段的你都在否定上一个阶段的自己</strong>。说明你的审美一直在成长，但你的手永远追不上你的眼睛。</p>
+      <div class="tag-row">
+        <span class="tag">成长</span><span class="tag">追赶</span><span class="tag">永远的不满足</span>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点四</div>
+      <h3>大二恋爱 · 画画的中断</h3>
+      <p class="no-indent">谈了"身心俱疲"的恋爱，将近一年没有动笔。分手后也不想画。"我一直都觉得我是一个很热爱画画的人，可是分手后我就觉得画画可有可无。"这是一个关键的<strong>自我怀疑</strong>：如果悲伤时不再想画画，那画画还算热爱吗？</p>
+      <div class="tag-row">
+        <span class="tag">断裂</span><span class="tag">麻木</span><span class="tag">身份危机</span>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点五</div>
+      <h3>自我质问</h3>
+      <p class="no-indent">"你到底还喜欢画画吗？"答案是——"没那么喜欢了"。但这里有一个微妙的矛盾：<strong>如果不喜欢，为什么会在意自己喜不喜欢</strong>？为什么半年后（今年2月）又重新拿起笔？</p>
+      <div class="tag-row">
+        <span class="tag">迷茫</span><span class="tag">矛盾</span><span class="tag">答案不是答案</span>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点六</div>
+      <h3>柚子的夸赞</h3>
+      <p class="no-indent">朋友兼柚子找你画OC，一直夸画得好看。"我好高兴。"就是这样简单的、来自他人的认可，让你重新开始。不是因为什么崇高的理想，而是因为<strong>有人觉得你画得好</strong>。</p>
+      <div class="tag-row">
+        <span class="tag">被看见</span><span class="tag">被需要</span><span class="tag">最简单的快乐</span>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点七</div>
+      <h3>幼儿园到现在的漫长线索</h3>
+      <p class="no-indent">从幼儿园涂涂画画，到小学被"骗"去写毛笔字，到初二素描班第二名，到自学的二次元……你有<strong>一整条关于画画的漫长记忆</strong>。这本身就说明了一些东西。</p>
+      <div class="tag-row">
+        <span class="tag">根</span><span class="tag">命中注定</span><span class="tag">无法摆脱的引力</span>
+      </div>
+    </div>
+
+    <h2>二、情感模式识别</h2>
+
+    <h3>时间的循环结构</h3>
+    <p>高中有个"卡密"姐姐 → 大学觉得自己也可以 → 现在又觉得自己不行</p>
+    <p>自信膨胀 → 被现实击碎 → 重新审视 → 再次膨胀 → 再次击碎</p>
+    <p>这是典型的<strong>达克效应曲线</strong>——但你在爬坡的过程中，已经走到了"知道自己的无知"的阶段。这恰恰是最难的一步。</p>
+
+    <h3>审美与能力的永恒落差</h3>
+    <div class="highlight-block">
+      <p>"两年后的自己在骂现在的我。"</p>
+    </div>
+    <p>这是一个创作者最诚实的自我认知。但这种落差不是失败——它是驱动力。当你觉得自己画得丑的时候，恰恰证明你的眼睛已经看到了更高的标准。</p>
+
+    <h3>对"恋爱"的复杂情绪</h3>
+    <p>电玩城姐姐——羡慕她有男朋友。大二恋爱——谈得身心俱疲。"阿宅的恋爱故事吗，我也不知道我在感叹什么。"你感叹的或许不是恋爱本身，而是<strong>"像他们那样完整的生活方式"</strong>。而你的恋爱经历，却让画画中断了。这中间有一种"本该如此"与"实际上相反"的落差。</p>
+
+    <h3>深层矛盾：热爱 VS 执念</h3>
+    <p>你说画画"可有可无"。但你又写了这么长一段文字，全是关于画画的。你在追问它有什么用，这本身就说明它在你心里有重量。<strong>一个真正不在乎的事情，是不会被反复质疑的</strong>。对"不在乎"的反复确认，反而是"在乎"的铁证。</p>
+
+    <h2>三、你真正在追问什么</h2>
+
+    <div class="insight-card">
+      <ul>
+        <li><strong>"我到底有没有天赋？"</strong><br>你进步了。从"丑得一匹"到现在"还挺好看"，这是客观的进步。但进步不是线性的，它是一个台阶一个台阶的。你在每个台阶上都会觉得自己很厉害，然后又发现自己其实还在山脚。</li>
+        <li><strong>"我为什么还要画画？"</strong><br>因为幼儿园的你就在画了。因为高二的你会在伤心时临摹到凌晨一点。因为柚子夸你的时候，你"好高兴"。这些事情都不是理性选择，它们是本能。</li>
+        <li><strong>"我还能找回那种感觉吗？"</strong><br>可能找不回来，但也不需要找回来。高中有高中的画法，大一有大一的画法，大三有大三的画法。以某一段时间的状态来要求自己"回到从前"，反而会错过现在的自己。</li>
+        <li><strong>"我到底喜不喜欢画画？"</strong><br>如果"不喜欢"意味着不画——那你现在又开始画了。问题不是喜不喜欢，而是<strong>"用什么样的方式去喜欢"</strong>。高中是用傲慢保护自己，大一是用努力证明自己，大二是在恋爱中忘了自己。大三的你，可以选择一种更轻松的方式——不需要证明给任何人看。</li>
+      </ul>
+    </div>
+
+    <h2>四、这是一段什么样的旅程</h2>
+
+    <p>你不是失去了对画画的热爱，你是失去了对"自己"的确定感。</p>
+
+    <p>高中你觉得"我天下第一"，因为那是唯一支撑你的东西。大二谈恋爱的时候，有另一样东西支撑你——然后它碎了，画画也一起碎了。</p>
+
+    <p>但画画没有离开。它在你幼儿园的涂鸦里，在凌晨一点的临摹里，在100天的速写里，在柚子的夸赞里。它不是你的全部，但它是你无法分割的一部分。</p>
+
+    <p>你不需要成为那个"卡密姐姐"，你不需要"天下第一"。你只需要继续画，然后让两年后的自己继续骂现在的自己。<strong>因为这意味着你还在往前走。</strong></p>
+
+    <div class="highlight-block">
+      <p>最后一句"我也是半年前重新开始画的"——这其实是全篇最有力的一句话。<br>你没有放弃。</p>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const THEME_KEY = 'brush-gravity-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+
+  // === 可编辑标题系统 ===
+  var DEFAULTS = {
+    book: '泪莉的小故事',
+    ch1: '卡密的幻影',
+    ch2: '雨夜便利店的归途'
+  };
+  function getSaved(key, fallback) { return localStorage.getItem(key) || fallback; }
+  function saveAll() {
+    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
+    var ch1 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch1;
+    localStorage.setItem('book-title', book);
+    localStorage.setItem('ch1-title', ch1);
+    syncAllRefs(book, ch1);
+  }
+  function syncAllRefs(book, ch1) {
+    document.title = book + ' - ' + ch1;
+    document.getElementById('topbar-book').textContent = '📖 ' + book;
+    document.getElementById('book-subtitle').textContent = book;
+    document.getElementById('ch-title').textContent = ch1;
+    document.getElementById('nav-ch1').textContent = '第一章：' + ch1;
+    document.getElementById('nav-ch2-link').textContent = '第二章：' + getSaved('ch2-title', DEFAULTS.ch2) + ' →';
+    // Also update the analysis tab's reference
+    var bt = document.getElementById('book-subtitle');
+    if (bt) bt.textContent = book;
+  }
+  function initTitles() {
+    var book = getSaved('book-title', DEFAULTS.book);
+    var ch1 = getSaved('ch1-title', DEFAULTS.ch1);
+    syncAllRefs(book, ch1);
+  }
+  // Save on blur
+  document.getElementById('book-subtitle').addEventListener('blur', function() {
+    var v = this.textContent.trim() || DEFAULTS.book;
+    this.textContent = v;
+    saveAll();
+  });
+  document.getElementById('ch-title').addEventListener('blur', function() {
+    var v = this.textContent.trim() || DEFAULTS.ch1;
+    this.textContent = v;
+    saveAll();
+  });
+  // Enter to confirm
+  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  // Init
+  initTitles();
+  // Listen for storage changes from other tabs
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'book-title' || e.key === 'ch1-title' || e.key === 'ch2-title') initTitles();
+  });
+</script>
+
+</body>
+</html>

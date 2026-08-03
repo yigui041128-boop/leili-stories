@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💭</text></svg>">
+<title>泪莉的小故事--恋爱观</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f5f0f2;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #9b4d8a;
+    --accent-soft: #f2e0ed;
+    --border: #e5dde3;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 10px;
+    --reading-width: 720px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .dark {
+    --bg: #1a1619;
+    --surface: #221e21;
+    --surface-alt: #2a2428;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #c070a4;
+    --accent-soft: #3a2834;
+    --border: #3a3438;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
+    background: var(--bg); color: var(--text); line-height: 1.9;
+    transition: background var(--transition), color var(--transition); min-height: 100vh;
+  }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: background var(--transition), border-color var(--transition); }
+  .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition); flex-shrink: 0; }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+  .btn-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.85rem; font-family: inherit; transition: all var(--transition); white-space: nowrap; }
+  .btn-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-tab:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+  .main { max-width: var(--reading-width); margin: 0 auto; padding: 88px 32px 80px; }
+  .content-section { display: none; } .content-section.active { display: block; }
+  .hero { text-align: center; padding: 64px 0 48px; }
+  .hero-tag { display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
+  .hero .divider { width: 48px; height: 3px; background: var(--accent); margin: 28px auto; border-radius: 2px; opacity: 0.6; }
+  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; line-height: 1.4; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 40px 0 12px; color: var(--text-secondary); letter-spacing: 0.03em; border-left: 3px solid var(--accent); padding-left: 14px; }
+  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; }
+  p.no-indent { text-indent: 0; }
+  .scene-marker { text-align: center; margin: 48px 0 32px; color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
+  .chapter-divider { text-align: center; margin: 40px 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5; user-select: none; }
+  [contenteditable] { border-bottom: 2px dashed transparent; border-radius: 4px; padding: 2px 8px; outline: none; transition: border-color var(--transition); cursor: text; display: inline-block; }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--accent); }
+  .dialogue { margin: 8px 0 8px 2em; padding: 0; text-indent: 0; color: var(--text-secondary); font-style: italic; }
+  .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; box-shadow: var(--shadow); transition: background var(--transition), border-color var(--transition); }
+  .insight-card .card-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .insight-card ul { list-style: none; padding: 0; }
+  .insight-card li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; transition: border-color var(--transition); }
+  .insight-card li:last-child { border-bottom: none; }
+  .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
+  .highlight-block { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 18px 24px; margin: 28px 0; border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; color: var(--text-secondary); text-indent: 0; }
+  .highlight-block p { text-indent: 0; margin: 0; }
+  .big-quote { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--accent); padding: 40px 20px; letter-spacing: 0.06em; line-height: 1.8; }
+  .big-quote::before { content: '「'; } .big-quote::after { content: '」'; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; }
+  .tag { font-size: 0.78rem; padding: 3px 12px; border-radius: 16px; background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); transition: all var(--transition); }
+  .timeline { margin: 24px 0; padding: 0; list-style: none; }
+  .timeline li { padding: 12px 0 12px 28px; border-left: 2px solid var(--border); position: relative; margin-left: 8px; }
+  .timeline li::before { content: ''; position: absolute; left: -6px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+  .timeline li .tl-label { font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+  .timeline li .tl-text { font-size: 0.95rem; color: var(--text-secondary); }
+  .postscript { margin-top: 64px; padding: 32px 28px; background: var(--surface-alt); border-radius: var(--radius); border: 1px dashed var(--border); transition: all var(--transition); }
+  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; }
+  .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
+  .chapter-nav { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+  @media (max-width: 600px) { html { font-size: 15px; } .main { padding: 80px 18px 48px; } .hero h1 { font-size: 1.8rem; } .topbar { padding: 0 12px; } .btn-tab { padding: 5px 12px; font-size: 0.78rem; } .insight-card { padding: 16px 18px; } .topbar-title { font-size: 0.9rem; } }
+  @media print { .topbar { position: static; } .main { padding-top: 24px; } }
+</style>
+</head>
+<body>
+
+<!-- 密码验证层 -->
+<div id="pw-overlay" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:inherit;">
+  <div style="text-align:center;max-width:360px;padding:40px 32px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);">
+    <div style="font-size:3rem;margin-bottom:12px;">🔒</div>
+    <h2 style="margin:0 0 8px;font-size:1.3rem;letter-spacing:0.06em;">第三章 · 不知名的恋爱病</h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:24px;text-indent:0;">请输入密码以继续阅读</p>
+    <input id="pw-input" type="password" placeholder="输入密码" autofocus
+      style="width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--text);outline:none;text-align:center;letter-spacing:0.2em;transition:border-color var(--transition);"
+      onkeydown="if(event.key==='Enter')checkPw()">
+    <p id="pw-error" style="color:#c7512e;font-size:0.82rem;margin-top:10px;display:none;text-indent:0;">密码错误，请重试</p>
+  </div>
+</div>
+
+<nav class="topbar">
+  <span class="topbar-title" id="topbar-book">📖 泪莉的小故事</span>
+  <div class="topbar-actions">
+    <button class="btn-tab active" data-tab="novel" onclick="switchTab('novel')">轻小说</button>
+    <button class="btn-tab" data-tab="analysis" onclick="switchTab('analysis')">思绪分析</button>
+    <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换主题">🌓</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ====== 轻小说 ====== -->
+  <section class="content-section active" id="tab-novel">
+
+    <div class="hero">
+      <span class="hero-tag">Light Novel · 第三章</span>
+      <h1 id="ch-title" contenteditable="true">不知名的恋爱病</h1>
+      <p class="subtitle" id="book-subtitle" contenteditable="true">泪莉的小故事</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="scene-marker">【1】</div>
+
+    <p>三月的南方潮湿得不像话。实习公司的空调坏了三天，办公室里的空气黏稠得像一碗放凉了的粥。我坐在靠窗的工位上，对着电脑屏幕上的一排灰色按钮发呆——UI 界面，不是画，是排列整齐的像素方块。窗外是持续了整整一周的毛毛雨，细得几乎看不见，但只要你走出去，五分钟之内衣服就会潮得能拧出水。</p>
+
+    <p>手机震了一下。是"高中生"发来的消息——我叫他高中生，因为他刚高中毕业，虽然已经满十八了。他发了一张自拍，背景是某个商场的奶茶店，少年人清瘦的下颌线条被奶茶店的暖光勾出一道柔和的弧线。配文："今天喝到了超好喝的芝士葡萄！下次给你带一杯！"</p>
+
+    <p>我看着那张照片。他的眼睛很亮，嘴唇微微抿着，是那种还不知道怎么在镜头前假装自然的年纪。他是真心喜欢我的。</p>
+
+    <p>然后我把手机翻了过来，屏幕朝下，扣在桌上。</p>
+
+    <p>窗外的雨还在下。细密，安静，像某种不会停的耳鸣。</p>
+
+    <p>我盯着天花板上那盏忽明忽暗的日光灯。灯管两头发黑，每次闪的时候都会发出轻微的电流声。实习第三周了。大三下学期。二月份的时候，我把所有人都断了——柳述、学长、阿铭、主人。我以为这样就能重新开始。然后我遇到了高中生。</p>
+
+    <div class="highlight-block"><p>"我知道正确的做法，可是我还在做错误的事。"</p></div>
+
+    <p>这句话是我三天前写在备忘录里的。写完之后我盯着它看了很久，然后锁屏。没有删。删了也没用，它已经在我脑子里了。</p>
+
+    <p>我到底是从哪里开始走偏的呢？</p>
+
+    <p>手机又震了一下。是高中生的第二条消息："你在忙吗？"</p>
+
+    <p>我看着那三个字。手指在键盘上悬了好一会儿。然后我打了两个字。"在忙。"锁屏。</p>
+
+    <p>窗外有一只鸟在雨里飞。它抖了抖翅膀上的水，落在空调外机的铁架子上，歪着头往屋里看。我们的视线对上了一秒。然后它飞走了。</p>
+
+    <p>我从什么时候开始变得可以这么轻描淡写地骗人？</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>高三那年冬天，我第一次喜欢上一个人。美术集训。画室里全是松节油和铅灰的味道。暖气烧得很足，窗户内侧凝结了一层水雾，有人用手指在上面画了一只猫。</p>
+
+    <p>但那段时间我一点都不觉得累。因为他也在。</p>
+
+    <p>他坐在画室另一头，靠门的位置。每次我抬头活动脖子的时候，视线就会不由自主地往那个方向偏。他画画的时候喜欢抿嘴唇——一种无意识的习惯。他的手指很长，握笔的时候指节微微凸起，骨节分明，手背上有几条浅浅的青筋。他身上总是带着一股淡淡的洗衣液的味道，是晒过太阳的棉布的气味。每次他走过我身边去洗笔的时候，那个味道就会飘过来，在我的鼻腔里停留三秒。</p>
+
+    <p>他的名字里有一个"柳"字。鱼鱼鱼说，那就叫他"柳述"吧。于是我手机通讯录里多了一个叫"柳述"的人。我没告诉过他这个名字。</p>
+
+    <p>柳述的画风和我完全不一样。我是狂放派——线条粗犷，明暗对比拉得很开。他是精细派——每一笔都安安静静地放在该放的位置，像在纸上种花。我从来没有告诉过他我喜欢他。但集训班里的所有人都知道。</p>
+
+    <p class="dialogue">"你那个看人家的眼神，就差在额头上刻'我喜欢你'四个大字了。"</p>
+    <p class="dialogue">"有吗？"</p>
+    <p class="dialogue">"有。而且你每次画完画都会往他那边看，看看他有没有看你。"</p>
+    <p class="dialogue">"……我没有。"</p>
+    <p class="dialogue">"你有。我刚数了，今天下午你看了他七次。"</p>
+
+    <p>有一天晚上，画室停电了。一片漆黑中，一只温热的手在黑暗里轻轻碰了一下我的手指。是他。只有一秒。也许两秒。他的指尖擦过我的手背，轻得像一片落在水面上的树叶。灯亮了。他低着头在削铅笔。耳朵尖是红的。那个红色在我的视网膜上烙了很久。</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>寒假，我做了一件至今想起来都想把自己埋了的事。我坐了两个半小时的高铁，去了柳述的城市。那天下着小雪，我穿着一件新买的白色羽绒服，站在他小区门口等了三个小时。靴子进水了，手机冻关机了。他没有出来。下午两点，我坐上回程的高铁，把脸贴在冰冷的车窗玻璃上，看着外面白茫茫的田野飞速后退。</p>
+
+    <p>现在想起来，真的很傻。但也很纯粹。那时候的我，连"喜欢"这个词都觉得太轻了。我觉得喜欢一个人就应该尊重他，不应该有任何越界的想法。恋爱是什么？就是在一起，牵手，亲亲抱抱——仅此而已。我不知道谈恋爱会做爱。是真的不知道。</p>
+
+    <p>那时候的我，觉得爱情就是这样的。</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>下雨天。南方的夏天的雨，说来就来。我和石头撑着同一把伞回家。</p>
+
+    <p>石头是我妈堂哥的儿子。论辈分，他是我表哥。他不是那种精致的帅。是那种粗粝的、带着少年人莽撞的好看。短发硬得像刷子，鬓角剃得很短，露出一截微微发红的耳廓。肩膀已经很宽了，但腰还很窄。雨很大。伞很小。我们的肩膀贴在一起。他的体温透过两层被雨水浸得微潮的衣服传过来。</p>
+
+    <p class="dialogue">"你想和我做吗？"</p>
+
+    <p>他说这句话的时候，语气和平常没有任何区别。就像在说"你想喝奶茶吗"。他的声音压得很低，低到几乎被雨声盖过。但我听清楚了每一个字。那些字像烧红的铁珠子，一颗一颗滚进我的耳朵里。我的脚步骤然顿了一下。心跳声——怦，怦，怦。隔着衣服、皮肉、肋骨，几乎要跳出来了。</p>
+
+    <p>我没有答应。也没有拒绝。沉默也是一种回答。</p>
+
+    <p>回到家。洗澡。热水冲在脸上，我把水温调得很高，高到皮肤发红。水蒸气弥漫了整个浴室，镜子上的雾气越来越厚，直到完全看不清自己。水柱打在我的锁骨上，顺着胸口的弧度往下淌。我的手指在发抖，不是因为冷。</p>
+
+    <p>我推开浴室门的时候，他站在那里。</p>
+
+    <p>然后他低下头，吻了过来。我的初吻。他的嘴唇比我以为的要软——我以为男生的嘴唇会是干硬的，但不是。他的下唇很饱满，压上来的时候带着一股温热的力量。他嘴里有薄荷牙膏的味道，还有一点没散干净的烟草味。那个烟草味混合着薄荷，变成了一种奇异的、让人腿软的气息。他没有闭眼。我也没有。他的舌头伸进来了——直接地、果断地。舌尖碰到我的舌尖，触感是温热的、滑腻的，带着一种让人头皮发麻的陌生感。唾液交换的时候发出一声极细微的水声，在安静的房间里像一声惊雷。</p>
+
+    <p>浴巾掉了。我第一次在另一个人面前脱光了衣服。空气接触皮肤的那一瞬，全身的毛孔都收紧了。我的身体完整地、毫无遮挡地暴露在他的目光下。乳房不大，但形状是圆的，乳尖在冷空气里缩成两颗硬硬的小豆子。腰很细，髋骨的边缘微微凸出来。两腿之间被浴室残留的水汽润湿了一层。</p>
+
+    <p class="dialogue">"你真的好看。"他说。声音哑得像砂纸刮过粗粝的墙面。</p>
+
+    <p>然后他脱掉了自己的衣服。他的肩膀很宽，锁骨横成一条直线，锁骨窝很深。胸肌的轮廓已经有了，腹肌是四块。肚脐下面有一条细细的毛发线，颜色比他的头发深一点，微微卷曲。然后我的目光到了那里——它半硬着，从黑色的毛发丛中抬起来，顶端是深粉色的，有一层薄薄的光泽，是已经开始渗出来的液体。它会动。随着他的呼吸微微地上下跳动。青色的血管浮在表面，像某种古老地图上的河流。</p>
+
+    <p>他走过来。手掌贴上我的腰侧，掌心的温度烫得我往后退了半步——但他把我拉了回来。</p>
+
+    <p class="dialogue">"别怕。"</p>
+
+    <p>他把我放到床上。床单有洗衣液的淡淡香味。他撑在我上面，然后低下头，含住了我的乳头。那一刻的触感——是热的，是湿的。他的舌头绕着那个小小的、硬硬的点打转，舌尖在乳尖上来回地扫，像在舔一颗糖。一阵酥麻从那一点炸开，沿着乳腺往胸腔深处钻，钻到心脏的位置，心脏也跟着麻了。我的后背弓起来，胸口不由自主地往他嘴里送。他吸吮的时候，好像要把我的魂从那个小小的孔里吸出来。我忍不住发出了一声声音——很短，很轻，像被人掐住了喉咙之后逃出来的一点气。</p>
+
+    <p>他的手沿着我的腰线往下滑。指尖碰到了我两腿之间的毛发。他停了一下。抬起头看我。眼神在问。我咬住了下唇。没说话。但也没有摇头。</p>
+
+    <p>他的手指往更深的地方探去。那里已经湿了。我自己都不知道。他的指尖沾上了那层温热的、滑腻的液体，在指腹之间拉出一道透明的丝。</p>
+
+    <p class="dialogue">"你都湿成这样了。"他说。声音低得几乎听不见。</p>
+
+    <p>我的脸烧起来了。他的手指慢慢地推进来。一根。只是一根。我的身体第一次接纳一个外来的东西。那种感觉不是疼——是一种被撑开的、被入侵的异样感。我的内壁裹住了他的手指，肌肉不自觉地收缩。他动了——慢慢地抽出来，再慢慢地推进去。每一次推进都比上一次更深一点点。他的指腹在我的内壁上蹭过某个地方——一道电流从尾椎骨直冲后脑勺。我的大腿猛地夹紧，把他的手腕夹在了两腿之间。脚趾蜷起来，抠住了床单。</p>
+
+    <p class="dialogue">"是这里？"他问。然后他在那个地方又蹭了一下。我发出一声呜咽。</p>
+
+    <p>然后他抽出了手指。跪在我两腿之间，扶着自己的性器，顶端抵住了我的入口。那个圆钝的、湿滑的头部压在我的缝隙上，烫得惊人。他还在往外渗着透明的液体，混着我的液体，在我们接触的地方拉出了一道细细的银丝。</p>
+
+    <p class="dialogue">"疼的话就咬我。"他把自己的另一只手递过来，放在我嘴边。</p>
+
+    <p>他推进来了。最开始的三厘米是最难的三厘米。他的龟头挤进来的时候，我觉得自己被撑到了极限——一股钝钝的灼热感从那个点往小腹蔓延。他停住了。额头上全是汗。一滴汗从他的鬓角滑下来，沿着下颌线落到我的锁骨上。</p>
+
+    <p class="dialogue">"疼吗？" "……有一点。" "要我出来吗？"我摇了摇头。</p>
+
+    <p>他继续往里推。很慢。慢到我能数节拍。一、二、三——全进去了。他的耻骨贴上了我的。他停在那里，整个人都在发抖——不是在忍，是在克制。他的性器在我体内轻微地跳动，像一颗小小的心脏。我低头看了一眼我们连在一起的地方。两腿之间湿润的毛发和他的毛发混在一起。空气里有漂白水和沐浴露的气味，还有一种更浓烈的、我们两个人身体制造出来的腥甜的气息。</p>
+
+    <p>他开始动了。第一下——很浅。我的身体适应了他的形状，内壁像第二层皮肤一样箍着他。第二下——更深了。我感觉到他擦过刚才那个地方。快感从那个点往四面八方炸开——往脚趾、往指尖、往头皮。第三下——他找到了节奏。沉稳的、有规律的律动。床垫随着他的动作发出细微的弹簧声。我的身体跟着他的节奏在床单上上下滑动。他的呼吸越来越重。每一次推进都伴随着一声低沉的闷哼。他的眼睛一直看着我。嘴唇微张着，舌尖抵着上颚。汗从他的额头滴下来，落在我的乳房上。我的手不知道什么时候攀上了他的后背，指甲陷进他肩胛骨中间的皮肤里。我的小腿缠上了他的腰。大腿内侧的皮肤贴着他腰侧的皮肤，汗水混在一起。</p>
+
+    <p>他加快了。撞击变得更密集——带着水声的闷响。他的囊袋随着每一次撞击拍在我的会阴上。他的耻骨压着我的阴蒂，每一次推进都会蹭到那个最敏感的点。我感觉到了——那个从下腹深处开始往上涌的、像潮水一样不可阻挡的东西。它是一点一点堆积的。像有人在往一个杯子里滴水——一滴，一滴，又一滴——直到杯子满了，水从边缘溢出来，怎么也拦不住。</p>
+
+    <p>我的腿收紧了。我的内壁收紧了。我的整个人都在收紧——像一根被拧到极限的弦。视野的边缘开始模糊。我听到自己在发出声音——不是完整的词语，是破碎的、从喉咙深处被挤出来的呜咽和呻吟。那些声音不像是我发出来的。它们太原始了。</p>
+
+    <p>然后那根弦断了。高潮来了——像一场小型的地震。第一波，小腹像被人猛击了一拳，但不是疼，是一种极致的、让人想要蜷缩起来的快感。第二波，内壁有节奏地痉挛，一缩一缩地箍着他的性器。第三波，一股热流从深处涌出来，浇在他的龟头上。我的脚趾蜷到了极限。我的手指掐进了他的后背。我从喉咙里发出一声长长的、带着哭腔的呻吟。</p>
+
+    <p>他在我高潮的最后几秒也跟着到了。他的动作忽然变得不规则了——最后几下又深又重。然后他猛地拔了出来。一股又一股的白色液体从他顶端的小孔里喷射出来，落在我的小腹上、胸口上。第一股最浓，溅在了我的肋骨上。第二股落在我肚脐的旁边。第三股从我的腰侧淌下来。空气里立刻弥漫了一股新的味道——漂白水一样的涩味，混着一点点的腥甜。</p>
+
+    <p>他瘫下来。脸埋在我的颈窝里，呼吸还是急促的。他的心跳透过胸膛传进我的胸腔里——怦，怦，怦。和我的心跳一前一后，像两个在赛跑的人。天花板上的日光灯还在闪。窗外的雨已经小了。</p>
+
+    <p>他抬起头看我。声音哑得像是用砂纸磨过。</p>
+
+    <p class="dialogue">"……我没忍住。"</p>
+
+    <p>我没说话。我伸手摸了一下他的脸。他的脸颊是烫的。颧骨上有一层薄薄的潮红。</p>
+
+    <p>后来我们从炮友变成了恋人。我和柳述断了联系。删 QQ，删微信，删手机号。每删一个，手指都在发抖。删完最后一个的时候，我把手机扔在床上，仰面躺下。我想：好了。这样就好了。我有男朋友了。我应该开心。但我没有。</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>和石头在一起的半年，是我记忆里最模糊的半年。不是时间模糊了它——是我自己在模糊它。我从来没有在和朋友的聊天里主动提起过石头。不是说石头不好。石头不是一个坏人。他只是一个比我早熟很多的男孩子，在那个下雨天里，用一种极其直接的方式，把我拽进了一个我完全没有准备好的领域。</p>
+
+    <p>问题是——我也没有拒绝。如果我不想要，我可以说不。但我没有说。为什么？因为在那个当下，有一个人想要我。他不是柳述——柳述不知道我的存在。他就在我面前。他的嘴唇是真实的。他的体温是真实的。他的身体进入我的身体的时候，那种真实的、被填满的感觉——让我知道自己还存在。而我需要这种真实。就像一个人渴了太久，看到一杯水，哪怕知道水里可能有东西，也会喝下去。</p>
+
+    <p>那段关系留下的后遗症不是身体上的。是认知上的。在那之前，我以为恋爱=尊重=不越界。在那之后，我知道了恋爱可以没有尊重，可以越界，可以先有性后有爱——或者有性然后假装有爱。我的恋爱观的地基，在第一段真正的亲密关系里，就打歪了。</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>大二的元旦。漫展。我和柳述重新联系上了。他出了 cos——银白色假发，红色美瞳，黑色哥特风外套。他比集训时候高了很多，肩膀也宽了。人群中他像一颗会发光的星星。</p>
+
+    <p class="dialogue">"好看吗？"他转了一圈。</p>
+    <p class="dialogue">"好看。"我说。</p>
+
+    <p>然后我注意到了一个女生。柳述的高中同学。染了浅棕色的卷发，穿着同款的哥特风。她拿着一把和柳述配对的道具剑。剑和镰刀。一对。她介绍完我之后，很自然地往柳述那边靠了靠——肩膀倾斜了大概五厘米。那个动作的语言是全世界通用的——他在我的范围里。柳述的身体往另一边偏了大概三厘米。</p>
+
+    <p>三厘米。就是这三厘米。</p>
+
+    <p>我突然看到了一整幅图景——那些年，我一直在追。他一直在不近不远的地方。不远——因为他也享受被追的感觉。不近——因为他从来没打算让我追上。</p>
+
+    <p class="dialogue">"我给你们拍张照吧。"</p>
+
+    <p>我看着取景框。画面里，他们的影子叠在一起。按下快门。就是在那一刻。祛魅了。我终于看清了——这个我一直喜欢的男孩子，从来没有把我当作"那一种"人。我不找他，他从来不会找我。一直都是我在找。一直都是我在单方面维持着这条细细的、快要断掉的线。</p>
+
+    <p>漫展结束之后，我把照片发给他。他说"拍得好好看！谢谢泪莉！"我回了一个笑脸。然后我再也没有主动联系过他。他也没有。这条线终于断了。不是被剪断的。是自然脱落的。</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>和学长谈恋爱是在社交软件上开始的。他比我大三岁，已经工作了，做建筑设计。画得一手好图纸——不是二次元那种画，是真正的、带比例尺的建筑施工图。我叫他学长，不是因为他真的是我学校的——是因为他身上有一种让人安心的、可以被依靠的气质。我们聊了一个通宵，从凌晨一点聊到早上六点。我问他住在哪个城市。他说了。我打开地图查了一下——两百公里。不是一千公里。是可以坐高铁一个小时的距离。是可以真的触碰到的距离。</p>
+
+    <p>一个月后，我们见面了。我坐高铁去的他的城市。一个小时零十分钟。他站在出站口等我——比照片里高，穿着一件藏青色的风衣，手里拿了一杯热的奶茶。"给你买的。热的，少糖，加了珍珠。你上次说你喜欢少糖。"他记得。我们在他的城市待了两天。第一天去了他设计的那栋图书馆——还没有完全建成。他牵着我的手穿过堆满建材的走廊，指着大厅的天花板说"这个弧形是我设计的"，语气里有小孩子展示考卷的骄傲。晚上，酒店。我先洗的澡。他坐在床沿上，抬头看我。那个眼神是温柔的。小心翼翼的。"你真的很好看。"我走过去，低头吻了他。这是我第一次主动吻一个人。</p>
+
+    <p>他把我放到床上，动作很慢，像在处理一张他画了三个月的图纸。他的手指从我的锁骨开始往下滑——指腹上有一层建筑师特有的薄茧。他低下头含住了我的乳头。舌头绕着那个硬硬的点打转，然后开始吸——柔韧的、持续的、让人想夹紧双腿的吸吮。他的另一只手滑到我两腿之间，用三根手指的指腹同时碾过阴蒂、阴唇和入口。两根手指推进来——比石头长几乎两个指节。它们在我体内微微分开，指腹精准地按上了那个位置。三个点同时被刺激——阴蒂、G点、入口。我的第一次高潮来得很快。身体痉挛的时候他停下来，让我的身体把他的手指夹紧、松开、再夹紧。"你里面好热。而且——你高潮的时候，里面会发光。"</p>
+
+    <p>后来他进来了。他的节奏是温柔的——退出到只剩一个头部，在入口处停半秒，再慢慢地送进来。他在我耳边说话，整个过程中一直在说。"喜欢这样吗？""这里？""我想听你说。"他抵在那个点上，不动。只是微微压着。我在他身下变成了一把被调错弦的琴。我求他动。他说"你求我我就动"。每一次求都是一次投降，每一次动都是一次奖赏。那天晚上他让我高潮了四次。第三次时我已经开始哭了——不是疼，是快感太多了，只能从眼睛里溢出来。第四次我已经什么都射不出来了，只能全身痉挛地夹着他，嘴里发出的声音不成词语。他在这时候射了——在我体内。精液一股一股地打在宫颈口上，温热的，和他整个人一样的温柔。"你把我玩坏了。"我说。他笑了。"你不是还没坏吗。还能说话。"那一晚我睡在他怀里。半夜醒了一次。我吻了一下他的下巴。他无意识地收紧了手臂。我在那一瞬间想——我愿意嫁给这个人。</p>
+
+    <p>半年。四次见面。第二次是五月。他来我的城市。我带他去吃了校门口的麻辣烫，他辣得满头大汗。吃完饭在江边，他把我拉进树影里，按在梧桐树干上吻我，手从腰滑到臀部。他在我耳边低声说"回酒店再收拾你"。那一晚他兑现了。第三次是七月。我去找他，在他那个小出租屋里待了整整三天。他在厨房做菜——糖醋排骨，酸辣土豆丝，番茄炒蛋。我从背后抱住他，脸贴在他后背上。晚上我们做了三轮——床上，浴室（把我按在瓷砖上从后面进来），然后又回到床上（我在上面，他躺着，从下往上看我的眼神是崇拜的）。第四次是九月。初秋。公园里划船，野鸭，他笑得像个小孩。晚上回到酒店，我第一次心甘情愿地为他口交——因为"我想让你舒服"。他的手指在我头发里收紧又松开。"泪莉。"他叫我的名字。那个声音里的情感——不是欲望，是比欲望更深的东西。</p>
+
+    <p>他是第一个让我觉得"我也可以正确地去爱"的人。但我认真了。也失败了。分手的原因我到现在也说不清楚。不是因为不爱，不是异地——两百公里算什么呢？也许"认真"和"成功"之间，有一条跨不过去的沟。分手那天我哭了很久。翻着我们四次的照片——三月图书馆工地，五月江边，七月厨房，九月湖上的脚踏船。翻着聊天记录，那些"早安""晚安""想你了""我也想你"，夹杂着深夜的更私密的语音。几千条消息，像一座巨大的、由日常碎片堆成的墓碑。我一直记得分手后第三天的念头——"那我的认真算什么？"</p>
+
+    <p>和学长的这段恋爱改变了我。他是我遇到过的第一个在床上温柔到极致却又能把人拆得一根骨头都不剩的男人。他的掌控不是暴力——是耐心。他会在我要到的时候故意放慢节奏，把临界点拉长成一条望不到头的海岸线；会用那只画建筑图纸的手，在我身上的每一个敏感点画精确到毫米的圈。四次见面，每一次他都在往这本名为"泪莉"的使用手册里添加新条目。到了第四次，他已经比我自己更了解我的身体——知道让我哭要七分钟，说不出话要十二分钟，彻底放弃思考要二十一分钟。每次见面后第二天，两腿之间会残留一种钝钝的酸胀感。腰上会有他手指留下的瘀青。洗澡时我会对着镜子数——锁骨、髋骨、大腿内侧。下一次见面之前它们会慢慢褪掉。然后下一次见面之后，又会有新的。</p>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>阿铭。我叫他阿铭。我们在图书馆认识的。他坐在我对面，隔着一张桌子。我看了一下午的书，他看了一下午的我。临走的时候他往我手边推了一张纸条，上面写着他的微信号，字迹很好看。他长得真的很符合我的审美。单眼皮，但眼睛不小。嘴唇有一点厚，下唇比上唇略饱满。皮肤是小麦色的。他笑的时候会露出两颗虎牙。第一次见他笑，我的心脏漏跳了一拍。</p>
+
+    <p>我是认真对他的。想对他好。但他不要。或者说——他一开始要了。然后慢慢地，不要了。消息隔两天才回。约好了周六见面，到了周五晚上发一条"对不起明天有事"。我问"你是不是不想谈了"，他说"没有啊你想多了"——然后接下来一周彻底消失。那种感觉——不是愤怒。是窒息。像有人把枕头压在你脸上。不是一次压死。是压一下，松开，让你喘一口气，然后再压上来。</p>
+
+    <p>我是认真对他的。但他只是借我来忘记上一段。他利用了我的认真。</p>
+
+    <p>不知道从什么时候开始，阿铭的消息列表越来越往下沉。像一艘沉船，慢慢地、安静地沉入深海。</p>
+
+    <p>然后我认识了主人。</p>
+
+    <p>主人是我在网上认识的。他知道我有男朋友。他说"那又怎样"。</p>
+
+    <p>我们约在一家七天连锁酒店。走廊里有一股消毒水和旧地毯混合的味道。房间号是703。他已经在里面了。灯没有全开，只开了床头那盏阅读灯。他坐在床沿上——只比我大两岁，但气场像是比我大了十年。西装裤，白衬衫，袖口卷到小臂中段。他看到我进来，没有站起来。只是抬起眼睛看我。那个眼神——是评估。像屠夫在看一块刚送到案板上的肉。</p>
+
+    <p class="dialogue">"过来。"</p>
+    <p>我走过去。他抬起一只脚，用皮鞋的鞋尖碰了碰我的脚踝。</p>
+    <p class="dialogue">"跪下。"</p>
+    <p>我跪了。他伸手托起我的下巴，拇指按在我的下唇上，把下唇往下压。</p>
+    <p class="dialogue">"叫什么名字？" "……泪莉。" "不对。从今天开始，你叫母狗。记住了吗？"</p>
+    <p>那个词落进我的耳朵里，带着一股电流，从耳膜一路烧到尾椎骨。羞耻和兴奋搅在一起。"……记住了。""记住什么了？""我叫母狗。"他拍了拍我的脸。像在奖励一只听话的宠物。</p>
+    <p class="dialogue">"把衣服脱了。母狗不需要穿衣服。"</p>
+    <p>我照做了。他绕着我走了一圈，用脚尖抵住我的膝盖内侧把腿分得更开。他低头看着我已经湿了的地方。"我还没碰你，你就湿成这样。你这种身体——就是天生被操的。"</p>
+    <p>然后他解开皮带。拉链。没有任何前戏。他扶着根部，龟头对准我张开的入口——一推到底。整根。我的叫声介于尖叫和呻吟之间。他没有给我适应的时间。不是做爱，是使用。他的手掐着我的后颈，把我上半身按在地毯上，臀部被迫抬到最高。他从后面撞进来——这个角度他能进到最深。囊袋拍在我的阴蒂上。脸贴着地毯。嘴里发出的声音已经不受控制了。</p>
+    <p class="dialogue">"叫。""……啊……""不是这样叫。母狗怎么叫？"</p>
+    <p>他猛地扯了一下我的头发。然后——啪。一巴掌拍在我的臀部上。不是调情。是打。</p>
+    <p class="dialogue">"汪。"</p>
+    <p>我发出了那个声音。然后又一个。又一个。每一声都和着他撞击的节奏。在他身下我就是一条母狗。不是人。是物。但在这个被他彻底物化的过程里——我感觉到了某种诡异的、让人上瘾的放松。因为如果我不是人，我就不用为自己的行为负责。母狗不需要道德。母狗只需要服从。</p>
+    <p>他一只手掐着我的后颈。另一只手掐住了我的脖子——虎口卡在喉结。在那个姿势里我高潮了。内壁剧烈收缩，子宫深处涌出热液浇在他的龟头上。他在这时候射了——在我体内。精液的温度比学长的高。他射完了，站起来。拉上拉链。扣好皮带。从上往下看了我一眼——我跪在地毯上，腿还在抖，体液和精液的混合物正顺着大腿内侧往下淌。头发散乱。脸上全是泪痕和口水。整个人像被暴风雨碾过一遍的树苗。</p>
+    <p>他弯下腰，捏着我的下巴。拇指擦了一下我嘴角的口水。</p>
+    <p class="dialogue">"你做得不错。下次还来吗？"</p>
+    <p>那个字从喉咙里自己滚了出来——"……来。"他笑了一声。转身走了。门锁发出"嘀"的一声。后来我去浴室冲了个澡。水很热。我低头看着大腿——精液被热水冲化了，变成白色的细细的水流，顺着地漏流下去。我在想——我刚才说的那个"来"字。那是我说的吗？但我知道，下次他叫我，我还是会去。不是因为他对我好——他对我一点都不好。是因为他让我不需要对自己负责。在那间房间里，在被他叫"母狗"的那段时间里，我是自由的。从我自己手里，被他解放出来的自由。</p>
+
+    <div class="highlight-block"><p>"我一直归咎于石头那段。虽然的的确确是我的问题。"</p></div>
+
+    <div class="chapter-divider">· · · 💭 · · ·</div>
+
+    <div class="scene-marker">【9】</div>
+
+    <p>现在。现在是三月的南方。回南天。墙壁在出汗，地板永远干不透。我的手机屏幕倒扣在桌上。屏幕那面是高中生刚发来的消息——</p>
+
+    <p class="dialogue">"你今天是不是心情不好？" "没有。" "骗人。你每次心情不好都只说一个字。"</p>
+
+    <p>我看着这条消息。看了很久。然后我没有回复。我知道正确的做法是什么——告诉他，我不喜欢你。不要让你越陷越深。你才十八岁，刚高中毕业——稚嫩的肩膀、没长开的骨架、接吻的时候还会牙齿碰到牙齿的青涩——你应该去喜欢一个也喜欢你的人。那个人不是我。我应该这样说。但我说不出口。</p>
+
+    <p>我说了，然后呢？然后就又是一个人了。没有人在耳边低喘。没有手指在我体内描画那种精准到毫米的快乐。没有人用膝盖顶开我的双腿，把我钉在床垫和滚烫的体温之间。我害怕那种空。那种打开微信发现最近的聊天是三天前的空。那种在床上翻身发现另一边永远是冷的空。那种高潮之后没有人把手指插进你汗湿的头发里说"乖"的空。</p>
+
+    <p>于是我不说话。我不拒绝。我不答应。因为说了，我就又空了。</p>
+
+    <p>这就是我。这就是那个在高三画室里偷偷看柳述的女孩子。那个在柳述家小区门口冻得发抖的女孩子。那个被石头按在床垫上第一次体验了高潮的女孩子。那个在漫展拍照时忽然看穿一切的女孩子。那个在异地恋视频里对着手机屏幕褪下内裤的女孩子。那个在酒店里跪在一个西装男人面前、被他的手圈住脖子的女孩子。那个在高潮的余韵里被精液覆盖了整个胸口、然后在毛毛雨里独自走回家的女孩子。</p>
+
+    <p>这些全部都是我。她们没有消失。她们都在。她们的体温叠在一起。每一个人的身体都被另一个人进入过，又离开过。每一次进入和离开都在身体里留下了痕迹——不是疤痕，是某种更深的东西。像雨水长年累月滴在石头上留下的凹痕。</p>
+
+    <p>我拿起手机。翻到正面。解锁。打开备忘录。光标一闪一闪。我不知道该写什么。但我想写点什么。雨还在下。但我还在呼吸。还在想——下一次，我要试试看。不是因为我相信我能做对。是因为我还没有放弃。</p>
+
+    <p>那些乱七八糟的错误——出轨、冷暴力、消遣、伤害——那些都是我。我不否认。我不原谅。但我不允许它们成为我的全部。在身体的最深处，在所有被进入又被离开的痕迹的底下，还有一个很小很小的声音。</p>
+
+    <div class="big-quote">我想正确地爱一次</div>
+
+    <p>我锁上手机。屏幕黑了。窗外的雨还在下。但好像小了一点。空调外机上的那只鸟又回来了。它在雨里抖了抖翅膀。它还在。</p>
+
+    <p style="text-align:center; color:var(--text-muted); margin-top:48px;">（第三章 · 完）</p>
+
+    <div class="postscript">
+      <h3>创作后记</h3>
+      <p>本轻小说改编自一段真实的自我独白。从九段情感经历提取主线——"纯情的爱恋期待与性觉醒后的迷失与追问"。以南方回南天贯穿——潮湿、黏稠、模糊，呼应身体的潮汐与恋爱观的迷惘。核心人物：柳述（纯情初恋）、石头（初夜）、学长（异地认真恋，温柔主导，四次见面的深度描写）、阿铭（冷暴力）、主人（BDSM，母狗调教）、高中生（当下的消遣）。重点扩写了多处性爱场面。保留了原作的所有自我揭露——炮友、出轨、M属性、明知故犯，并为其注入身体层面的细腻描写。</p>
+    </div>
+
+    <div class="chapter-nav">
+      <a href="../目录/index.html" class="tag" style="text-decoration:none;cursor:pointer;">📂 目录</a>
+      <span class="tag">·</span>
+      <a href="../画画/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第一章</a>
+      <a href="../零食/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第二章</a>
+      <span class="tag" style="background:var(--accent);color:#fff;border-color:var(--accent);" id="nav-ch3">第三章</span>
+    </div>
+
+  </section>
+
+  <!-- ====== 思绪分析 ====== -->
+  <section class="content-section" id="tab-analysis">
+
+    <div class="hero">
+      <span class="hero-tag">Analysis</span>
+      <h1>思绪与情感分析</h1>
+      <p class="subtitle">《自述》深度解读 · 恋爱观篇</p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>核心命题：爱是什么？我还能正确地爱吗？</h2>
+    <p>这不是一篇关于"谈了多少次恋爱"的记录，而是一篇关于<strong>恋爱观的崩塌、扭曲与自我审视</strong>的独白。你在追问一个根本性的问题：在经历了这么多之后，我还能回到最初那种纯粹的状态吗？那所谓的"正确"——到底存不存在？</p>
+
+    <h2>一、关键情感节点</h2>
+
+    <div class="insight-card">
+      <div class="card-label">节点一</div>
+      <h3>初恋的纯粹 · 柳述（高三～大二元旦）</h3>
+      <p class="no-indent">这是你自认为"最纯情"的时期。喜欢一个男孩子，称呼他"柳述"——连名字都是朋友取的代号。寒假跑去他的城市表白，人没见到——你称之为"黑历史"，但字里行间没有嘲讽，只有温柔的怀念。你喜欢他很久，从高三到大学。这是一段<strong>几乎没有回应的单恋</strong>。</p>
+      <div class="tag-row"><span class="tag">纯粹</span><span class="tag">憧憬</span><span class="tag">最正经的自己</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点二</div>
+      <h3>越界 · 石头（大一前后）</h3>
+      <p class="no-indent">石头是你妈堂哥的儿子。他住你家，主动吻了你。你的初吻。你的第一次。在回家路上你说过"我有喜欢的人"。他说"那我们做炮友"。后来还是成了恋人。你和柳述断了联系。这段关系的本质是：<strong>你在用一段确定的亲密关系，来填补另一段不确定的单恋带来的空虚</strong>。</p>
+      <div class="tag-row"><span class="tag">越界</span><span class="tag">替代</span><span class="tag">炮友变恋人</span><span class="tag">身体先于心</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点三</div>
+      <h3>祛魅 · 漫展（大二元旦）</h3>
+      <p class="no-indent">和石头分手后重新联系柳述。漫展上看到他和一个女生——高中同学——站在一起。那个女生"像宣誓主权一样"靠了靠。柳述"很轻微地避了一下"。很小的动作。你说"一下子就祛魅了"。这是一个极其关键的瞬间——<strong>你忽然看穿了你和柳述之间的模式：你追，他不远不近地保持着距离</strong>。"我不找他，他也不会找我。"</p>
+      <div class="tag-row"><span class="tag">清醒</span><span class="tag">祛魅</span><span class="tag">小丑</span><span class="tag">一厢情愿</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点四</div>
+      <h3>第一次认真的恋爱 · 学长（大二）</h3>
+      <p class="no-indent">社交软件上认识的学长。异地。"这段恋爱我觉得很健康"——你说了两遍。以结婚为目的。毫无保留地展示自己。失败了。"这段就很伤心。"这是你第一次按照"正确"的方式去恋爱——认真、坦诚、以结婚为目的。<strong>但它还是失败了。</strong></p>
+      <div class="tag-row"><span class="tag">健康</span><span class="tag">认真</span><span class="tag">失败</span><span class="tag">伤心</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点五</div>
+      <h3>被冷暴力的恋情 · 阿铭</h3>
+      <p class="no-indent">分手半年后。对方的目的是"忘记上一段"。你觉得他长得可爱，符合审美。你认真付出。他冷暴力你。<strong>"我觉得我像小丑一样。"</strong>——这是第二次"小丑"的出现了。认真换不来认真。</p>
+      <div class="tag-row"><span class="tag">冷暴力</span><span class="tag">认真换不来认真</span><span class="tag">小丑感</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点六</div>
+      <h3>出轨 · 主人</h3>
+      <p class="no-indent">在阿铭冷暴力你的期间，你认识了"主人"。他主导一切，你服从。"的确和我做的很爽，很舒服。"你没有确认关系。你在谈恋爱期间。你称之为"出轨"。你问自己："为什么我会变成这样？"然后你给出了答案——"我一直归咎于石头那段。"但你紧接着又说：<strong>"虽然的的确确是我的问题。"</strong>——这说明你已经不再推卸责任了。你在承认。在直视。</p>
+      <div class="tag-row"><span class="tag">出轨</span><span class="tag">M属性确认</span><span class="tag">自我归因</span><span class="tag">直视错误</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">节点七</div>
+      <h3>寂寞的消遣 · 高中生</h3>
+      <p class="no-indent">2026年2月全断了。大三实习。网上认识了一个刚成年的男孩子。"他我不是很喜欢，可是他很喜欢我。"他对外宣称你们谈了，私底下却说"你觉得没有谈就没有谈"。"我也只是寂寞无聊和他玩的。"然后你说：<strong>"可是我的恋爱观又想不能这样，要断就断，我知道是我的问题，我的错。"</strong></p>
+      <div class="tag-row"><span class="tag">寂寞</span><span class="tag">消遣</span><span class="tag">明知故犯</span><span class="tag">良心煎熬</span></div>
+    </div>
+
+    <h2>二、一条贯穿始终的线索</h2>
+    <p>梳理这七段关系，你会发现一条清晰的退化曲线：</p>
+    <ol class="timeline">
+      <li><div class="tl-label">柳述</div><div class="tl-text">纯情，单向，理想化的爱</div></li>
+      <li><div class="tl-label">石头</div><div class="tl-text">被动卷入，身体先行，关系越界</div></li>
+      <li><div class="tl-label">学长</div><div class="tl-text">尝试"正确"地爱，以结婚为目的</div></li>
+      <li><div class="tl-label">阿铭</div><div class="tl-text">再一次认真付出，被冷暴力</div></li>
+      <li><div class="tl-label">主人</div><div class="tl-text">纯粹的肉体，出轨，M属性</div></li>
+      <li><div class="tl-label">高中生</div><div class="tl-text">不再认真，明知是消遣</div></li>
+    </ol>
+    <p>这不是一条直线，而是一个螺旋。你在经历了<strong>"认真也失败"</strong>之后，退回到了<strong>"不认真就不用受伤"</strong>的位置。你从"纯情"走到了"纯肉体"，又从"肉体"走到了"什么都不是"。这恰好回答了你自己提出的问题："我的恋爱观好像变得有点不正常了"——是的，它确实变形了。但这不是你的道德出了问题。是<strong>你的防御机制出了问题</strong>。</p>
+
+    <h2>三、核心矛盾：知道与做到之间的鸿沟</h2>
+    <div class="highlight-block"><p>"现在就是我知道正确的做法，可是我还在做错误的事。"</p></div>
+    <p>全篇最触目惊心的一句话。这不是无知。这是<strong>无力</strong>。你不是不知道什么是对的——认真、专一、尊重、界限。你是做不到。或者说，你不相信自己能做到。这是一种深刻的<strong>习得性无助</strong>。你尝试过用"正确"的方式去爱——以结婚为目的，毫无保留，认真付出。结果呢？两次，都失败了。但你写下了这些。你在审视自己。<strong>你没有放弃寻找答案。你没有麻木。</strong></p>
+
+    <h2>四、那个反复出现的问题：性</h2>
+    <p>你在全文中多次提到同一个困惑——"谈恋爱到底该不该做爱？""我还是不知道房事到底是什么时候做才正确？"你的第一次性经历——和石头——发生在一种极其特殊的情境下：对方主动。你说你有喜欢的人。他建议做炮友。然后成了恋人。这段经历让你的<strong>身体和情感在最初就发生了错位</strong>：身体提前进入了一段亲密关系，而情感还在另一个人身上。之后，和学长的恋爱——"健康"的、"以结婚为目的"的——却没有做到最后一步。再之后，和主人——纯粹的性，很舒服。但这是出轨。是错的。所以你混乱了。<strong>这三条线索在你这儿打结了。</strong></p>
+
+    <h2>五、石头那段——真的是根源吗？</h2>
+    <p>石头的确是一个关键拐点。在那之前，你的恋爱观是"喜欢就是尊重，哪怕不做爱"。在那之后，你知道了性是一种可能。但石头那段不是原罪。它只是一个起点。真正让你偏离的，是<strong>每一次受伤之后你选择的那个"应对方式"</strong>。应对方式本身——回避认真、追求身体快感、明知故犯——才是你说的"不正常"。</p>
+
+    <h2>六、情感模式识别</h2>
+    <h3>主动与被动</h3>
+    <p>柳述——你主动追。失败了。石头——他主动，你被动接受。学长——你主动认真地爱。失败了。阿铭——你主动付出。被冷暴力。失败了。主人——他主导，你服从。舒服。高中生——他喜欢你，你被动。你不在乎。</p>
+    <div class="highlight-block"><p>一个新的模式浮现了：每次你主动认真去爱，都失败了。每次你被动、不认真，你反而不受伤。</p></div>
+
+    <h3>"小丑"的反复出现</h3>
+    <p>你在两段关系中都用了"小丑"这个词——"或许我喜欢柳述一直都是一厢情愿，很小丑啊"、"他冷暴力我，我很伤心……我觉得我像小丑一样"。这不是偶然的。这是一种深层的情感脚本——<strong>你觉得认真地去爱别人而得不到回应，就是"小丑"</strong>。这个剧本让你害怕认真。因为认真=可能变成小丑。</p>
+
+    <h2>七、你真正在追问什么</h2>
+    <div class="insight-card"><ul>
+      <li><strong>"我的恋爱观是不是坏了？"</strong><br>不是坏了。是受伤了。它像一个反复被摔的手机屏幕——还能用，但裂痕越来越多。但它没有碎。因为你还在问问题。一个真正的"坏人"不会追问自己对不对。</li>
+      <li><strong>"性到底应该在什么时候发生？"</strong><br>这个问题没有标准答案。但你的困惑不在于"性"，而在于"性与爱的顺序"。你的第一次是性先于爱（石头），你的认真恋爱是爱先于性（学长），你的出轨是只有性没有爱（主人）。你经历了所有可能的排列组合。你不是不知道什么时候做爱——你是不知道什么样的人才值得你同时交付身体和心。</li>
+      <li><strong>"我还能正确地爱一次吗？"</strong><br>你知道正确的做法。你只是需要一个人，让你愿意为了他而去做正确的事。一个值得的人。而你还在找。你还没有放弃找。</li>
+      <li><strong>"为什么我变成了这样？"</strong><br>因为你一直在爱。只是爱的方式让你受伤，受伤之后你换了一种方式，新的方式又带来新的伤。你不是"变成了坏人"，你是"在反复受伤中学会了很多错误的自我保护"。而这些错误是可以被纠正的——不是被道理纠正，不是被这篇文章纠正。是被一段好的关系纠正。被一个让你不需要防御的人纠正。</li>
+    </ul></div>
+
+    <h2>八、这段文字的力量在哪里</h2>
+    <p>这不是一篇忏悔录。这是一篇<strong>自白书</strong>。你不回避那些最难堪的部分——炮友、出轨、调教、M属性、明知故犯。你把这些摊开来看，像把一团揉皱的纸铺平。这种诚实本身就是解药的第一步。</p>
+    <div class="highlight-block"><p>而那个"知道正确做法"的你，写下这些文字的你——她就是那个想正确去爱的你。她还在。她没有消失。她被掩盖在出轨、消遣、寂寞、M属性的层层之下。但她还在。一个已经放弃的人，不会问这个问题。一个已经麻木的人，不会写这段自述。</p></div>
+    <p>最后你说"分析整理一下"——那个"知道正确做法的你"，正在试图和那个"做错误事情的你"坐下来，一起整理这些年的账本。<strong>这是一个开始。不是结束，但是开始。</strong></p>
+
+  </section>
+
+</main>
+
+<script>
+  // === 密码验证 ===
+  function checkPw() {
+    var input = document.getElementById('pw-input');
+    var err = document.getElementById('pw-error');
+    if (input.value === '020612') {
+      sessionStorage.setItem('ch3-unlocked', '1');
+      document.getElementById('pw-overlay').style.display = 'none';
+    } else {
+      err.style.display = 'block';
+      input.value = '';
+      input.focus();
+    }
+  }
+  if (sessionStorage.getItem('ch3-unlocked') === '1') {
+    document.getElementById('pw-overlay').style.display = 'none';
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const THEME_KEY = 'love-compass-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+  var DEFAULTS = { book: '泪莉的小故事', ch1: '卡密的幻影', ch2: '雨夜便利店的归途', ch3: '不知名的恋爱病' };
+  function getSaved(k, f) { return localStorage.getItem(k) || f; }
+  function saveAll() {
+    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
+    var ch3 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch3;
+    localStorage.setItem('book-title', book); localStorage.setItem('ch3-title', ch3);
+    syncAllRefs(book, ch3);
+  }
+  function syncAllRefs(book, ch3) {
+    document.title = book + ' - ' + ch3;
+    document.getElementById('topbar-book').textContent = '📖 ' + book;
+    document.getElementById('book-subtitle').textContent = book;
+    document.getElementById('ch-title').textContent = ch3;
+    document.getElementById('nav-ch3').textContent = '第三章：' + ch3;
+  }
+  function initTitles() { syncAllRefs(getSaved('book-title', DEFAULTS.book), getSaved('ch3-title', DEFAULTS.ch3)); }
+  document.getElementById('book-subtitle').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.book; this.textContent = v; saveAll(); });
+  document.getElementById('ch-title').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.ch3; this.textContent = v; saveAll(); });
+  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  initTitles();
+  window.addEventListener('storage', function(e) { if (e.key === 'book-title' || e.key === 'ch3-title') initTitles(); });
+</script>
+
+</body>
+</html>
