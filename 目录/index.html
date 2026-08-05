@@ -19,6 +19,8 @@
     --accent2-soft: #e0edf5;
     --accent3: #9b4d8a;
     --accent3-soft: #f2e0ed;
+    --accent4: #5a8a6a;
+    --accent4-soft: #e0f0e6;
     --border: #e5ddd0;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
     --radius: 12px;
@@ -37,6 +39,8 @@
     --accent2-soft: #1a2a34;
     --accent3: #c070a4;
     --accent3-soft: #3a2834;
+    --accent4: #6aaa7a;
+    --accent4-soft: #1a3424;
     --border: #3a3428;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
@@ -112,10 +116,13 @@
   .chapter-card.ch2:hover { border-color: var(--accent2); }
   .chapter-card.ch3:hover { border-color: var(--accent3); }
 
+  .chapter-card.ch4:hover { border-color: var(--accent4); }
+
   .chapter-card .ch-num { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
   .chapter-card.ch1 .ch-num { color: var(--accent); }
   .chapter-card.ch2 .ch-num { color: var(--accent2); }
   .chapter-card.ch3 .ch-num { color: var(--accent3); }
+  .chapter-card.ch4 .ch-num { color: var(--accent4); }
 
   .chapter-card .ch-title { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
   .chapter-card .ch-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
@@ -169,6 +176,13 @@
       <div class="ch-title" id="ch3-link-title">不知名的恋爱病</div>
       <div class="ch-hint">回南天 · 恋爱 · 自我审视</div>
     </a>
+
+    <a href="../自我介绍/index.html" class="chapter-card ch4" id="ch4-card">
+      <span class="ch-icon">🪞</span>
+      <div class="ch-num">第四章</div>
+      <div class="ch-title" id="ch4-link-title">衣柜与海鸥</div>
+      <div class="ch-hint">名字 · 身份 · 自我认知</div>
+    </a>
   </div>
 
   <p class="edit-hint">💡 点击书名即可修改，章节标题会自动同步到各页面</p>
@@ -192,6 +206,7 @@
   const DEFAULT_CH1 = '卡密的幻影';
   const DEFAULT_CH2 = '雨夜便利店的归途';
   const DEFAULT_CH3 = '不知名的恋爱病';
+  const DEFAULT_CH4 = '衣柜与海鸥';
 
   function getSaved(key, fallback) {
     return localStorage.getItem(key) || fallback;
@@ -204,6 +219,7 @@
     document.getElementById('ch1-link-title').textContent = getSaved('ch1-title', DEFAULT_CH1);
     document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
     document.getElementById('ch3-link-title').textContent = getSaved('ch3-title', DEFAULT_CH3);
+    document.getElementById('ch4-link-title').textContent = getSaved('ch4-title', DEFAULT_CH4);
   }
 
   // Init
@@ -211,6 +227,7 @@
   document.getElementById('ch1-link-title').textContent = getSaved('ch1-title', DEFAULT_CH1);
   document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
   document.getElementById('ch3-link-title').textContent = getSaved('ch3-title', DEFAULT_CH3);
+  document.getElementById('ch4-link-title').textContent = getSaved('ch4-title', DEFAULT_CH4);
   document.title = getSaved('book-title', DEFAULT_BOOK);
 
   // Book title editable
