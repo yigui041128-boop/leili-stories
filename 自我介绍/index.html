@@ -7,39 +7,22 @@
 <title>泪莉的小故事--自我介绍</title>
 <style>
   :root {
-    --bg: #faf8f5;
-    --surface: #fffefb;
-    --surface-alt: #f2f0e8;
-    --text: #2c2416;
-    --text-secondary: #6b5e4a;
-    --text-muted: #9b8c74;
-    --accent: #5a8a6a;
-    --accent-soft: #e0f0e6;
-    --border: #dde5dc;
+    --bg: #faf8f5; --surface: #fffefb; --surface-alt: #f2f0e8;
+    --text: #2c2416; --text-secondary: #6b5e4a; --text-muted: #9b8c74;
+    --accent: #5a8a6a; --accent-soft: #e0f0e6; --border: #dde5dc;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
-    --radius: 10px;
-    --reading-width: 720px;
+    --radius: 10px; --reading-width: 720px;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .dark {
-    --bg: #161a17;
-    --surface: #1e221e;
-    --surface-alt: #242a26;
-    --text: #e0dcd0;
-    --text-secondary: #a0b0a4;
-    --text-muted: #687868;
-    --accent: #6aaa7a;
-    --accent-soft: #1a3424;
-    --border: #303834;
+    --bg: #161a17; --surface: #1e221e; --surface-alt: #242a26;
+    --text: #e0dcd0; --text-secondary: #a0b0a4; --text-muted: #687868;
+    --accent: #6aaa7a; --accent-soft: #1a3424; --border: #303834;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; font-size: 17px; }
-  body {
-    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
-    background: var(--bg); color: var(--text); line-height: 1.9;
-    transition: background var(--transition), color var(--transition); min-height: 100vh;
-  }
+  body { font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif; background: var(--bg); color: var(--text); line-height: 1.9; transition: background var(--transition), color var(--transition); min-height: 100vh; }
   .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: background var(--transition), border-color var(--transition); }
   .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
   .topbar-actions { display: flex; align-items: center; gap: 8px; }
@@ -55,24 +38,19 @@
   .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 12px; }
   .hero .subtitle { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
   .hero .divider { width: 48px; height: 3px; background: var(--accent); margin: 28px auto; border-radius: 2px; opacity: 0.6; }
-  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; line-height: 1.4; }
-  h2:first-of-type { margin-top: 0; }
+  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; line-height: 1.4; } h2:first-of-type { margin-top: 0; }
   h3 { font-size: 1.15rem; font-weight: 700; margin: 40px 0 12px; color: var(--text-secondary); letter-spacing: 0.03em; border-left: 3px solid var(--accent); padding-left: 14px; }
-  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; }
-  p.no-indent { text-indent: 0; }
+  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; } p.no-indent { text-indent: 0; }
   .scene-marker { text-align: center; margin: 48px 0 32px; color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.2em; }
   .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
   .chapter-divider { text-align: center; margin: 40px 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5; user-select: none; }
   [contenteditable] { border-bottom: 2px dashed transparent; border-radius: 4px; padding: 2px 8px; outline: none; transition: border-color var(--transition); cursor: text; display: inline-block; }
-  [contenteditable]:hover { border-bottom-color: var(--border); }
-  [contenteditable]:focus { border-bottom-color: var(--accent); }
+  [contenteditable]:hover { border-bottom-color: var(--border); } [contenteditable]:focus { border-bottom-color: var(--accent); }
   .dialogue { margin: 8px 0 8px 2em; padding: 0; text-indent: 0; color: var(--text-secondary); font-style: italic; }
   .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; box-shadow: var(--shadow); transition: background var(--transition), border-color var(--transition); }
   .insight-card .card-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
-  .insight-card ul { list-style: none; padding: 0; }
-  .insight-card li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; transition: border-color var(--transition); }
-  .insight-card li:last-child { border-bottom: none; }
-  .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
+  .insight-card ul { list-style: none; padding: 0; } .insight-card li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; transition: border-color var(--transition); }
+  .insight-card li:last-child { border-bottom: none; } .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
   .highlight-block { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 18px 24px; margin: 28px 0; border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; color: var(--text-secondary); text-indent: 0; }
   .highlight-block p { text-indent: 0; margin: 0; }
   .big-quote { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--accent); padding: 40px 20px; letter-spacing: 0.06em; line-height: 1.8; }
@@ -81,12 +59,11 @@
   .tag { font-size: 0.78rem; padding: 3px 12px; border-radius: 16px; background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); transition: all var(--transition); }
   .three-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 28px 0; }
   .name-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--shadow); transition: all var(--transition); }
-  .name-card h4 { font-size: 1.1rem; margin-bottom: 8px; color: var(--accent); letter-spacing: 0.06em; }
-  .name-card .nc-gender { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+  .name-card h4 { font-size: 1.1rem; margin-bottom: 6px; color: var(--accent); letter-spacing: 0.06em; }
+  .name-card .nc-role { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
   .name-card .nc-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; text-align: left; }
   .postscript { margin-top: 64px; padding: 32px 28px; background: var(--surface-alt); border-radius: var(--radius); border: 1px dashed var(--border); transition: all var(--transition); }
-  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; }
-  .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
+  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; } .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
   .chapter-nav { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
   @media (max-width: 600px) { html { font-size: 15px; } .main { padding: 80px 18px 48px; } .hero h1 { font-size: 1.8rem; } .topbar { padding: 0 12px; } .btn-tab { padding: 5px 12px; font-size: 0.78rem; } .insight-card { padding: 16px 18px; } .topbar-title { font-size: 0.9rem; } .three-cols { grid-template-columns: 1fr; } }
   @media print { .topbar { position: static; } .main { padding-top: 24px; } }
@@ -117,115 +94,116 @@
 
     <div class="scene-marker">【1】</div>
 
-    <p>六月的傍晚。宿舍里只有我一个人。</p>
+    <p>十一月的傍晚。实习公司的空调总算修好了，但暖气片又开始咣当咣当地响，像有人在墙壁深处敲打某种没有节奏的鼓点。</p>
 
-    <p>空调报修三天了还没来修。窗外的蝉叫得像在比赛。我把头发随便拢成低马尾——几缕碎发从耳后滑出来，黏在后颈上。眼镜片上映着电脑屏幕的光。屏幕上是一张还没勾完线的摸鱼，角色的脸和我上次画的那个完全不一样。</p>
+    <p>我坐在靠窗的工位上，对着屏幕上一排灰色按钮发呆。UI 界面。圆角从 4px 改到 5px。产品经理在群里发了一个大拇指。我把手机翻过来扣在桌上，对着天花板上的日光灯眨了眨眼睛。灯管两头发黑，闪的时候有轻微的电流声。</p>
 
-    <p>手机震了一下。葡萄发来一张截图——她最近在实习，每天累得要死，唯一的消遣是翻以前的空间说说。截图里是某个动漫角色的同人图，分辨率低得像用座机拍的。QQ名字是——</p>
+    <p>实习生群里有人在发消息。五个人。四个是我认识的，ID 都是正常名字——小陈、阿杰、思思、老王。第五个人只发过一条消息，是入职那天说的"大家好"，头像是默认的灰色剪影。ID 叫——</p>
 
     <p>衣柜。</p>
 
-    <p>我盯着那两个字看了很久。</p>
+    <p>我在搜索框里输入这两个字。聊天记录只有一条。"大家好"。发送时间是三个月前。没有人回复他。不是冷落——是那个群太吵了，几十条"收到""辛苦了""今天吃什么"把那条消息冲得无影无踪。但我记得。入职那天我正在改按钮的圆角，余光扫到屏幕上弹出来的入群通知。衣柜加入了群聊。那个灰色剪影在通知栏里闪了一下，像一个不认识的人从窗外路过。</p>
 
-    <p>蝉忽然集体安静了一秒。又炸开了。</p>
+    <p>我点开他的资料卡。性别：未设置。朋友圈：一条横线。签名：空的。</p>
 
-    <p class="dialogue">"哈哈哈哈我今天翻到我以前的空间，看到你以前的网名笑死我了。"</p>
-    <p class="dialogue">我回了一个句号。</p>
-    <p class="dialogue">"你还用这个名字吗。"</p>
-    <p class="dialogue">"一直用。"</p>
+    <p>这个人存在过吗？还是他只是注册了一个账号，然后忘了？</p>
 
-    <p>她沉默了几秒。然后发来三个大拇指。她就是这样的人。葡萄。只用大拇指的数量来表达情绪。三个是"我懂了"。五个是"好厉害"。十个以上是"我爱你"。我和她从高中认识到现在，她从没说过"我爱你"，但发过至少二十次十个以上的大拇指。</p>
-
-    <p>我关掉对话框。点开QQ的个人信息页面。顶部的昵称——衣柜。从我初三寒假到现在。从那个因为新冠疫情关在家里看《魔法禁书目录》的冬天开始。七年了。</p>
+    <p>窗外有鸟飞过。我合上电脑。那个灰色剪影停在我脑子里，不走了。</p>
 
     <div class="chapter-divider">· · · 🪞 · · ·</div>
 
     <div class="scene-marker">【2】</div>
 
-    <p>二零二零年。初三寒假。新冠疫情。</p>
+    <p>周六。便利店。</p>
 
-    <p>那是我人生里最漫长的寒假。学校停课，小区封控。我在家里待了四十三天没出过门。没觉得难受。因为有番看。《魔法禁书目录》。一百多集。从第一季开始补。</p>
+    <p>我从货架上拿了一盒草莓百奇，一瓶乳酸菌饮料。收银台后面站着一个我没见过的男生——不是平时那个戴耳机看视频的女生。他穿着便利店的绿色围裙，里面是一件浅灰色的卫衣，袖口卷到手腕，露出一截干干净净的手臂。戴眼镜。斯斯文文的。给人感觉——长辈会喜欢的那种。小孩子也会。他扫条形码的时候没用扫码枪，一个数字一个数字地按，动作不快但很稳。</p>
 
-    <p>一开始我对佐天泪子没什么感觉。主角团四个人，她没有超能力，没有战斗力，唯一的特长是掀裙子。我觉得她很吵。但不知道从哪一集开始——可能是她在街上捡到那个废弃的玩偶，洗干净放在书包里背着走的那一集——我发现我的眼睛开始追着她跑。她没有超能力。但她会帮一个陌生的、坏掉的玩偶找一个家。她会在所有人都在打架的时候蹲下来系小孩的鞋带。</p>
+    <p class="dialogue">"十五块。"</p>
 
-    <p>她在剧里换了无数套衣服。弹幕刷着"海澜之泪，爷的衣柜"——一个很烂的谐音梗。但我喜欢。我把那行字设成了QQ名。两个月后觉得太长，缩成最后两个字。</p>
+    <p>我递过去二十。他找了我一张五块。纸币是新的，折痕很利，像刚从 ATM 里吐出来的。</p>
 
-    <p>衣柜。</p>
+    <p class="dialogue">"你是在对面那栋楼实习的吗？"他突然问。</p>
+    <p class="dialogue">"……对。"</p>
+    <p class="dialogue">"我经常看到你晚上来买东西。"</p>
 
-    <p>高三的时候有人问过我为什么叫衣柜。一个不太熟的同学，看到我的QQ名，说"有什么含义吗，感觉很酷"。我当时应该编一个很帅的解释。比如"衣是伪装，柜是容器"之类的。但我没有。我说——"衣柜好好听，叫起来也很顺嘴。"她愣了一下，说"哦"。大概觉得我很无趣。但我没有说谎。"衣柜"读起来是第四声加第三声——舌头从上颚弹下来，干脆利落。像把一扇柜门啪地关上。好听。就是好听。这就是我当时的全部想法。</p>
+    <p>我不知道怎么接这句话。他把塑料袋递过来。袋子里只有一份草莓百奇，一瓶乳酸菌。外面开始下雨了。不是暴雨——是那种细密的、不打招呼的毛毛雨，落在便利店门口的红色塑料桶里，发出很轻的啪嗒声。</p>
 
-    <p>只是用着用着——初中、高中、大学——身边所有人都开始叫我衣柜。教室里有人喊"衣柜老师叫你"。表白墙上有人写"衣柜你今天画的那张图好好看"。漫展排队的时候有人从背后拍我肩膀"衣柜你怎么也来了"。它变成了我的第二个名字。比身份证上的那个更像我。</p>
+    <p class="dialogue">"你没带伞？"</p>
+    <p class="dialogue">"没有。"</p>
 
-    <p>那时候我很中二。想着以后如果画画出名了，就用"衣柜"这个名字打天下。黑历史。但我不羞耻。中二不是假的。中二是还没有被世界拍扁的、对未来仍然抱有幻觉的自己。</p>
+    <p>他从收银台下面翻出一把透明塑料伞。"借你。下次来还就行。"我接过伞。伞柄上贴了一小条纸胶带，上面写着一个名字——</p>
+
+    <p>海鸥。</p>
+
+    <p class="dialogue">"你叫海鸥？"</p>
+    <p class="dialogue">"嗯。你呢。"</p>
+    <p class="dialogue">"……泪莉。"</p>
+
+    <p>他点了点头。没有说"好名字"或者"很特别"。只是点了点头。便利店的门发出"叮咚"一声，我撑开伞走进雨里。走到拐角的时候回头看了一眼——他弯着腰在整理货架最底层的小饼干，透明塑料盒，盖子扣得不紧。围裙的带子在背后打了个松垮垮的结。</p>
+
+    <p>我忽然想起来——衣柜也在那个实习群里。海鸥在便利店上班。我每天从实习公司走到便利店，再走回出租屋。这条路线上，我们三个的位置刚好排成一条直线。公司。便利店。出租屋。衣柜。海鸥。泪莉。</p>
+
+    <p>我不知道这个排列有什么意义。也许没有。也许只是我习惯给所有东西找规律——画画的习惯，画人体要先画骨架，画骨架要先定比例。但世界不是一张画布。世界上的三条线不一定交汇。</p>
 
     <div class="chapter-divider">· · · 🪞 · · ·</div>
 
     <div class="scene-marker">【3】</div>
 
-    <p>高一流行画oc。班上至少七个人在搞——每个人一个小本本，写身高体重生日性格超能力。我取不出名字。写了好几个都不对。然后我想起佐天泪子。从她那里拿一个字吧。"泪"。再然后我想起小鸟游六花——《中二病也要谈恋爱》里那个戴眼罩的女孩子。日文名"りっか"，rika，谐音"莉卡"。</p>
+    <p>后来我在一个绘画平台上搜了"衣柜"。</p>
 
-    <p>泪。莉。泪莉。</p>
+    <p>搜出来几百个结果。我翻到第三页，看到一张画。画的是一个站在天台边上的角色，背对画面，风吹起头发。看不出性别。肩线不够宽也不够窄。腰线藏在宽松的卫衣里。头发到肩膀——比短发长比长发短。整张画的色调是那种接近灰色的蓝，像冬日下午四点半的天空。笔触很稳。不是那种"好看"的稳——是那种"知道自己要画什么"的稳。</p>
 
-    <p>我在名字下面划了两条横线。像签了字。</p>
+    <p>我往下翻。这个账号只有十二张画。最早一张是三年前发的，最近一张是半年前。没有文字描述。没有标签。没有互动。像一个没有人住的房间。但有人在打扫。</p>
 
-    <p>那天晚上我用自动铅笔在速写本上画了第一张"泪莉"。画完觉得脸太圆。第二天又画一张。脸太尖。再画一张。眼睛太大。后来画了好多张，没有两张一样的。阿水说"你这个oc怎么每次都长得不一样"，我说"她在进化"，阿水说"进化不是变脸"。</p>
+    <p>我在最近那张画下面留了一条评论。</p>
 
-    <p>但我喜欢这个名字。喜欢到把它用在电脑上——系统用户名是"泪莉"。喜欢到把她想象成——一个女孩子。低马尾。眼镜。雀斑。白色T恤配棕色格子衫。牛仔裤洗到发白。会一点web安全——看B站教程学的，能在虚拟机里跑几个渗透命令，但从来没真的黑过任何东西。不是技术不行。是胆子不够。文文静静。坐在教室角落不主动说话。但其实私底下是m。</p>
+    <p class="dialogue">"好看。"</p>
 
-    <p>这个"私底下是m"的部分不是设定。是后来在恋爱里一点一点发现的。那是另一个故事了。</p>
+    <p>我留完之后觉得自己很傻。"好看"。就这么两个字。高二的时候我在 QQ 空间发画，底下的评论也是"好看"——没有主语，没有宾语，一个没有指向的形容词。但现在我做了同样的事。因为我也不知道该说什么。</p>
 
-    <p>总之。泪莉。这个从两个最喜欢的角色名字里拼出来的女孩。她慢慢从oc变成了我。这个故事的主角是她。因为她是那个愿意站在光里的我。</p>
+    <p>我关掉页面。数位板的指示灯亮着。窗外雨停了。路灯把湿漉漉的马路铺了一层黄铜。</p>
 
     <div class="chapter-divider">· · · 🪞 · · ·</div>
 
     <div class="scene-marker">【4】</div>
 
-    <p>大二。秋天。我注册了一个新账号。在某绘画平台。头像还没换。简介还是空的。光标在"用户名"那一栏一闪一闪。</p>
+    <p>海鸥。</p>
 
-    <p>我需要一个新名字。不是衣柜。不是泪莉。是另一个。因为那个学期开始，我对自己的画产生了一种很深的不满意。我知道自己还不够好。"衣柜"是那个觉得自己能打天下的中二小孩。"泪莉"是那个正在摸索的女孩子。但我还需要一个——能让我在不够好的时候安心练习的名字。</p>
+    <p>我又去了那家便利店。不是去买东西——是去还伞。伞已经晾干了，叠好，用那根纸胶带重新绑住。走到门口的时候发现他不在收银台。换回了那个戴耳机的女生。</p>
 
-    <p>一个练习名。</p>
+    <p>我把伞放在收银台上。"这个——还给海鸥。"女生看了我一眼。然后把伞放到收银台下面的抽屉里。</p>
 
-    <p>我在备忘录里打了几个候选。"练习号001"——太像机器人。"小号"——太随意。都不对。然后刷到了一张漫画。两只海鸥站在码头的木桩上。</p>
+    <p class="dialogue">"他说你可能会来。"</p>
+    <p class="dialogue">"……他说了？"</p>
+    <p class="dialogue">"嗯。他说'如果有个人来还伞，帮我谢谢她'。"</p>
 
-    <p class="dialogue">"我们这一生要飞向何方？"</p>
-    <p class="dialogue">"我打算去码头整点薯条。"</p>
-    <p class="dialogue">"你弄错了。我问的是我们穷其一生追求的东西。"</p>
-    <p class="dialogue">"去码头整点薯条。"</p>
+    <p>我站在收银台前面，手心有一点点出汗。便利店的暖黄灯光照在一排排零食包装袋上，照在冷柜嗡嗡响的门把手上。我忽然很想问他——你叫什么名字。不是海鸥。是你另外一个名字。你会不会也有一个名字，像衣柜一样藏在某个地方，像泪莉一样只在深夜的画布上活过来。但我没有问。</p>
 
-    <p>我盯着看了三十秒。笑了。码头对面是大海。大海对面是什么没人知道。但码头上有薯条。你不需要现在就飞向远方。你只需要下一站是码头。</p>
-
-    <p>海鸥。我把这个名字填进用户名。简介打了一行字："去码头整点薯条。"</p>
-
-    <p>然后我在这个号上画了很多。练习。全是练习。懒得勾线、懒得上色、透视歪掉的几何体。发出去之后有人在底下评论"海鸥今天又摸鱼了"。有人问"为什么叫海鸥"。我说"因为码头有薯条"。他说"不懂"。我说"没关系"。</p>
-
-    <p>海鸥是我的跑道。在这条跑道上，跌跤是被允许的。画得烂是被允许的。不需要一鸣惊人。不需要打天下。后来我发现我不只在画画上用它。游戏、音乐、任何我觉得自己"还不够好"的领域——我都用海鸥。海鸥不是一个过渡的名字。海鸥是一个永久的避风港。</p>
-
-    <p>海鸥是男生。阳光小狗类型。邻家大哥哥。斯斯文文戴眼镜。长辈和小孩子都喜欢的那种。正能量的。他是我想成为的那种人。不是恋爱意义上的。是做人意义上的。</p>
+    <p>我买了一盒草莓百奇。付钱。走出去。门口那个红色塑料桶还在接着雨棚漏下来的水。水滴砸在水面上，啪嗒。每隔一秒一下，然后又一下。</p>
 
     <div class="chapter-divider">· · · 🪞 · · ·</div>
 
     <div class="scene-marker">【5】</div>
 
-    <p>有一天下午。没课。我坐在宿舍靠椅上。</p>
+    <p>十二月。实习最后一天。</p>
 
-    <p>我把三个账号的个人信息页同时打开。三个窗口并排放在屏幕上。左边：衣柜。性别未设置。QQ头像还是那张低分辨率的同人图。中间：海鸥。性别男。头像是一只海鸥剪影。右边：泪莉。性别女。头像是一张没有脸的oc摸鱼——低马尾，格子衫，暖黄色背景。</p>
+    <p>产品经理请全组喝奶茶。大家围在茶水间，聊明年毕业后的打算。有人说要考研，有人说要北漂，有人说要回老家考公。我靠着窗户站着，手里的奶茶凉了一半。不知道谁说了一句"对了，你们知道那个衣柜吗——就是那个从来没说过话的实习生"。有人说"不知道"。有人说"是不是那个入群之后再也没发过消息的"。有人说"他可能根本没来上班吧，远程挂了个名"。</p>
 
-    <p>三个窗口。三个名字。三个我。</p>
+    <p>产品经理说："他今天来了。在楼下搬东西。"</p>
 
-    <p>衣柜是中性的。不定义自己。他只是存在。从初三开始就被所有人认识。他是底座。海鸥是我想成为的——阳光的、温暖的、永远不把负面情绪挂在脸上的。他是理想。泪莉是真实的——不太会打扮。有几颗雀斑。眼镜片后面的眼睛有时候发亮有时候暗淡。会画画但画得不够好。会谈恋爱但谈得不够好。还在犯错。还在哭。还在问"我到底算什么"。</p>
+    <p>茶水间忽然安静了一秒。然后大家继续聊考研和北漂。</p>
 
-    <p>她们都在。没有彼此否定。</p>
+    <p>我放下奶茶。坐电梯下楼。一楼大厅里堆着几个纸箱，上面贴着"回收"的标签。保洁阿姨推着清洁车从旁边经过。没有人。我绕到纸箱后面，看到一张便签贴在最上面的箱子上。黄色的便利贴。字迹很淡，铅笔写的。</p>
 
-    <p class="dialogue">衣柜说：我是你被世界记住的名字。<br>海鸥说：我是你在还不够好时保护你的名字。<br>泪莉说：我是你愿意站在光里的名字。</p>
+    <p>"实习结束。祝大家好。——衣柜"</p>
 
-    <p>我关掉前两个窗口。留下第三个。然后打开画布。新建图层。在空白上——画了一张脸。低马尾。眼镜。雀斑。不大不小的眼睛。嘴角翘着一点——不是笑，是"我在听你说"的弧度。安安静静的。像一个认识了很久但一直没见面的人。我画了两个小时。比之前任何一张oc都认真。勾完线上完色。传到了那个旧号的头像上。</p>
+    <p>旁边画了一只海鸥。不是那种"会画画的人画的"——线条歪歪扭扭的，翅膀一只大一只小，嘴巴张着，好像在叫。很笨拙。但看得出来是海鸥。</p>
 
-    <p>她终于有了脸。</p>
+    <p>我站在那几个纸箱前面站了好一会儿。然后我从包里翻出速写本，撕下一张纸。在上面画了一个低马尾戴眼镜的女孩子，旁边写了一行字——</p>
 
-    <p>窗外的蝉叫得没那么响了。窗帘缝里透进来路灯的橘色光。我把椅子往后仰，看着天花板上的裂纹。</p>
+    <p>"你好。我是泪莉。"</p>
 
-    <p class="dialogue">然后我对自己说——"你好。我是泪莉。"</p>
+    <p>我把纸折好，塞进纸箱的缝隙里。不知道谁会看到。也许没人。也许保洁阿姨会把它们一起收走。也许衣柜会回来拿箱子，然后发现那张纸条。也许不会。但我放了。</p>
 
     <div class="chapter-divider">· · · 🪞 · · ·</div>
 
@@ -233,19 +211,21 @@
 
     <p>现在是现在。</p>
 
-    <p>热可可凉了。数位板亮着。屏幕上是一张画到一半的摸鱼——这次好像终于和上次有点像了。</p>
+    <p>坐在你面前读这段文字的现在。窗外是深蓝色的夜空。数位板亮着。热可可冒着最后一缕蒸汽。</p>
 
-    <p>我低头看了看自己今天的衣服。白T恤，领口有一小块洗不掉的咖啡渍。棕色格子衫搭在椅背上。牛仔裤右腿膝盖处磨出了白色纬线。然后我发现——我今天穿的就是泪莉。不是刻意的。只是早上在衣柜里随便抓的。但这就是她。</p>
+    <p>我有时候想——在同一座城市里，是不是一直都这样。有人和你擦肩而过，却不知道彼此的名字被同一个人写在纸条上。有人在便利店递给你一把伞，却不知道你后来在画布上画了一只歪歪扭扭的海鸥。有人在实习群里发了一条"大家好"，却不知道有一个人记住了三个月。</p>
 
-    <p>衣柜是她。海鸥是她。泪莉是她。三个名字。三种衣服。但穿衣服的人只有一个。</p>
+    <p>衣柜。海鸥。泪莉。三条线。没有交汇。但它们在同一个平面上。而那个平面——就是这座城市。就是这条路。就是从公司到便利店到出租屋的那条路。就够了。</p>
 
-    <p>她还在画。还在犯错。还在凌晨一点对着速写本发呆。还在追问自己到底算不算喜欢画画。还在失眠的深夜盯着天花板上的裂纹。还在活。还在变成自己。</p>
+    <p>我拿起笔。笔尖落在数位板上。画布是空的。我在想——也许下一张画，可以把三个人都画进去。一个站天台边上看不清脸的人。一个在便利店收银台后面扫条形码的人。一个低马尾戴眼镜有雀斑低着头走路的人。</p>
+
+    <p>他们不认识。但他们都在。</p>
 
     <p style="text-align:center; color:var(--text-muted); margin-top:48px;">（第四章 · 完）</p>
 
     <div class="postscript">
       <h3>创作后记</h3>
-      <p>本轻小说改编自一段关于三个名字——衣柜、泪莉、海鸥——的真实独白。从名字起源展开：衣柜（初三·QQ名）→ 泪莉（高一·oc）→ 海鸥（大学·练习名），构成三个时期的分层与整合。首次详细描写泪莉的外貌：低马尾、眼镜、雀斑、白T恤+格子衫+牛仔裤。海鸥意象——"去码头整点薯条"，成为"允许不完美"的哲学。结尾：日常中发现"自己穿的就是泪莉"——自我认知落在日常里。</p>
+      <p>本轻小说将衣柜、泪莉、海鸥改编为同一个世界里的三个独立角色。衣柜：实习群里从不发言的神秘人。海鸥：便利店店员，借出一把伞。泪莉：UI实习生，在两者之间行走。三条线不交汇，但在同一平面上——宿命不是相遇，是共同存在。</p>
     </div>
 
     <div class="chapter-nav">
@@ -269,68 +249,45 @@
       <div class="divider"></div>
     </div>
 
-    <h2>核心命题：名字是灵魂的容器——"我"到底是谁？</h2>
-    <p>这不是一篇简单的"自我介绍"。这是一篇关于<strong>身份的分层与整合</strong>的独白。你在追溯一个根本性的问题：泪莉、衣柜、海鸥——这三个名字，究竟是不同的面具，还是同一个灵魂的三个侧面？</p>
+    <h2>核心命题：三个名字，一座城市，一种宿命</h2>
+    <p>衣柜、泪莉、海鸥——三个名字被放在同一个世界里，不是作为同一个人的不同身份，而是作为<strong>三个独立的人</strong>。他们或许认识，或许不认识。但他们的名字被某种看不见的线串在一起。</p>
 
-    <h2>一、关键情感节点</h2>
+    <h2>一、三个角色，三种存在</h2>
 
-    <div class="insight-card">
-      <div class="card-label">节点一</div>
-      <h3>衣柜的诞生 · 初三寒假·新冠疫情</h3>
-      <p class="no-indent">"海澜之泪，爷的衣柜"——这个梗来自《魔法禁书目录》的佐天泪子。一开始只是随便换的QQ网名，因为太长缩成了"衣柜"。然后这个名字就长在了身上。初中、高中、大学——所有人都叫你衣柜。你想用这个名字"打天下"。你说这很中二。但你说的时候没有嘲笑自己。</p>
-      <div class="tag-row"><span class="tag">起点</span><span class="tag">中二</span><span class="tag">被看见</span><span class="tag">最初的野心</span></div>
+    <div class="three-cols">
+      <div class="name-card">
+        <h4>衣柜</h4>
+        <div class="nc-role">中性 · 实习生</div>
+        <div class="nc-desc">没有性别标识。头像灰色，朋友圈空白。只发过一条"大家好"。离职时留下一张纸条，旁边画了一只歪歪扭扭的海鸥。</div>
+      </div>
+      <div class="name-card">
+        <h4>泪莉</h4>
+        <div class="nc-role">女 · UI实习生</div>
+        <div class="nc-desc">低马尾、眼镜、雀斑。画画的。记住了一切——衣柜的消息，海鸥的伞。她是故事的眼睛。</div>
+      </div>
+      <div class="name-card">
+        <h4>海鸥</h4>
+        <div class="nc-role">男 · 便利店店员</div>
+        <div class="nc-desc">阳光的。斯斯文文戴眼镜。借出一把伞。记住了一个还伞的人。唯一主动伸出手的人。</div>
+      </div>
     </div>
 
-    <div class="insight-card">
-      <div class="card-label">节点二</div>
-      <h3>泪莉的诞生 · 高一·oc取名</h3>
-      <p class="no-indent">"泪"来自佐天泪子，"莉"来自小鸟游六花的"rika"。两个最喜欢的角色拼成了一个名字。但你说"每次画oc都不长一个样"——这个名字被赋予了无数张面孔。然后它溢出到电脑、床、被子，到"任何喜欢的东西"。泪莉不再是一个oc。<strong>泪莉变成了你。</strong></p>
-      <div class="tag-row"><span class="tag">拼图</span><span class="tag">投射</span><span class="tag">从角色到自我</span></div>
-    </div>
+    <h2>二、宿命的结构：不交汇的线</h2>
+    <p>三个人的位置构成一条直线：<strong>公司（衣柜）——便利店（海鸥）——出租屋（泪莉）</strong>。但三条线没有交汇。宿命不是相遇——是你不知道的时候，和某人站在同一条直线上。</p>
+    <div class="highlight-block"><p>这是一种极其东方式的宿命观：不是戏剧性的"原来你也在这里"，而是"你可能永远不知道，但你们确实共同存在过"。</p></div>
 
-    <div class="insight-card">
-      <div class="card-label">节点三</div>
-      <h3>海鸥的诞生 · 大学·完美主义的妥协</h3>
-      <p class="no-indent">"我们这一生要飞向何方？""去码头整点薯条。"——那个著名的海鸥漫画。你取了"海鸥"作为练习期用的名字。这是一种很温柔的自欺——给自己一个台阶，允许自己不够好。<strong>给自己一个跑道，允许自己在起飞之前先跑一段。</strong></p>
-      <div class="tag-row"><span class="tag">完美主义</span><span class="tag">练习期</span><span class="tag">自我宽容</span><span class="tag">码头与远方</span></div>
-    </div>
+    <h2>三、名字作为连接</h2>
+    <p>衣柜的名字出现在实习群里。海鸥的名字贴在伞柄上。泪莉的名字写在她自己画的纸条上。名字不是"自我定义"——是<strong>"连接的方式"</strong>。三个名字在这个世界里互相寻找。不是人在找。是名字在找。</p>
 
-    <div class="insight-card">
-      <div class="card-label">节点四</div>
-      <h3>三个名字的共存</h3>
-      <p class="no-indent">衣柜：中性。不定义自己。他是底座。海鸥：男生。阳光温暖正能量。他是理想。泪莉：女生。低马尾、眼镜、雀斑、会画画但画得不够好、私下是m。她是真实。<strong>"这三个名字我都很喜欢，都是'我'。"</strong></p>
-      <div class="tag-row"><span class="tag">整合</span><span class="tag">多面体</span><span class="tag">自我接纳</span></div>
-    </div>
-
-    <h2>二、一条贯穿始终的线索</h2>
-    <p>你用了七年时间，完成了三件事：① 找到一个可以被别人记住的名字（衣柜）② 创造一个可以承载自我的名字（泪莉）③ 准备一个可以在不够好时保护自己的名字（海鸥）。</p>
-    <p>这三个名字，是三个时期的你叠在一起：衣柜 → 想被世界看到的自己（中二期）。泪莉 → 向内探索的自己（自我认同期）。海鸥 → 允许自己不完美的自己（成熟期）。</p>
-    <p>你说"目前这个故事是泪莉了"——所以泪莉是这三者之中，被你选中的那一个。<strong>她是那个愿意站在光里的你。</strong></p>
-
-    <h2>三、与前三章的关联</h2>
-    <p>第一章追问"我到底喜不喜欢画画"——而这章解释了画画的载体是谁：是一个从oc变成自我投射的女孩子。第二章的核心是一方通行提着零食带最终之作回家——而你喜欢一方通行，比他想象的更深，你连"泪莉"这个名字的"泪"，都来自和他同一部作品的角色。第三章的核心矛盾是"知道正确但做不正确"——而这章提供了新的线索：泪莉"外表文静，私下是m"，你不是在第三章才"变成"这样的，你从一开始就知道自己是一个"反差"的人。</p>
-
-    <h2>四、情感模式与心理内核</h2>
-
-    <h3>命名作为控制的仪式</h3>
-    <p>你给东西命名——网名、oc名、电脑、床、被子。命名是一种最古老的魔法：知道一个东西的真名，就能理解它。你命名自己三次，说明你在反复地、从不同角度地理解自己。<strong>每一次都不够。但每一次都更近了。</strong></p>
-
-    <h3>完美主义与海鸥悖论</h3>
-    <div class="highlight-block"><p>海鸥的逻辑是："在我足够好之前，我用一个低调的名字。"但第一章里你说"两年后的自己也在骂现在的我"——你永远不会觉得自己足够好。所以海鸥不是一个过渡。海鸥是一个永久的避风港。而"去码头整点薯条"——这句话的真意是：别想那么远。先做眼前的事。先画下一张。</p></div>
-
-    <h3>中性作为一个选择</h3>
-    <p>衣柜是"中性"的。你可以是女（泪莉），也可以是男（海鸥）。你不是在逃避性别。你是在拒绝被性别定义。<strong>衣柜先于泪莉和海鸥存在——在你选择成为一个"女孩子"之前，你已经选择成为一个"不被定义的人"。</strong>这种自由，是你所有身份的地基。</p>
-
-    <h2>五、你真正在表达什么</h2>
+    <h2>四、与前三章的关系</h2>
     <div class="insight-card"><ul>
-      <li><strong>"我是谁？"</strong><br>你是衣柜（被世界记住的名字）。你是泪莉（低马尾、眼镜、雀斑、画画、m）。你是海鸥（阳光、温暖、正能量、码头整点薯条）。你不是一个。你是三个。三个都是真的。</li>
-      <li><strong>"为什么是泪莉？"</strong><br>因为泪莉是那个"愿意被看见"的你。衣柜太抽象了——他是一个符号。海鸥太完美了——他是一个理想。泪莉有雀斑。泪莉是m。泪莉画不好画。泪莉不够好。所以泪莉可以做故事的主角。</li>
-      <li><strong>"这个故事要往哪里去？"</strong><br>你说"目前这个故事是泪莉了"。"目前"这个词很重要——说明你知道，也许有一天你会写衣柜的故事。会写海鸥的故事。或者你会写他们三个相遇的故事。但现在——你选择泪莉。你选择那个不完美的、在摸索的、还在问"我到底喜不喜欢画画"的女孩子。就像你在第三章结尾说的——"我想正确地爱一次。"这一次，从正确地认识自己开始。</li>
+      <li>前三章是泪莉的向内探索——画画、孤独、恋爱。</li>
+      <li>第四章忽然拉开了镜头。原来泪莉只是这张画的一部分。</li>
+      <li>从"我"变成了"我们"——不是在一起的"我们"，是<strong>共同存在但互不相识的"我们"</strong>。</li>
     </ul></div>
 
-    <h2>六、这段文字的位置</h2>
-    <p>前三章是一个"向外的"弧线：画画（我与创作）→ 零食（我与孤独）→ 恋爱（我与他人）。第四章转向了"向内的"：自我介绍（我与名字）→ 我是一个什么样的人？</p>
-    <div class="highlight-block"><p>所以它不是故事的终点。它是故事的中转站。它解释了前面发生的一切，也为后面将要发生的一切埋下伏笔。泪莉——低马尾戴眼镜有雀斑、会web安全、私下是m的那个女孩子——她是一个足够复杂、足够真实的人。她可以承载任何故事。</p></div>
+    <h2>五、那张纸条</h2>
+    <p>衣柜在纸箱上画了海鸥。泪莉在纸条上画了自己，塞进同一个纸箱。这是全篇唯一一次"交汇"——不是面对面的，是两张纸在同一个纸箱里。没有人知道它们在一起。<strong>但它们在。</strong></p>
 
   </section>
 
@@ -350,33 +307,31 @@
     var isDark = html.classList.toggle('dark');
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   }
-  if (localStorage.getItem(THEME_KEY) === 'dark') {
-    document.documentElement.classList.add('dark');
-  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.classList.add('dark');
-  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') document.documentElement.classList.add('dark');
+  else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+
   var DEFAULTS = { book: '泪莉的小故事', ch4: '衣柜与海鸥' };
-  function getSaved(k, f) { return localStorage.getItem(k) || f; }
-  function saveAll() {
-    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
-    var ch4 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch4;
-    localStorage.setItem('book-title', book); localStorage.setItem('ch4-title', ch4);
-    syncAllRefs(book, ch4);
+  function getSaved(k,f){ return localStorage.getItem(k)||f; }
+  function saveAll(){
+    var book=document.getElementById('book-subtitle').textContent.trim()||DEFAULTS.book;
+    var ch4=document.getElementById('ch-title').textContent.trim()||DEFAULTS.ch4;
+    localStorage.setItem('book-title',book); localStorage.setItem('ch4-title',ch4);
+    syncAllRefs(book,ch4);
   }
-  function syncAllRefs(book, ch4) {
-    document.title = book + ' - ' + ch4;
-    document.getElementById('topbar-book').textContent = '📖 ' + book;
-    document.getElementById('book-subtitle').textContent = book;
-    document.getElementById('ch-title').textContent = ch4;
-    document.getElementById('nav-ch4').textContent = '第四章：' + ch4;
+  function syncAllRefs(book,ch4){
+    document.title=book+' - '+ch4;
+    document.getElementById('topbar-book').textContent='📖 '+book;
+    document.getElementById('book-subtitle').textContent=book;
+    document.getElementById('ch-title').textContent=ch4;
+    document.getElementById('nav-ch4').textContent='第四章：'+ch4;
   }
-  function initTitles() { syncAllRefs(getSaved('book-title', DEFAULTS.book), getSaved('ch4-title', DEFAULTS.ch4)); }
-  document.getElementById('book-subtitle').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.book; this.textContent = v; saveAll(); });
-  document.getElementById('ch-title').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.ch4; this.textContent = v; saveAll(); });
-  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
-  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  function initTitles(){ syncAllRefs(getSaved('book-title',DEFAULTS.book),getSaved('ch4-title',DEFAULTS.ch4)); }
+  document.getElementById('book-subtitle').addEventListener('blur',function(){var v=this.textContent.trim()||DEFAULTS.book;this.textContent=v;saveAll();});
+  document.getElementById('ch-title').addEventListener('blur',function(){var v=this.textContent.trim()||DEFAULTS.ch4;this.textContent=v;saveAll();});
+  document.getElementById('book-subtitle').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();}});
+  document.getElementById('ch-title').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();}});
   initTitles();
-  window.addEventListener('storage', function(e) { if (e.key === 'book-title' || e.key === 'ch4-title') initTitles(); });
+  window.addEventListener('storage',function(e){if(e.key==='book-title'||e.key==='ch4-title')initTitles();});
 </script>
 
 </body>
