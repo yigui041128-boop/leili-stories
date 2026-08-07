@@ -21,6 +21,10 @@
     --accent3-soft: #f2e0ed;
     --accent4: #5a8a6a;
     --accent4-soft: #e0f0e6;
+    --accent5: #b8783c;
+    --accent5-soft: #f2e4d0;
+    --accent6: #c46a7a;
+    --accent6-soft: #f5e0e5;
     --border: #e5ddd0;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
     --radius: 12px;
@@ -41,6 +45,10 @@
     --accent3-soft: #3a2834;
     --accent4: #6aaa7a;
     --accent4-soft: #1a3424;
+    --accent5: #d4985a;
+    --accent5-soft: #3a2a1a;
+    --accent6: #d48a94;
+    --accent6-soft: #3a2228;
     --border: #3a3428;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
@@ -117,12 +125,16 @@
   .chapter-card.ch3:hover { border-color: var(--accent3); }
 
   .chapter-card.ch4:hover { border-color: var(--accent4); }
+  .chapter-card.ch5:hover { border-color: var(--accent5); }
+.chapter-card.ch6:hover { border-color: var(--accent6); }
 
   .chapter-card .ch-num { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
   .chapter-card.ch1 .ch-num { color: var(--accent); }
   .chapter-card.ch2 .ch-num { color: var(--accent2); }
   .chapter-card.ch3 .ch-num { color: var(--accent3); }
   .chapter-card.ch4 .ch-num { color: var(--accent4); }
+.chapter-card.ch5 .ch-num { color: var(--accent5); }
+.chapter-card.ch6 .ch-num { color: var(--accent6); }
 
   .chapter-card .ch-title { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
   .chapter-card .ch-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
@@ -183,6 +195,21 @@
       <div class="ch-title" id="ch4-link-title">衣柜与海鸥</div>
       <div class="ch-hint">名字 · 身份 · 自我认知</div>
     </a>
+
+    <a href="../堂姐/index.html" class="chapter-card ch5" id="ch5-card">
+      <span class="ch-icon">🍽</span>
+      <div class="ch-num">第五章</div>
+      <div class="ch-title" id="ch5-link-title">洗碗池边的倒影</div>
+      <div class="ch-hint">家族 · 镜像 · 代际理解</div>
+    </a>
+
+    <a href="../朋友——柚子/index.html" class="chapter-card ch6" id="ch6-card">
+      <span class="ch-icon" id="ch6-secret" title="✝" style="cursor:pointer;" onclick="event.preventDefault();event.stopPropagation();promptSecret()">✝</span>
+      <div class="ch-num">第六章</div>
+      <div class="ch-title" id="ch6-link-title">名为柚子的女孩</div>
+      <div class="ch-hint">友情 · 贝斯 · 学会说"不"</div>
+    </a>
+
   </div>
 
   <p class="edit-hint">💡 点击书名即可修改，章节标题会自动同步到各页面</p>
@@ -207,6 +234,8 @@
   const DEFAULT_CH2 = '雨夜便利店的归途';
   const DEFAULT_CH3 = '不知名的恋爱病';
   const DEFAULT_CH4 = '衣柜与海鸥';
+  const DEFAULT_CH5 = '洗碗池边的倒影';
+  const DEFAULT_CH6 = '名为柚子的女孩';
 
   function getSaved(key, fallback) {
     return localStorage.getItem(key) || fallback;
@@ -220,6 +249,18 @@
     document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
     document.getElementById('ch3-link-title').textContent = getSaved('ch3-title', DEFAULT_CH3);
     document.getElementById('ch4-link-title').textContent = getSaved('ch4-title', DEFAULT_CH4);
+    document.getElementById('ch5-link-title').textContent = getSaved('ch5-title', DEFAULT_CH5);
+    document.getElementById('ch6-link-title').textContent = getSaved('ch6-title', DEFAULT_CH6);
+  }
+
+  // 第六章隐藏入口
+  function promptSecret() {
+    var pw = prompt('✝');
+    if (pw === '040813') {
+      window.location.href = '../朋友——柚子/hidden.html';
+    } else if (pw !== null && pw !== '') {
+      alert('✝');
+    }
   }
 
   // Init
@@ -228,6 +269,8 @@
   document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
   document.getElementById('ch3-link-title').textContent = getSaved('ch3-title', DEFAULT_CH3);
   document.getElementById('ch4-link-title').textContent = getSaved('ch4-title', DEFAULT_CH4);
+  document.getElementById('ch5-link-title').textContent = getSaved('ch5-title', DEFAULT_CH5);
+  document.getElementById('ch6-link-title').textContent = getSaved('ch6-title', DEFAULT_CH6);
   document.title = getSaved('book-title', DEFAULT_BOOK);
 
   // Book title editable

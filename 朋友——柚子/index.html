@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🐻</text></svg>">
+<title>泪莉的小故事--柚子</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f5f0e8;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #c46a7a;
+    --accent-soft: #f5e0e5;
+    --border: #e5ddd0;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 10px;
+    --reading-width: 720px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --bg: #1a1814;
+    --surface: #221f1a;
+    --surface-alt: #2a2620;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #d48a94;
+    --accent-soft: #3a2228;
+    --border: #3a3428;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 17px; }
+
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    transition: background var(--transition), color var(--transition);
+    min-height: 100vh;
+  }
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 0 24px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: all var(--transition); flex-shrink: 0;
+  }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+  .btn-tab {
+    padding: 7px 16px; border-radius: 20px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text-secondary); cursor: pointer;
+    font-size: 0.85rem; font-family: inherit;
+    transition: all var(--transition); white-space: nowrap;
+  }
+  .btn-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-tab:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+
+  .main { max-width: var(--reading-width); margin: 0 auto; padding: 88px 32px 80px; }
+  .content-section { display: none; }
+  .content-section.active { display: block; }
+
+  .hero { text-align: center; padding: 64px 0 48px; }
+  .hero-tag {
+    display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 14px; border-radius: 20px; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
+  .hero .divider { width: 48px; height: 3px; background: var(--accent); margin: 28px auto; border-radius: 2px; opacity: 0.6; }
+
+  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; }
+  h2:first-of-type { margin-top: 0; }
+  h3 {
+    font-size: 1.15rem; font-weight: 700; margin: 40px 0 12px;
+    color: var(--text-secondary); letter-spacing: 0.03em;
+    border-left: 3px solid var(--accent); padding-left: 14px;
+  }
+
+  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; }
+  p.no-indent { text-indent: 0; }
+
+  .scene-marker {
+    text-align: center; margin: 48px 0 32px; color: var(--text-muted);
+    font-size: 0.9rem; letter-spacing: 0.2em;
+  }
+  .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
+
+  .chapter-divider {
+    text-align: center; margin: 40px 0; color: var(--accent);
+    font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5; user-select: none;
+  }
+
+  [contenteditable] {
+    border-bottom: 2px dashed transparent; border-radius: 4px;
+    padding: 2px 8px; outline: none; transition: border-color var(--transition);
+    cursor: text; display: inline-block;
+  }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--accent); }
+
+  .insight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 28px; margin: 28px 0;
+    box-shadow: var(--shadow);
+  }
+  .insight-card .card-label {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 8px;
+  }
+  .insight-card ul { list-style: none; padding: 0; }
+  .insight-card li {
+    padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8;
+  }
+  .insight-card li:last-child { border-bottom: none; }
+  .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
+
+  .highlight-block {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 18px 24px; margin: 28px 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-style: italic; color: var(--text-secondary); text-indent: 0;
+  }
+  .highlight-block p { text-indent: 0; margin: 0; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; }
+  .tag {
+    font-size: 0.78rem; padding: 3px 12px; border-radius: 16px;
+    background: var(--surface-alt); color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .chapter-nav { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+
+  /* 隐藏入口 */
+  .hidden-door {
+    position: fixed; bottom: 16px; right: 16px; z-index: 50;
+    opacity: 0.15; transition: opacity 0.4s;
+  }
+  .hidden-door:hover { opacity: 0.6; }
+  .hidden-door a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.7rem; display: flex; align-items: center; gap: 4px;
+  }
+
+  @media (max-width: 600px) {
+    html { font-size: 15px; }
+    .main { padding: 80px 18px 48px; }
+    .hero h1 { font-size: 1.8rem; }
+    .topbar { padding: 0 12px; }
+    .btn-tab { padding: 5px 12px; font-size: 0.78rem; }
+    .insight-card { padding: 16px 18px; }
+    .topbar-title { font-size: 0.9rem; }
+  }
+
+  @media print {
+    .topbar { position: static; }
+    .main { padding-top: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar-title" id="topbar-book">📖 泪莉的小故事</span>
+  <div class="topbar-actions">
+    <button class="btn-tab active" data-tab="novel" onclick="switchTab('novel')">轻小说</button>
+    <button class="btn-tab" data-tab="analysis" onclick="switchTab('analysis')">思绪分析</button>
+    <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题">🌓</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ====== 轻小说 ====== -->
+  <section class="content-section active" id="tab-novel">
+
+    <div class="hero">
+      <span class="hero-tag">Light Novel · 朋友篇</span>
+      <h1 id="ch-title" contenteditable="true">名为柚子的女孩</h1>
+      <p class="subtitle" id="book-subtitle" contenteditable="true">泪莉的小故事</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="scene-marker">【1】</div>
+
+    <p>柚子有一个很柚子的习惯——她会在说完一段很长的话之后，忽然沉默两秒，然后说"算了我也不知道我在说什么"。但其实她说的每一句话都很清楚。她只是不确定这些话值不值得被听到。</p>
+
+    <p>我认识柚子是在大一。动漫社的迎新会。她坐在第二排靠走道的位置，穿一件米白色的针织开衫，头发刚到肩膀，发尾有一点自然卷。台上社长在讲本学期活动安排，她在台下拿笔在手册空白处画小十字架——一个接一个，排成一行，像某种只有她自己懂的暗号。</p>
+
+    <p>后来熟了之后我问她为什么画十字架。她说"因为好看"。然后补了一句"而且十字架是竖的和横的交在一起，像一个人站在地平线上"。</p>
+
+    <p>她就是这种人。你问她一个很简单的问题，她会给你一个让你愣两秒的答案。</p>
+
+    <p>柚子给人的第一印象是"温柔成熟知性大姐姐"。不熟的人会觉得她话不多、笑起来很暖、做什么事都稳稳当当。但熟了之后你会解锁另一个柚子——她会在半夜三点给你发一张河马穿芭蕾舞裙的图说"这像我明天要去上班的样子"，会忽然在奶茶店里模仿动漫角色的台词且模仿得极像极羞耻，会在你说"今天好累"的时候发一整段手打小作文来安慰你。</p>
+
+    <p>哦对了，她还弹贝斯。</p>
+
+    <p>我第一次看她弹贝斯是一个周末，在她出租屋那个小得转不开身的阳台上。她坐在一张折叠凳上，贝斯斜抱在怀里，手指在琴弦上走。——不是那种炫技的 slap，是很安静的、像心跳一样的低音。阳光打在她侧脸上，她的眼睛半闭着，睫毛的影子落在颧骨上。</p>
+
+    <p>那一刻我觉得——这个女孩子心里有一个很大很大的世界。只是大部分人只看到了门口的招牌。</p>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>柚子有过四段恋爱。</p>
+
+    <p>第一段在高二。对方叫飞鸟，大一届的学长。典型的现充——打篮球、人缘好、笑起来露出一排整齐的牙齿。同学介绍认识的。</p>
+
+    <p>"他对我花钱很大方。"柚子说。"放假会坐一两个小时的地铁来见我。"</p>
+
+    <p>她说这些的时候语气很平。我们在学校外面的奶茶店里，她拿吸管戳柠檬片，戳了好几下都没戳中。</p>
+
+    <p>"后来呢？"</p>
+
+    <p>"后来他冷暴力。不回消息。和别的女生暧昧。"她把吸管戳进去了。"我就提了分手。"</p>
+
+    <p>她说得很简单。但我知道没有那么简单。柚子是那种会把情绪藏得很好的人——不是故意的，是她自己也不太会处理它们。她会在事发当时说"没事"，然后在某个深夜忽然想起来，一个人安静地难过很久。</p>
+
+    <p>飞鸟是她的初恋。初恋的意义不在于那个人有多好——在于那是第一次有人走进来。然后那个人走出去的时候，在墙上留了一个洞。</p>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>第二段在大二。</p>
+
+    <p>柚子去了一个漫展。她一个人逛，走到同人音乐区的角落时，看到一个男生在翻一本乐谱。他翻得很慢，一页一页，像在书店里看一本很贵的画册。</p>
+
+    <p>她也不知道为什么就站在旁边看了一会儿。然后他抬头了。</p>
+
+    <p>"你也喜欢这个乐队？"</p>
+
+    <p>他叫阿怜。</p>
+
+    <p>阿怜比她大六岁。在医院工作，这次是因为出差顺便来漫展逛逛。"他跟所有人都不一样。"柚子后来跟我说。"他好像对一切事情都能把握住——那种成熟和稳重，不是装出来的。"</p>
+
+    <p>他开始每天给柚子发消息。不是"在干嘛"那种——是发医院里患者送来的鲜花。窗台上的康乃馨、护士站的多肉、一个出院的老奶奶塞给他的苹果。他跟柚子分享患者慢慢康复的事情，说"看到他们好起来，是件很幸福的事"。</p>
+
+    <p>"我喜欢看他笑的样子。"柚子说。"闪闪发亮的——好像是拯救世界的勇者。"</p>
+
+    <p>那年暑假柚子跟舍友去爬山。她拍了山上的云海发给他。然后他告白了。</p>
+
+    <p>"我已经没有办法每天不跟你聊天了。也想分享我生活的一切。"</p>
+
+    <p>柚子失眠了一整夜。她在床上翻来翻去，问自己：我对阿怜是什么样的感情？是因为他太温柔了才吸引我吗？不——不对。我需要他的爱。</p>
+
+    <p>他们在一起了。一年多。他从很远的地方来到她的城市。带她去吃她提过一嘴的蛋糕店，陪她在江边从傍晚走到天黑。柚子变了很多——变得更爱笑了，变得更敢说自己想要什么了。</p>
+
+    <p>但分手来得很突然。他说家里安排了相亲，已经订亲了。拉黑了她所有的联系方式。最后一条短信："我和你在一起真的很幸福。"</p>
+
+    <p>柚子缩在房间角落里，不知道自己哭了多久。然后看到了我随手发的消息——"在干嘛呢？"</p>
+
+    <p>她打过来了。电话接通的那一秒，她什么都没说，只是哭。不是嚎啕大哭——是那种喘不上气的、断断续续的、像溺水的人在水面挣扎的哭声。</p>
+
+    <p>我没问"怎么了"。我拿着手机，在宿舍的走廊里站了很久。走廊的声控灯灭了，我跺了一下脚，亮了。又灭了，又跺了一下。</p>
+
+    <p>"柚子。我在。"</p>
+
+    <p>那个晚上，我陪她说了很多话。不全是关于阿怜的。也说贝斯，说新番，说河马穿芭蕾舞裙。说到她终于笑了一声——很短，像蜡烛被风吹了一下又稳住了。</p>
+
+    <p>后来她跟我说，那天晚上"好像抓住了最后一根稻草"。</p>
+
+    <p>但我知道不是稻草。是她自己抓住了自己。我只是在旁边而已。</p>
+
+    <div class="chapter-divider">· · · ✝ · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>第三段在大四。</p>
+
+    <p>阿怜之后，柚子很长一段时间不接受任何人的靠近。她把自己埋进两件事里：实习，和贝斯。</p>
+
+    <p>她开始去看线下的乐队演出，一个人站在角落，抱着胳膊，盯着贝斯手的手指看完整场。后来自己买了一把二手的——黑色的，琴身上有一道划痕，前主人留下的。</p>
+
+    <p>"直到现在我好好的活着也是贝斯支撑着我。"她后来跟我说。</p>
+
+    <p>在音乐的圈子里，她认识了雪。雪的经历和她很像——被孤立过，被欺负过，找工作不顺利。柚子对他有一种深深的同情。</p>
+
+    <p>雪越来越依赖她。说想要更亲近，想要被拥抱，想要被爱。柚子想：或许他真的需要我呢。</p>
+
+    <p>但在一起之后，不是她以为的样子。雪不出去找工作，出去玩的花费都是柚子出。她实习下班回到家，还要接住他的负面情绪。柚子开始抽烟——"很呛很呛，但是晕晕的。晕晕的让我忘了痛。"</p>
+
+    <p>后来有一天晚上——和雪吵完架之后——她抽完一根烟，躺在床上。眼前像走马灯一样闪过很多东西。然后她开始哭，开始笑，哭着笑着跟自己说话："我只有你了柚子，离开这个世界就会快乐了……"</p>
+
+    <p>第二天，她提了分手。不足四个月。但她用了很长时间才缓过来。</p>
+
+    <p>我那时候也在经历自己的烂摊子——阿铭那段。我们两个像是同一条船上的人，各自在舀各自船舱里的水。但至少——至少知道另一条船上还有一个人。</p>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>第四段很短。</p>
+
+    <p>25年夏天，柚子回了老家。找了份新工作。跟雪完全断联。她还是会去看线下的乐队演出，还是会弹贝斯，还是会和鱼鱼鱼讨论音乐——鱼鱼鱼是我的朋友，高马尾、学霸、打太鼓达人比我厉害十倍，自学吉他。</p>
+
+    <p>然后她在网上认识了修。修的性格很怪，说自己被前任抛弃过，不喜欢太"突显"的人。柚子说先相处看看吧。</p>
+
+    <p>有一次柚子分享了线下乐队活动的信息。柚子说鱼鱼鱼也会去。修表现出了不满——"你就不能单独跟我去吗？"</p>
+
+    <p>活动那天。快结束的时候，修忽然开始扯柚子的胳膊，把她往外面拉。在外面突然大声质问她——"为什么要叫别人来？""你是不是不想跟我单独在一起？"外面休息区的乐手们全部看了过来。</p>
+
+    <p>被那么多双眼睛看着。修的眼神"好像下一秒就要杀掉我的样子"。他要柚子不要交"不三不四"的朋友，强迫她删好友。</p>
+
+    <p>柚子稳住他。假装删了鱼鱼鱼的好友。逃回了外婆家。然后提了不再相处。这是四次恋爱里，她最干脆的一次。从发生到结束，几天。</p>
+
+    <p>后来她跟我说了一段话。我记下来了。</p>
+
+    <p>"柚子一直都是独立有自我的个体。接受不了自己选择的朋友明明很善良却被别人评价和不认可。喜欢不是逼迫也不是控制——那完全是满足自己内心的自卑和没安全感而去掌握他人的人生。真的爱一个人，是认真的对待、负责的、小心的呵护。尊重你爱的人，冷静的沟通——才是真正的。"</p>
+
+    <p>我说："你什么时候学会说这种话了。"</p>
+
+    <p>她说："被逼的。"</p>
+
+    <p>然后我们都笑了。</p>
+
+    <div class="chapter-divider">· · · ✝ · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>现在是现在。</p>
+
+    <p>柚子有了新的男朋友。不是飞鸟那样的现充，不是阿怜那样的勇者，不是雪那样的同病相怜，不是修那样的控制狂。是一个——她用"很正常"来形容的人。</p>
+
+    <p>"很正常是什么意思？"</p>
+
+    <p>"就是——他会好好说话。他不让我猜。他不觉得我跟朋友出去玩有什么问题。他听完我弹贝斯之后会说'这里好像可以再稳一点'——不是夸，也不是贬，就是很认真地听完了然后给意见。很正常。"</p>
+
+    <p>她说"很正常"的时候，语气里有种小心翼翼的珍惜。好像"正常"是一件很珍贵的东西。对她来说，确实是。</p>
+
+    <p>前几天她给我发了一张照片。她和现任的合照——两个人在一个 Livehouse 的门口，背后是散场后的人群和昏黄的路灯。她穿着一件黑色的乐队T恤，贝斯盒斜背在身上。他站在她旁边，没有搂着她，没有摆什么亲密的姿势——就是站在旁边。笑得很正常。</p>
+
+    <p>"他听完我弹贝斯之后说的第一句话是：'你弹低音的时候眼睛会闭上，你知道吗。'"</p>
+
+    <p>"我说我不知道。他说：'下次你闭眼的时候我帮你看着路。'"</p>
+
+    <p>"泪莉这个人是真的存在吗。"</p>
+
+    <p>"存在的。"我回她。"你也是。"</p>
+
+    <p>柚子正在输入了很久。然后发了一个十字架——她画的，简笔画，竖的和横的交在一起。</p>
+
+    <p>"像一个人站在地平线上。"我说。</p>
+
+    <p>"嗯。"她说。"这次是站着的。"</p>
+
+    <p style="text-align:center; color:var(--text-muted); margin-top:48px;">（朋友篇 · 完）</p>
+
+    <div class="chapter-nav">
+      <a href="../目录/index.html" class="tag" style="text-decoration:none;cursor:pointer;">📂 目录</a>
+      <span class="tag">·</span>
+      <a href="../堂姐/index.html" class="tag" style="text-decoration:none;cursor:pointer;">← 第五章</a>
+    </div>
+
+  </section>
+
+  <!-- ====== 思绪分析 ====== -->
+  <section class="content-section" id="tab-analysis">
+
+    <div class="hero">
+      <span class="hero-tag">Analysis</span>
+      <h1>思绪与情感分析</h1>
+      <p class="subtitle">《柚子》深度解读</p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>核心命题：同情是不是爱？</h2>
+    <p>柚子的四段恋爱有一个贯穿的暗线——她总是被"和自己经历相似"或"受过伤"的人吸引。不是一见钟情的火花，不是理性的条件匹配，而是一种更底层的冲动：<strong>这个人需要我</strong>。这份"被需要"——让她一次又一次地走进去了。然后一次又一次地受伤。这不是一个关于"遇人不淑"的故事。这是关于一个人如何从"同情当爱"走到"爱不是拯救"的故事。</p>
+
+    <h2>一、柚子其人</h2>
+    <p>INFP。温柔、慢热、天马行空。第一印象是成熟知性的大姐姐，内心却藏着一整个奇幻世界。弹贝斯。画十字架——"竖的和横的交在一起，像一个人站在地平线上"。敏感，能察觉到别人细微的情绪变化。重视朋友。</p>
+    <p>这些特质加在一起——敏感、共情力强、重视关系、不擅长拒绝——让她在面对"需要她"的人时，很难转身走开。</p>
+
+    <h2>二、四段恋爱的情感弧线</h2>
+
+    <div class="insight-card">
+      <div class="card-label">第一段</div>
+      <h3>飞鸟（高二-高三）—— 初恋与背叛</h3>
+      <p class="no-indent">现充学长。大方、主动。分手原因：冷暴力 + 和其他女生暧昧。这是柚子的初恋，她没有做错什么——对方不忠。但这段经历埋下了第一颗种子：<strong>被抛下的恐惧</strong>。</p>
+      <div class="tag-row"><span class="tag">初恋</span><span class="tag">被背叛</span><span class="tag">信任破裂</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">第二段</div>
+      <h3>阿怜（大二，一年多）—— 被现实拆散的真爱</h3>
+      <p class="no-indent">漫展偶遇。温柔、成熟、稳重——"和所有人都不一样"。在医院工作。相隔六岁。柚子说："我喜欢看他笑的样子，闪闪发亮好像是拯救世界的勇者。"分手来得很突然——家里安排的相亲，已订亲。拉黑所有联系方式。柚子崩溃了，打电话给泪莉。泪莉陪了一整夜。</p>
+      <div class="tag-row"><span class="tag">被选择又被放弃</span><span class="tag">年龄差</span><span class="tag">现实拆散</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">第三段</div>
+      <h3>雪（大四，不足四个月）—— 消耗型关系</h3>
+      <p class="no-indent">音乐圈认识的同好。柚子对他产生了深深的同情——"跟我一样经历过被孤立和欺负"。但他只有消耗：不工作、花柚子的钱、情绪宣泄。柚子开始抽烟。差点活不下去。最终说了"不"。不足四个月，但用了很长时间缓过来。</p>
+      <div class="tag-row"><span class="tag">同情驱动</span><span class="tag">消耗型关系</span><span class="tag">终于说"不"</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">第四段</div>
+      <h3>修（回老家后）—— 控制与逃跑</h3>
+      <p class="no-indent">网络认识。性格偏激。乐队活动上因为鱼鱼鱼也来了而当众质问柚子，强迫她删好友。柚子稳住局面，假装删了，逃回外婆家。<strong>这是四次里最干脆的一次切断——几天。</strong></p>
+      <div class="tag-row"><span class="tag">控制</span><span class="tag">公共羞辱</span><span class="tag">逃跑</span><span class="tag">觉醒</span></div>
+    </div>
+
+    <h2>三、情感模式识别</h2>
+
+    <h3>同情—吸引的循环</h3>
+    <p>飞鸟之后的三段——阿怜、雪、修——都有一个共同点：柚子在他们身上看到了"相似"或"需要被拯救"。每次开局都是"他需要我"。每次结局都是"我被消耗殆尽"。这不是巧合。这是一种模式。</p>
+
+    <h3>从忍受到逃跑</h3>
+    <p>四段关系的应对方式在进化：飞鸟时被动受伤 → 阿怜时崩溃但求助了 → 雪时终于说了"不" → 修时干脆利落地逃跑。从被动到主动，她在变强。</p>
+
+    <h3>贝斯的意义</h3>
+    <div class="highlight-block">
+      <p>"直到现在我好好的活着也是贝斯支撑着我"——在被雪消耗到几乎崩溃之后，是音乐，不是某个人，让她活了下来。贝斯是她自己选的，自己学的，自己弹的。不是任何人的需要，是她自己的。</p>
+    </div>
+
+    <h2>四、柚子学到了什么</h2>
+    <div class="insight-card">
+      <ul>
+        <li><strong>"被需要"不是爱。</strong>同情和爱长得很像，但不是同一种东西。</li>
+        <li><strong>控制不是在乎。</strong>修说"不想让你和别人走太近"——这不是爱，这是占有。</li>
+        <li><strong>消耗型关系必须切断。</strong>柚子终于说了"不"。这个"不"比任何一段甜蜜的开头都更重要。</li>
+        <li><strong>真正的爱不是拯救。</strong>"真的爱一个人，是认真的对待、负责的、小心的呵护。尊重你爱的人，冷静的沟通——才是真正的。"这是她用四段恋爱换来的结论。</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- giscus 评论区 -->
+  <div style="max-width:var(--reading-width);margin:64px auto 0;padding:0 32px;">
+    <h2 style="text-align:center;margin-bottom:24px;">💬 评论区</h2>
+    <script src="https://giscus.app/client.js"
+      data-repo="yigui041128-boop/leili-stories"
+      data-repo-id="R_kgDOTsveLg"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOTsveLs4DCuus"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="1"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+    <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px;">💡 评论区由 giscus 驱动 · 需登录 GitHub 账号</p>
+  </div>
+</main>
+
+<!-- 隐藏入口 -->
+<div class="hidden-door">
+  <a href="hidden.html" title="">✝</a>
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const THEME_KEY = 'brush-gravity-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+
+  var DEFAULTS = { book: '泪莉的小故事', ch5: '洗碗池边的倒影', ch6: '名为柚子的女孩' };
+  function getSaved(key, fallback) { return localStorage.getItem(key) || fallback; }
+  function saveAll() {
+    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
+    var ch6 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch6;
+    localStorage.setItem('book-title', book);
+    localStorage.setItem('ch6-title', ch6);
+    syncAllRefs(book, ch6);
+  }
+  function syncAllRefs(book, ch6) {
+    document.title = book + ' - ' + ch6;
+    document.getElementById('topbar-book').textContent = '📖 ' + book;
+    document.getElementById('book-subtitle').textContent = book;
+    document.getElementById('ch-title').textContent = ch6;
+  }
+  function initTitles() {
+    var book = getSaved('book-title', DEFAULTS.book);
+    var ch6 = getSaved('ch6-title', DEFAULTS.ch6);
+    syncAllRefs(book, ch6);
+  }
+  document.getElementById('book-subtitle').addEventListener('blur', function() {
+    var v = this.textContent.trim() || DEFAULTS.book; this.textContent = v; saveAll();
+  });
+  document.getElementById('ch-title').addEventListener('blur', function() {
+    var v = this.textContent.trim() || DEFAULTS.ch6; this.textContent = v; saveAll();
+  });
+  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  initTitles();
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'book-title' || e.key === 'ch5-title' || e.key === 'ch6-title') initTitles();
+  });
+</script>
+
+</body>
+</html>
