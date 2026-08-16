@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔍</text></svg>">
+<title>泪莉的小故事--大树</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f2eef7;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #6a4a9b;
+    --accent-soft: #eee7f6;
+    --border: #e5dde3;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 10px;
+    --reading-width: 720px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .dark {
+    --bg: #1a1619;
+    --surface: #221e21;
+    --surface-alt: #2a2434;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #9b84c0;
+    --accent-soft: #2a2438;
+    --border: #3a3438;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
+    background: var(--bg); color: var(--text); line-height: 1.9;
+    transition: background var(--transition), color var(--transition); min-height: 100vh;
+  }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: background var(--transition), border-color var(--transition); }
+  .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition); flex-shrink: 0; }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+  .btn-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.85rem; font-family: inherit; transition: all var(--transition); white-space: nowrap; }
+  .btn-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-tab:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+  .main { max-width: var(--reading-width); margin: 0 auto; padding: 88px 32px 80px; }
+  .content-section { display: none; } .content-section.active { display: block; }
+  .hero { text-align: center; padding: 64px 0 48px; }
+  .hero-tag { display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
+  .hero .divider { width: 48px; height: 3px; background: var(--accent); margin: 28px auto; border-radius: 2px; opacity: 0.6; }
+  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; line-height: 1.4; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 40px 0 12px; color: var(--text-secondary); letter-spacing: 0.03em; border-left: 3px solid var(--accent); padding-left: 14px; }
+  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; }
+  p.no-indent { text-indent: 0; }
+  .scene-marker { text-align: center; margin: 48px 0 32px; color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
+  .chapter-divider { text-align: center; margin: 40px 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5; user-select: none; }
+  [contenteditable] { border-bottom: 2px dashed transparent; border-radius: 4px; padding: 2px 8px; outline: none; transition: border-color var(--transition); cursor: text; display: inline-block; }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--accent); }
+  .dialogue { margin: 8px 0 8px 2em; padding: 0; text-indent: 0; color: var(--text-secondary); font-style: italic; }
+  .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; box-shadow: var(--shadow); transition: background var(--transition), border-color var(--transition); }
+  .insight-card .card-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .insight-card ul { list-style: none; padding: 0; }
+  .insight-card li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; transition: border-color var(--transition); }
+  .insight-card li:last-child { border-bottom: none; }
+  .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
+  .highlight-block { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 18px 24px; margin: 28px 0; border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; color: var(--text-secondary); text-indent: 0; }
+  .highlight-block p { text-indent: 0; margin: 0; }
+  .big-quote { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--accent); padding: 40px 20px; letter-spacing: 0.06em; line-height: 1.8; }
+  .big-quote::before { content: '「'; } .big-quote::after { content: '」'; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; }
+  .tag { font-size: 0.78rem; padding: 3px 12px; border-radius: 16px; background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); transition: all var(--transition); }
+  .postscript { margin-top: 64px; padding: 32px 28px; background: var(--surface-alt); border-radius: var(--radius); border: 1px dashed var(--border); transition: all var(--transition); }
+  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; }
+  .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
+  .chapter-nav { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+  @media (max-width: 600px) { html { font-size: 15px; } .main { padding: 80px 18px 48px; } .hero h1 { font-size: 1.8rem; } .topbar { padding: 0 12px; } .btn-tab { padding: 5px 12px; font-size: 0.78rem; } .insight-card { padding: 16px 18px; } .topbar-title { font-size: 0.9rem; } }
+  @media print { .topbar { position: static; } .main { padding-top: 24px; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar-title" id="topbar-book">📖 泪莉的小故事</span>
+  <div class="topbar-actions">
+    <button class="btn-tab active" data-tab="novel" onclick="switchTab('novel')">轻小说</button>
+    <button class="btn-tab" data-tab="analysis" onclick="switchTab('analysis')">思绪分析</button>
+    <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换主题">🌓</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ====== 轻小说 ====== -->
+  <section class="content-section active" id="tab-novel">
+
+    <div class="hero">
+      <span class="hero-tag">Light Novel · 第七章</span>
+      <h1 id="ch-title" contenteditable="true">不在场证明</h1>
+      <p class="subtitle" id="book-subtitle" contenteditable="true">泪莉的小故事</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="scene-marker">【1】</div>
+
+    <p>蛋挞被发现的时候，是早上六点五十三分。</p>
+    <p>天还没全亮。走廊里的声控灯，在我经过的时候一盏一盏地亮起来，又在我身后一盏一盏地灭掉。亮起来的那截路，是惨白的；灭掉的那截，是黑的。像有什么东西，一直不紧不慢地跟在我身后，等我走过，就把灯一盏盏掐灭。</p>
+    <p>我是学习委员。我习惯第一个到教室。开门，开灯，擦黑板。钥匙插进锁孔的那一下，在空无一人的教学楼里，响得格外清楚，清楚得像是整栋楼都听见了。</p>
+    <p>门推开。蛋挞坐在靠窗第三排。她趴在桌上，脸埋在臂弯里，一头长发散在课桌上，遮住了半张脸。姿势自然得过了头，像昨晚熬夜复习，困得实在撑不住，就这么睡着了。</p>
+    <p class="dialogue">"蛋挞？"</p>
+    <p>她没有动。我朝她走过去。窗外的天是青灰色的，透进来一点冷光，落在她后颈露出的那一小片皮肤上。那皮肤白得发青，青得透明，像一张被水泡过的纸。我忽然不敢伸手了。</p>
+    <p>我站在离她三步远的地方，站了大概十秒钟。走廊尽头的灯，啪地灭了。黑暗从远处漫过来，一点一点，爬到了教室门口。然后我听见自己的声音，很轻，轻得像是怕吵醒她：</p>
+    <p class="dialogue">"蛋挞，该起来了。"</p>
+    <p>她没有醒。我后来回想，那一刻，我其实早就知道答案了。可我还是伸出手，指尖碰上了她的肩膀。隔着校服，她的身体又冷又硬，凉气顺着我的指尖，一路窜到了我的后脑勺。我"啊"地叫了一声，往后退了两步，撞翻了身后的椅子。那声音，在空教室里，响了很久。</p>
+    <p>蛋挞死了。</p>
+    <p>法医后来说，她死了至少七个钟头。死因是中毒。一种实验室里受管制、几毫克就能置人于死地的神经毒剂。它发作得极快，快到人甚至来不及换一个姿势——前一刻还在喝奶茶，后一刻，呼吸就停了，人就那么趴在桌上，像睡着了一样。</p>
+    <p>她的桌上，放着一杯喝了一半的奶茶。吸管还插在杯盖里，杯壁上凝着一层细密的水珠。杯底压着一张草稿纸，上面写着几个字，笔迹是她自己的：</p>
+    <p class="dialogue">"明天要把物理卷子做完。"</p>
+    <p>字写到"完"字的一半，笔尖停住了，拖出一道极淡的、几乎看不见的划痕。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>警察在教室门口拉起了黄色的警戒线。封条在风里一下一下地飘，像一条被拴住的、想逃跑的蛇。</p>
+    <p>他们问遍了每一个人。问你在哪，和谁在一起，有没有看到什么。所有人都摇头。没有目击者，没有强行闯入的痕迹，没有丢失的财物，连蛋挞的钱包和手机都好好地放在桌肚里。蛋挞就像是被"空气"杀死的。</p>
+    <p>法医的报告，冷得像一份没有人情味的清单：死亡时间，推定为昨晚十点半到十一点之间。死因，神经毒剂中毒。毒剂进入体内的方式，口服——混在那杯奶茶里。胃内容物里，除了奶茶和晚饭，没有别的。</p>
+    <p>也就是说，蛋挞是在那间教室里，喝下了那杯被下了毒的奶茶，然后，趴在桌上，死掉了。没有呼救，没有挣扎，甚至没有换一个姿势。</p>
+    <p>我站在教室外头，听着警察一句一句地念这些。风从走廊的窗户灌进来，凉飕飕的。我忽然觉得，这栋我待了快三年的教学楼，第一次变得这么陌生。它的墙还是白的，黑板还是黑的，可就是有哪里不对了。像是从蛋挞死的那一刻起，有什么东西，悄悄住进了这栋楼里，藏在某一个我们看不见的角落，看着我们。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>蛋挞是那种，让人讨厌不起来的女生。她成绩好，但不端着；脾气好，但不是没脾气。她最大的习惯，是每天早上给大树带一杯奶茶——她知道大树爱喝，也知道大树不爱看消息，所以从不催，只在把吸管插好之后，轻轻放到大树的桌上。</p>
+    <p>她和大树好到什么程度呢。值日的时候，她会顺手把大树那份地一起拖了。考试前，她会把重点一条一条整理好，塞进大树的书里。大树那么佛系、那么慢吞吞的一个人，只有在提起蛋挞的时候，眼睛会亮一下。</p>
+    <p>蛋挞是独生女。可她总跟人说，她有个妹妹——就是大树。</p>
+    <p class="dialogue">"我妹妹可厉害了，"她有一次笑着说，"她脑子好使，就是懒，懒得理人。"</p>
+    <p>大树在旁边翻了个白眼，把蛋挞手里的奶茶抢过去，吸了一大口。蛋挞就笑。</p>
+    <p>谁都没有想到，这样一个女生，会死得这么突然，这么安静，安静到像是从来没有在这个世界上，大声说过一句话。</p>
+    <p>蛋挞死后的第三天，她的亲妹妹——那个真正的、有血缘关系的妹妹——来了学校。一个还在上初中的女孩，扎着两个羊角辫，穿着校服，站在校门口的铁栅栏外面。她怀里抱着一个小纸袋，纸袋里是两杯还温着的奶茶。一杯是给自己的，一杯是给姐姐的。</p>
+    <p>保安劝她回家，说"已经通知家属了，你妈妈在来的路上"。她不肯走。她就那样站在铁栅栏外面，一动不动，眼睛看着教学楼的方向，像在等她姐姐下课。</p>
+    <p>那天下午，我隔着操场，远远地看了她很久。她怀里的两杯奶茶，一杯慢慢凉了，另一杯，也慢慢凉了。</p>
+    <p>蛋挞的追悼会，是在她死后的第七天。设在学校的小礼堂里。黑白的遗像，挂在正中央。照片上的蛋挞，笑得很好看，眼睛弯弯的，像她每天早上把奶茶放到大树桌上时，那个样子。</p>
+    <p>来了很多人。老师、同学、蛋挞的父母，还有她那个妹妹。蛋挞的妈妈从头到尾都在哭；她爸爸站在旁边，一言不发，像一棵被雷劈过、却还硬撑着站在原地的树。蛋挞的妹妹没有再抱奶茶。她站在人群里，攥着妈妈的衣角，眼睛直勾勾地盯着那张遗像，不哭，也不闹。</p>
+    <p>大树也去了。她站在最后一排，靠墙的地方，低着头。我站在她斜后方，看着她的侧脸。她一直没有抬头，可攥着衣角的那只手，指节，是发白的。</p>
+    <p>追悼会结束的时候，我听见蛋挞的妈妈，说了一句话。声音不大，却像一把生了锈的刀，慢慢地，剐过在场每一个人的心：</p>
+    <p class="dialogue">"我女儿，到死，都没人告诉她，是谁害了她。"</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>警察查了三天，什么都没查出来。第四天，大树找到了我。</p>
+    <p>那天放学后，人都走光了，教室里只剩我们两个。她站在蛋挞坐过的那张桌子前，一动不动，像一尊雕像。夕阳从西边的窗户斜斜地照进来，把她的影子拉得很长，一直拖到我脚边。</p>
+    <p class="dialogue">"你相信，有人能看见别人看不见的东西吗？"她忽然开口，没有回头。</p>
+    <p>我愣了一下。"什么意思？"她转过身，看着我。她的眼睛，在逆光里，显得特别亮，亮得有点不正常。</p>
+    <p class="dialogue">"我能。"她说。"我从很小的时候就能。一根掉在地上的头发，我能看出它属于谁、什么时候掉的、那个人当时是跑还是走。一杯凉透的奶茶，我能看出它是什么时候买的、什么时候被谁碰过、那根吸管上有没有留下说谎的证据。"</p>
+    <p class="dialogue">"别人管这叫聪明，或者直觉。"她顿了顿，"只有我自己知道，那不是。那是一种……能力。"</p>
+    <p>我看着她，心跳漏了一拍。</p>
+    <p class="dialogue">"你想查这个案子？"我问。"我必须查。"她说，"蛋挞是我妹妹。"</p>
+    <p>她闭上眼睛，再睁开的时候，瞳孔里，有了一种我说不出来的、近乎冰冷的东西。后来我才知道，那是她进入"那种状态"的样子。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>大树开始"看"了。她走到蛋挞的座位旁，先看那杯奶茶。奶茶已经被警察当成证物拿走了，可她还是站着，盯着桌上那个奶茶杯留下的、淡淡的水渍圈。</p>
+    <p class="dialogue">"杯子里的奶茶，喝掉了大约三分之一。"她说，"蛋挞不是一口气喝完的。她是慢慢喝的。"</p>
+    <p>她蹲下来，看桌角、看地面、看窗台。</p>
+    <p class="dialogue">"蛋挞昨晚九点四十七分，在校园店买了这杯奶茶。监控里，她是一个人。她买完就来了教室。她自习到十点十分左右，去了趟厕所。"她直起身，指了指桌上的杯盖，"杯子留在了桌上。吸管还插着。她回来之后，又喝了几口。然后，毒发作了。"</p>
+    <p>我看着她。她说话的样子，像在背诵一份只有她能看见的卷宗。</p>
+    <p class="dialogue">"所以，毒，是在蛋挞去厕所的那段时间里，被下进奶茶里的。"她的声音很轻，"从十点十分，到十点二十。只有这十分钟。"</p>
+    <div class="highlight-block"><p>"凶手，就在这十分钟里，进过这间教室。"</p></div>
+    <p>教室里的空气，一下子像被抽走了。我听见自己的声音，有点干："你确定？"</p>
+    <p class="dialogue">"确定。"她抬起头，眼睛直直地看着我，"因为那杯奶茶，是凉的。凉奶茶的杯壁上，才会凝出那么细密的水珠。而水珠的分布，能告诉我，毒是茶凉透了之后，才从吸管打进去的。一个还温着的奶茶，蛋挞会拿在手里喝。只有去厕所的时候，她才会把奶茶，留在桌上。"</p>
+    <p>她走到窗边，手指轻轻敲了敲玻璃。</p>
+    <p class="dialogue">"所以，凶手，是一个能在晚自习结束后，还自由进出这栋教学楼的人。换句话说，"她转过头，看向我，看向空荡荡的、只剩我们两个人的教室，"凶手，就在我们中间。"</p>
+    <p>那一刻，夕阳正好落下去。教室，一下子就暗了。</p>
+    <p>可大树没有停。她走到蛋挞的座位旁，手轻轻覆在桌面上，像在感受什么残留的温度。</p>
+    <p class="dialogue">"她去了厕所，回来，坐下。"大树的声音，在昏暗里，像在念一段悼词，"她拿起奶茶，喝了几口。她应该还在想，明天那套物理卷子，还有最后一道大题没做。"</p>
+    <p class="dialogue">"然后，"她的声音，忽然轻得几乎听不见，"她的呼吸，就停了。没有挣扎。没有呼救。她的头，慢慢地，垂下去，枕在臂弯里。手里那杯奶茶，还剩下一小半，就那么，放在桌上，慢慢，凉了。她到死，都不知道，自己是怎么死的。"</p>
+    <p>教室里，安静了很久。我站在她身后，听见自己的心跳，一下，一下，很沉。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>所有的目光，很快就落到了 sor 身上。sor 是副班长。他做事一板一眼，是老师眼里最省心的学生，平时连大声说话都少有。可头一天下午，他和蛋挞在图书馆大吵了一架，吵到脸色铁青，临走时把一摞书摔在了桌上。这件事，半个班的人都看见了。一个从不发火的人，突然发火，比一个天天发火的人，要可疑一百倍。</p>
+    <p>而真正把 sor 钉死的，是三样东西。</p>
+    <p>第一样，是实验室的毒剂领用登记簿。那种神经毒剂，是学校实验室受管制的试剂，一瓶不多，一瓶不少，每一克的去向都要登记。登记簿上写着：昨晚九点半，sor 领走了一瓶。签名、日期、时间，清清楚楚，一笔一划。sor 是副班长，管着班里的实验器材，他有实验室的钥匙。整个班，只有他和化学课代表，能接触到那瓶毒剂。</p>
+    <p>第二样，是那杯奶茶的杯壁上，验出了 sor 的指纹。</p>
+    <p>第三样，是他自己的不在场证明。sor 说，昨晚十点到十一点，他在图书馆。可那家图书馆，周日晚上九点就闭馆了。监控里，九点之后，图书馆的灯就全黑了。</p>
+    <p>大树看着 sor，眼神平静得可怕。</p>
+    <p class="dialogue">"你有动机。"她一个字一个字地说，"你有手段。你没有不在场证明。你还在登记簿上，留下了自己的名字。"</p>
+    <p>sor 的脸，白得像一张纸。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>sor 被警察带走了。审讯室里，他一开始死命否认。说他没下毒，说登记簿上的签名不是他写的，说他那天晚上根本没去教室。</p>
+    <p class="dialogue">"不是我……真的不是我……"他抱着头，声音抖得不成样子，"我是和蛋挞吵了架，可我没杀她……我为什么要杀她……"</p>
+    <p class="dialogue">"那你昨晚十点到十一点，到底在哪？"警察问。</p>
+    <p>sor 张了张嘴。"我在……"他说了两个字，就说不下去了。因为他知道，他说不出一个能让警察相信的地方。</p>
+    <p class="dialogue">"你的指纹，怎么会出现在蛋挞的奶茶杯上？"警察又问。</p>
+    <p>sor 的眼睛里，一下子涌上来了绝望。他看向审讯室的门，看向窗户，看向天花板，最后，目光落在了虚无的一点上。</p>
+    <p class="dialogue">"我不知道……"他喃喃地说，"我真的不知道……"</p>
+    <p>三天后，sor 被正式批捕。消息传回班里的时候，所有人都松了一口气。那种松口气的感觉，是真实的——因为只要有一个"凶手"被交出去，剩下的人，就能假装自己都很安全。大家又开始有说有笑。话题从蛋挞，慢慢地，回到了作业、食堂、周末去哪儿玩。</p>
+    <p>只有大树，没有停下来。那几天，我经常看见她，一个人坐在蛋挞的座位旁边，低着头，翻一本又一本的笔记，写满了一页又一页。我知道，她在做什么。她不信。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>转折，发生在第五天的晚上。那天下了晚自习，人都走光了。我收拾完东西，最后一个离开教室。锁门的时候，一只手从旁边的阴影里伸出来，抓住了我的手腕。我吓了一跳，回头，看见了大树。</p>
+    <p>走廊里没开灯。只有楼梯口那盏应急灯，透着一点幽绿幽绿的光，把她的脸，映得半明半暗。她的眼睛，在黑暗里，亮得吓人。</p>
+    <p class="dialogue">"sor 不是凶手。"她说。</p>
+    <p>我看着她，喉咙有些发紧。我尽量让自己的声音听起来平静："可是……证据都指向他。"</p>
+    <p class="dialogue">"那三样证据，没有一样是真的。"她说话的样子，很慢，很稳，像在帮我，也像在帮她自己，把每一个字都钉死。</p>
+    <p class="dialogue">"第一，签名。"她掏出一张放大的照片，凑到我眼前，"sor 的'副'字，最后一笔，是往上勾的。这是他写了几千遍的习惯。可登记簿上这个签名，'副'字的最后一笔，是往下拖的。"</p>
+    <p>我凑过去，眯起眼睛。那个差别，细到要用放大镜才看得清。</p>
+    <p class="dialogue">"第二，指纹。"她说，"握杯子的人，指腹会留下完整的、带着压力的纹路，纹路有深有浅。可杯子上那枚，是一枚'按'上去的——纹路是平的，边缘有轻微的重影。这是有人戴着手套，把 sor 的指纹，从别的地方取下来，再按到杯壁上的。sor 摸过的东西太多了，水杯、课本、门把手。想取一枚他的指纹，太容易了。"</p>
+    <p class="dialogue">"第三，剂量。"她的声音，沉了下去，"法医在奶茶里验出的毒剂浓度，精确到了零点几毫克。零点几毫克。这不是一个'领走一瓶、随便倒一点进去'的人，能做到的。一个真正想杀人的外行，只会把整瓶都倒进去。可这杯奶茶里，毒剂的量，精确得像是用天平称过的。下毒的人，对剂量，有极其专业的控制。"</p>
+    <p>走廊里，那盏应急灯，忽然闪了一下。我的影子在墙上，也跟着抖了一下。</p>
+    <div class="highlight-block"><p>"sor 是被栽赃的。有人伪造了他的签名，偷了他的指纹，还精准地控制着毒剂的剂量。这个人，把 sor 设计成了一个完美的替罪羊——一个连自己被利用了，都不知道的替罪羊。"</p></div>
+    <p>说完这句话，她沉默了很久。走廊里安静得能听见自己的心跳。然后她轻轻地问了一句：</p>
+    <p class="dialogue">"你说，这个人，会是谁呢？"</p>
+    <p>那一刻，我忽然觉得，她那句问话，不是问我的。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【9】</div>
+
+    <p>大树开始重新查。这一次，她把整个案子，翻了个底朝天。她去找了每一个那天晚上留在学校的人。晚自习留下来的人不少——住校的、加练的、值日的。她一个一个地问，问你在哪、几点、和谁在一起、中间有没有离开过。她问得很细。细到让人不舒服。</p>
+    <p class="dialogue">"你九点五十到十点之间，去小卖部了吗？""你十点回宿舍的时候，走廊里有人吗？""你上厕所，用了多久？"</p>
+    <p>然后，她把这些话，一条一条地，写进她那本从不离手的笔记本里。我记得，她问过的人里，有住在三楼的阿岑。阿岑那晚十点就回了宿舍，洗了头，吹风机嗡嗡响了半天，隔壁两个女生都能作证。有夜跑的石页，十点零五到十点三十五，一直在操场绕圈，手里还开着跑步软件，路线图、配速，一条一条，清清楚楚。有在画室加练的小鱼，九点半就回了家，小区门禁的刷卡记录明明白白。</p>
+    <p>她甚至去查了那晚宿管阿姨的值班表，查了医务室的就诊记录，查了每一个留校生的离校、返校时间。她像一台不知疲倦的机器，把那天晚上，拆成了无数个十分钟的碎片，再一片一片，拼回原样。可不管她怎么拼，那最关键的一片——十点十分到十点二十——始终，是空的。</p>
+    <p>第十天，她来找我的时候，脸色很差。</p>
+    <p class="dialogue">"我查了所有人。"她说，声音里有种我从来没听过的疲惫，"十点十分到十点二十。那个十分钟。每一个人，都有不在场证明。"</p>
+    <p>我愣住了。"什么意思？"</p>
+    <p class="dialogue">"意思是，"她抬起头，眼睛里布满血丝，"没有一个人，能在那十分钟里，出现在那间教室。室友A在宿舍，两个人作证。室友B在操场夜跑，有人陪着。住校生全在宿舍楼，宿管阿姨记得每一个回来的人。连平时最没存在感的陈曦，那晚都因为发烧，躺在医务室，有校医开的记录。sor 没有不在场证明。可 sor，是被栽赃的。"</p>
+    <div class="highlight-block"><p>"所以，杀死蛋挞的人，是谁？一个在案发时间，不可能出现在现场的人，是怎么杀的人？"</p></div>
+    <p>我看着她。她的脸色，在日光灯下，白得吓人。那一刻，我忽然有一种错觉——这栋教学楼的灯，好像又暗了一点。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【10】</div>
+
+    <p>那之后，大树变了。她不再像以前那样，慢吞吞地、眯着眼睛笑。她开始整夜整夜地不睡觉，把蛋挞案子的所有材料——笔录、法医报告、监控截图、物证照片——铺满了整整一床。她反复地看，反复地推演。</p>
+    <p>她开始给我发消息，都是在深夜，凌晨一两点。有时候是"你那时候在哪"，有时候是"你有没有看到什么奇怪的人"，有时候，只是三个字："我想不通。"</p>
+    <p>我知道，她开始怀疑自己了。她的能力，从来没有错过。她指认的人，就是凶手；她看穿的东西，就是真相。那是她活了这么多年，唯一深信不疑的东西。可现在，她的能力，第一次，指认了一个凶手，又亲手，推翻了那个凶手。然后，她的能力，第一次，在真相面前，撞上了一堵看不见的墙。</p>
+    <p class="dialogue">"我的能力，是不是出问题了？"有一天夜里，她这样问我。</p>
+    <p>我盯着手机屏幕，看了很久。我打了一行字，又删掉。最后，我只回了一个字：</p>
+    <p class="dialogue">"睡吧。"</p>
+    <p>发出去之后，我放下手机，走到窗前。窗外，天很黑。月亮被云遮着，只露出一小条惨白的边。宿舍楼在夜色里，静得像一具巨大的、睡着的尸体。我忽然想笑。我忍住了。</p>
+    <p>我也说不清，那晚我为什么想笑。也许是因为，我第一次看见，大树不再是那个无所不能的大树了。她也会乱，也会怕，也会在深夜里，对着一个解不开的谜，反反复复地，怀疑自己。我看着那样的她，心里升起一种很轻、很轻的东西。不是同情，是别的什么。我说不上来。</p>
+    <p>我只知道，从那天起，我每晚都会站在窗前，看着窗外的黑夜，站很久。直到天快亮的时候，才躺回床上，假装自己，从没醒过。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【11】</div>
+
+    <p>又过了三天。深夜十一点，大树给我发消息，说，她想见我。</p>
+    <p class="dialogue">"我在教室。就现在。一个人。"</p>
+    <p>我穿好外套，下了楼。校园里很静。路灯隔着一大片阴影，投下一个个昏黄的光圈。操场上空无一人，只有旗杆的影子，长长地，横在地上，像一道黑色的裂口。我穿过操场，穿过那条黑漆漆的林荫道。林荫道两旁的树，在夜里挤在一起，风一吹，就发出沙沙的、像是有人在轻轻说话的声音。教学楼在路的尽头，黑漆漆地立着，像一头蹲在黑暗里、屏住呼吸的巨兽。</p>
+    <p>教学楼的大门没锁。我推开，走了进去。走廊里，声控灯一盏一盏地亮起来，又在我身后，一盏一盏地灭掉。和那个早上，一模一样。我走到教室门口。门虚掩着，从门缝里，漏出一线惨白的月光。我推开门。</p>
+    <p>大树坐在蛋挞曾经坐过的那个位置上，背对着门。月光从窗户斜斜地切进来，把她的影子，拉得又长又薄，一直拖到教室的尽头。我走进去。她没有回头。</p>
+    <p class="dialogue">"我一直在想，"她开口，声音很轻，轻得像是怕惊动这间教室里的什么东西，"为什么我的推理，会把我带到一个'不存在的人'身上。然后，我想通了。我的能力，不是会出错。它是会被人利用的。"</p>
+    <p>我站在她身后，没有说话。月光落在我的后背上，凉飕飕的。</p>
+    <p class="dialogue">"有人知道我所有的推理方式。知道我信任什么、怀疑什么、会在哪一步停下来、会在哪一步推翻自己。这个人，花了很长很长的时间，把我这台机器，摸透了。所以这个人，才能设计出一整套假的证据。让我先是——顺着他的路，指认了 sor。然后——再顺着他的路，亲手，推翻了 sor。最后——再让我，撞上那堵'所有人都有不在场证明'的墙，开始怀疑自己的判断。"</p>
+    <p>她慢慢转过身来。月光照在她的脸上。她的眼睛，像两口深不见底的井。</p>
+    <div class="highlight-block"><p>"这个人，不是要逃过我的眼睛。这个人，是要毁掉我的眼睛。"</p></div>
+    <p class="dialogue">"我说的对吗？"她问。"学习委员。"</p>
+    <p>教室里的空气，一下子，凝固了。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【12】</div>
+
+    <p>我没有否认。否认，是对这三年努力的侮辱。</p>
+    <p class="dialogue">"你是怎么想通的？"我听见自己问。声音平静得不像我的，像从很远很远的地方，传过来的。</p>
+    <p class="dialogue">"因为你做得太完美了。"大树说，"完美到，只有懂我的人，才做得到。你伪造 sor 的签名，笔顺的破绽，小到只有我这种人，才会用放大镜去看。你偷他的指纹，手法干净到，连重影，都要贴到眼前才能看出来。你把毒剂的剂量，控制到零点几毫克。这是只有懂化学的人，才做得到的事。"</p>
+    <p class="dialogue">"而这些事，"她顿了顿，"一个天天收全班作业文件、手里握着每一个人笔迹和日程的学习委员，恰好，全都做得到。你收作业，所以你见过 sor 的字。你排座位，所以你熟悉每一个人的作息。你管着班里的多媒体和器材，所以你知道，实验室那瓶毒剂，放在哪个柜子、钥匙在哪。"</p>
+    <p class="dialogue">"可这还不够。"我说，声音平静，"我也有不在场证明。十点十分到十点二十。我的室友，亲眼看见我在宿舍。而且，门禁的记录清清楚楚——我九点三十一分，刷卡进了宿舍楼。之后，再没有出去过。"</p>
+    <div class="highlight-block"><p>"那扇门，"大树说，声音冷得像结了霜，"你确实，没有出去过。可你没有说，你走的是门。"</p></div>
+    <p>我看着她。她也看着我。教室里的月光，忽然晃了一下，像有云，从月亮前面，飘了过去。</p>
+    <p class="dialogue">"你九点三十一分回宿舍。"她说，"然后，你用很小、很小的剂量，让你的室友，陷入了沉睡。你算过。那点剂量，只够让她昏睡，不会要她的命。然后，你把被子，塞成一个人的形状。从二楼的窗户，翻了出去。宿舍楼的窗户下面，是一片花坛。泥土松软，落地，听不见一点声音。你穿过黑漆漆的操场，从教学楼一楼那扇没关好的窗户，翻了进来。你十点十分，把毒，打进了蛋挞的奶茶里。十点二十，你再从窗户，翻回宿舍。你重新躺回床上。你室友醒过来的时候，看见你好好地睡在旁边，还以为，你从来没离开过。"</p>
+    <p class="dialogue">"所以，实验室里，那瓶被领走的毒剂，才比蛋挞杯子里验出来的剂量，多出来了那么一点点。"大树的眼眶，红了。"多出来的那一点点，是你用来，迷晕你室友的。你的不在场证明，不是天衣无缝。它只是，把'门'和'窗'，换了个地方而已。门禁记录证明你没有出过门，这没错。可它证明不了的，是你有没有，翻过窗。"</p>
+    <p class="dialogue">"还有花坛里的脚印。"她说，声音很轻，"泥土松软，脚印很淡，因为踩的人很轻，也很快就抹平了。可再快，也还是留下了一点。我去看过。那串脚印，从宿舍楼的墙根，一直通向操场的方向。窗台上，还蹭着一点，和花坛里一模一样的泥。"</p>
+    <p>我看着她，很久，很久。然后，我笑了。</p>
+
+    <div class="chapter-divider">· · · 🔍 · · ·</div>
+
+    <div class="scene-marker">【13】</div>
+
+    <p class="dialogue">"全对。"我说。"除了动机。"</p>
+    <p>大树没有接话。她只是看着我。眼睛里的光，一点一点地，暗了下去。像一盏被风吹灭的灯。</p>
+    <p class="dialogue">"我没有被谁伤害过。"我说，"也没有和蛋挞，结过仇。我杀她，只是因为我终于，按不住了。我想杀人。这件事，我从很小的时候，就知道了。不是受了什么刺激，也不是有什么深仇大恨。就是我的身体里，住着一个和'杀人'这件事，天生适配的东西。它像一根绷了很多年的弦，我一直在按着它，按得手指发白，按得夜里睡不着觉。我本来以为，我这一辈子，都能这么忍下去。直到有一天，我发现了你。"</p>
+    <p>我往前走了一步。月光，把我的影子，也拉到了墙上。我的影子和她的影子，在教室中央，叠在了一起。</p>
+    <p class="dialogue">"你有那种能力。你不会出错。你是这个世界上最不可能被骗过去的人。于是我想——如果我这一生，注定要杀一个人，那这个人，得死得，配得上我忍了这么多年。蛋挞，就是那个'配得上'的人。因为她是你的朋友。因为只有她死了，你才会，把你全部的能力，都拿出来。你赢了。我的棋，被你破到最后一步了。"</p>
+    <p>可大树的脸上，没有一丝胜利的表情。她只是看着我。那眼神里，全是我看不懂的、深不见底的东西。</p>
+    <p class="dialogue">"不。"她说，声音轻得几乎听不见。"你早就知道，我会赢。你算准了我会在最后一步，自己怀疑自己，然后再自己爬起来。你等的，从来不是'我抓不到你'。你等的，是我亲眼看着自己，被你击垮，再亲手，把自己一点一点拼起来的那一刻。"</p>
+    <p>我笑出了声。那笑声在空荡荡的教室里，撞在墙上，又弹回来，一遍，又一遍。笑声里，混着窗外的风，和远处不知道谁家，一只突然叫起来的猫。她说对了。</p>
+    <p>我杀蛋挞，从来不是为了赢。我是为了，让我这三年来研究过、又最终敬畏的那台机器，亲口告诉我——</p>
+
+    <div class="big-quote">你骗不过我</div>
+
+    <p>因为一个天生的杀人魔，需要一句这样的话，来证明自己，还值得被关起来。</p>
+
+    <p style="text-align:center; color:var(--text-muted); margin-top:48px;">（第七章 · 完）</p>
+
+    <div class="chapter-nav">
+      <a href="../目录/index.html" class="tag" style="text-decoration:none;cursor:pointer;">📂 目录</a>
+      <a href="../画画/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第一章</a>
+      <a href="../零食/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第二章</a>
+      <a href="../恋爱观/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第三章</a>
+      <a href="../自我介绍/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第四章</a>
+      <a href="../堂姐/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第五章</a>
+      <a href="../朋友——柚子/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第六章</a>
+      <span class="tag" style="background:var(--accent);color:#fff;border-color:var(--accent);" id="nav-ch7">第七章</span>
+    </div>
+
+  </section>
+
+  <!-- ====== 思绪分析 ====== -->
+  <section class="content-section" id="tab-analysis">
+
+    <div class="hero">
+      <span class="hero-tag">Analysis</span>
+      <h1>思绪与情感分析</h1>
+      <p class="subtitle">《自述》深度解读 · 大树篇</p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>改编说明：从"异能"到"硬核本格推理"</h2>
+    <p>这一章改成了纯粹的智斗悬疑——一场<strong>"没有超能力的杀人魔"对"加强版福尔摩斯"</strong>的对决。大树的异能，从原来"记忆的擦除与篡改"，改成了更贴合她本人的能力：<strong>分析、总结、寻找蛛丝马迹</strong>，也就是一台"永远不会出错"的推理机器。而"我"（泪莉）从一个异能者，变成了一个<strong>天生的变态杀人魔</strong>——没有超能力，只凭对人心的了解和对细节的把控，去和一台机器下棋。</p>
+    <div class="highlight-block"><p>这个改动的妙处在于：它把"头皮发麻"从"超能力的恐怖"，换成了"智商的恐怖"。一个普通人，靠纯粹的聪明，把一个拥有超能力的侦探，逼到怀疑自己。这比任何异能都更让人后脊发凉。</p></div>
+    <p>这一版还做了一个关键的叙事处理：<strong>开头不点破"我"就是凶手</strong>。全文用第一人称，让"我"以一个"第一个发现尸体、帮大树查案的学习委员"的身份出现，只在最后两节才亮出真面目。读者从头到尾，都被这个"最平静、最可靠"的声音牵着走，直到真相揭晓，才惊觉自己一直站在凶手的视角里——重读一遍，前面那些平静的叙述、那些"我忽然想笑"的细微信号，全都变了味。</p>
+
+    <h2>一、人物定位</h2>
+
+    <div class="insight-card">
+      <div class="card-label">泪莉（我）</div>
+      <h3>学习委员 · 变态杀人魔 · 无超能力 · 叙述者</h3>
+      <p class="no-indent">天生的杀人魔，却压抑了很多年。这一案是她的第一次。她杀人的动机不是仇恨、不是嫉妒，而是两件事的叠加：一是压抑到了极限的本性终于松开；二是她找到了一个"配得上这三年"的对手——大树。她花了三年，利用学习委员收作业文件、掌握全班笔迹和日程的便利，把大树的推理方式当成一门功课来研究。她不是要逃过大树的眼睛，而是要<strong>毁掉大树的自信</strong>。</p>
+      <div class="tag-row"><span class="tag">克制的怪物</span><span class="tag">反侦察</span><span class="tag">完美犯罪</span><span class="tag">身份掩护</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">大树</div>
+      <h3>侦探 · 加强版福尔摩斯（异能：分析、总结、找蛛丝马迹）</h3>
+      <p class="no-indent">她的能力能让她从一根头发、一杯凉奶茶里，看见一条完整的因果链。全案里，她的能力两次立功——先是指认出"凶手 sor"，再是亲手推翻这个结论。但也正因为她的能力"太强、太信"，才被泪莉反过来利用，陷入自我怀疑。她不是输在能力上，是输在<strong>"太依赖能力、又太被了解"</strong>上。</p>
+      <div class="tag-row"><span class="tag">超强推理</span><span class="tag">被看穿</span><span class="tag">自我怀疑</span><span class="tag">最终反杀</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">sor</div>
+      <h3>副班长 · 替罪羊</h3>
+      <p class="no-indent">他不是凶手，却承受了全部的恶意。他<strong>"连自己被利用了都不知道"</strong>。栽赃他的三样东西——伪造的签名、偷取的指纹、精确的剂量——每一件都在证明：凶手不是随便找一个替罪羊，而是精心挑选了一个"最像凶手"的人（有动机、有手段、没不在场证明），再把他设计成一个完美的牺牲品。</p>
+      <div class="tag-row"><span class="tag">替罪羊</span><span class="tag">被冤枉</span><span class="tag">完美栽赃</span></div>
+    </div>
+
+    <div class="insight-card">
+      <div class="card-label">蛋挞</div>
+      <h3>死者 · 大树最好的朋友</h3>
+      <p class="no-indent">她死得"干净"——中毒后保持着睡着的姿势，连挣扎都没有。她没有做错任何事，只是"太好了"。凶手选她，恰恰因为她的死最能让全班相信"一定有凶手"，也最能刺痛大树、激出大树的能力。<strong>她死于凶手的"需要一具完美的尸体"。</strong></p>
+      <div class="tag-row"><span class="tag">无辜</span><span class="tag">温柔</span><span class="tag">被选中</span></div>
+    </div>
+
+    <h2>二、硬核推理的三样"假证据"与两次反转</h2>
+    <p>全案的核心，是凶手精心埋下的<strong>三样假证据</strong>，它们环环相扣，正好对应大树的推理机器最信任的三类线索——笔迹、物证、专业度。</p>
+    <div class="insight-card">
+      <div class="card-label">假证据</div>
+      <ul>
+        <li><strong>伪造的签名。</strong>实验室的毒剂领用登记簿上，有 sor 的签名，日期九点半。但大树的放大镜发现："副"字最后一笔，sor 习惯往上勾，登记簿上却是往下拖。笔顺，是笔迹鉴定里最难伪造、也最容易被忽略的细节。</li>
+        <li><strong>栽赃的指纹。</strong>奶茶杯壁上有 sor 的指纹。但握杯子留下的指纹是"带压力、完整"的，而这枚是"按"上去的——纹路平整、边缘有重影。这是有人戴着手套，把 sor 的指纹取下来，再按到杯子上。</li>
+        <li><strong>精确到毫克级的剂量。</strong>毒剂浓度被控制到零点几毫克。一个"领一瓶随便倒"的人做不到；只有懂化学、对剂量有专业把控的人，才做得到。</li>
+      </ul>
+    </div>
+    <p><strong>第一层反转</strong>——"抓到凶手"其实是"栽赃"。三样证据看似铁证如山，把 sor 钉死；大树的超能力顺着这条"太完美的路"一路走下去，认定 sor 是真凶。</p>
+    <p><strong>第二层反转</strong>——真凶是叙述者"我"。大树推翻 sor 之后，撞上"所有人都有不在场证明"的墙，一度怀疑自己的能力，最后才想通：能设计出这条"专门骗我"的路的人，只有那个最懂她推理方式的人——学习委员泪莉。</p>
+
+    <h2>三、"让她怀疑自己"的机制：凶手不是逃，是攻击</h2>
+    <p>这一章最狠的地方，不是凶手的作案手法多精巧，而是凶手的<strong>目的</strong>。普通凶手想的是"怎么不被抓到"；泪莉想的却是"怎么让一个永远不会错的人，开始觉得自己会错"。</p>
+    <p>她把大树的推理机器，当成了一件可以操纵的乐器，弹出了三个音符：先喂给她一条"完美的假证据链"，让她自信地指认 sor——这是"证明她的能力是对的"；再留下一个"只有她能发现的破绽"（笔顺、指纹重影、剂量），让她亲手推翻 sor——这是"证明她的能力很厉害"；最后用"所有人都有不在场证明"这堵墙，让她撞得头破血流，开始怀疑"是不是我的能力坏了"——这是"击垮她"。</p>
+    <div class="highlight-block"><p>泪莉算准了每一步。她甚至算准了大树会自我怀疑、再自我爬起来。她等的，不是逃脱，而是亲眼看着这台她敬畏的机器，被自己击垮，再被它自己重新拼起来。</p></div>
+
+    <h2>四、"绝对不在场证明"的崩坏（借鉴大山诚一郎）</h2>
+    <p>这一章的不在场证明，借鉴了大山诚一郎《绝对不在场证明》里"崩坏式"的破解思路——先立起一个看似铁证如山、绝无翻盘可能的不在场证明，再用一个最朴素的逻辑漏洞，把它整个击穿。</p>
+    <div class="insight-card">
+      <div class="card-label">泪莉的"绝对不在场证明"</div>
+      <ul>
+        <li>室友的目击证词——十点十五还看见她在床上。</li>
+        <li>门禁记录——九点三十一分刷卡进楼后，再没有任何外出记录。</li>
+        <li>她整晚"都在宿舍"，是最不可能出现在现场的人。</li>
+      </ul>
+    </div>
+    <div class="highlight-block"><p>但这三根柱子，全都被一个细节拆掉了：她走的是"窗户"，不是"门"。</p></div>
+    <p>泪莉回宿舍后，用微量毒剂迷晕室友，把被子塞成人形，从二楼窗户翻出去（楼下花坛泥土松软、听不见脚步声），下毒后再翻回来。门禁记录证明她没出过门——这没错，可它证明不了的，是"你有没有翻过窗"。于是，实验室里"被领走的毒剂"，比蛋挞杯子里验出的剂量"多了一点点"——这多出来的一点点，是迷晕室友的那份。花坛里那串淡淡的、通向操场的脚印，和窗台上蹭着的泥，成了击穿"绝对不在场证明"的最后一块拼图。</p>
+    <p>这，正是大山诚一郎式的"不在场证明崩坏"：不是凶手多高明，而是再完美的在场证明，也抵不过一个被忽略的、最朴素的逻辑漏洞。</p>
+
+    <h2>五、动机：一个天生杀人魔的"自证"</h2>
+    <p>泪莉杀蛋挞，没有仇恨，没有嫉妒，只有两个理由：一是<strong>"按不住了"</strong>——她身体里那个和杀人适配的东西，绷了太多年，终究松开，这是本性的失控；二是<strong>"想下一盘棋"</strong>——她需要一个配得上她三年忍耐的对手。她选择蛋挞，因为蛋挞是大树最好的朋友——只有这样，才能逼出大树最完整的能力。</p>
+    <div class="highlight-block"><p>而结尾那句最狠的话，是她对大树的坦白："我杀蛋挞，从来不是为了赢。我是为了让你亲口告诉我——'你骗不过我'。因为一个天生的杀人魔，需要一句这样的话，来证明自己还值得被关起来。"这不是忏悔，也不是炫耀。这是一个怪物，在用一个"加强版福尔摩斯"的认可，来确认自己作为"怪物"的存在价值。</p></div>
+
+    <h2>六、这一章真正在说什么</h2>
+    <p>表面看，这是一场"本格推理"的对决：三样假证据、两次反转、一堵不在场证明的墙。往里一层，它在说：<strong>再强的能力，也敌不过"被看穿"</strong>。大树不是输给了一个更聪明的人，是输给了一个"比她更了解她自己"的人。再往里一层，它在说：<strong>真正的恐怖，不是超能力，而是人心</strong>。一个没有超能力、只有聪明和耐心的普通人，可以把一个拥有超能力的人，逼到怀疑自己。</p>
+    <p>而对原著里那个"脑袋里真的有很多想法""沉浸在自己世界里""看消息要挑时机"的大树来说，这一章是一份礼物：它把她的"想法多、慢热、看起来迟钝"，全都翻译成了一种令人敬畏的能力——一个能用放大镜看穿谎言的人，一个即使被算计到崩溃、也能自己爬起来的"加强版福尔摩斯"。</p>
+
+  </section>
+
+
+    <!-- giscus 评论区 -->
+    <div style="max-width:var(--reading-width);margin:64px auto 0;padding:0 32px;">
+      <h2 style="text-align:center;margin-bottom:24px;">💬 评论区</h2>
+      <script src="https://giscus.app/client.js"
+        data-repo="yigui041128-boop/leili-stories"
+        data-repo-id="R_kgDOTsveLg"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTsveLs4DCuus"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="1"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px;">💡 评论区由 giscus 驱动 · 需登录 GitHub 账号</p>
+    </div></main>
+
+<script>
+  function switchTab(name) {
+    if (name === 'analysis' && sessionStorage.getItem('analysis-unlocked') !== '1') {
+      document.getElementById('analysis-pw-overlay').style.display = 'flex';
+      setTimeout(function() { document.getElementById('analysis-pw-input').focus(); }, 100);
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+      return;
+    }
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const THEME_KEY = 'tree-ch7-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+  var DEFAULTS = { book: '泪莉的小故事', ch7: '不在场证明' };
+  function getSaved(k, f) { return localStorage.getItem(k) || f; }
+  function saveAll() {
+    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
+    var ch7 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch7;
+    localStorage.setItem('book-title', book); localStorage.setItem('ch7-title', ch7);
+    syncAllRefs(book, ch7);
+  }
+  function syncAllRefs(book, ch7) {
+    document.title = book + ' - ' + ch7;
+    document.getElementById('topbar-book').textContent = '📖 ' + book;
+    document.getElementById('book-subtitle').textContent = book;
+    document.getElementById('ch-title').textContent = ch7;
+    document.getElementById('nav-ch7').textContent = '第七章：' + ch7;
+  }
+  function initTitles() { syncAllRefs(getSaved('book-title', DEFAULTS.book), getSaved('ch7-title', DEFAULTS.ch7)); }
+  document.getElementById('book-subtitle').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.book; this.textContent = v; saveAll(); });
+  document.getElementById('ch-title').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.ch7; this.textContent = v; saveAll(); });
+  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  initTitles();
+  window.addEventListener('storage', function(e) { if (e.key === 'book-title' || e.key === 'ch7-title') initTitles(); });
+</script>
+
+
+<div id="analysis-pw-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);z-index:9998;align-items:center;justify-content:center;flex-direction:column;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center;max-width:340px;box-shadow:var(--shadow);">
+    <div style="font-size:2.5rem;margin-bottom:12px;">🔒</div>
+    <h2 style="margin:0 0 16px;font-size:1.1rem;letter-spacing:0.04em;">思绪分析需要密码</h2>
+    <input id="analysis-pw-input" type="password" placeholder="输入密码" onkeydown="if(event.key==='Enter')checkAnalysisPw()" style="width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--text);outline:none;text-align:center;letter-spacing:0.2em;">
+    <p id="analysis-pw-error" style="color:#c7512e;font-size:0.82rem;margin-top:10px;display:none;">密码错误，请重试</p>
+  </div>
+</div>
+<script>
+function checkAnalysisPw() {
+  var input = document.getElementById('analysis-pw-input');
+  if (input.value === '020612') {
+    sessionStorage.setItem('analysis-unlocked', '1');
+    document.getElementById('analysis-pw-overlay').style.display = 'none';
+    input.value = '';
+  } else {
+    document.getElementById('analysis-pw-error').style.display = 'block';
+    input.value = '';
+  }
+}
+</script></body>
+</html>
