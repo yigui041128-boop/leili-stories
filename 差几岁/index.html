@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕊</text></svg>">
+<title>泪莉的小故事--差几岁</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f6ecee;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #c2496a;
+    --accent-soft: #f6e0e8;
+    --accent2: #3a7ca5;
+    --accent2-soft: #e0edf5;
+    --border: #e8dcd8;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 10px;
+    --reading-width: 720px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .dark {
+    --bg: #1a1618;
+    --surface: #221e20;
+    --surface-alt: #2a2326;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #d4688a;
+    --accent-soft: #3a252c;
+    --accent2: #5a9ec2;
+    --accent2-soft: #1a2a34;
+    --border: #3a3436;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
+    background: var(--bg); color: var(--text); line-height: 1.9;
+    transition: background var(--transition), color var(--transition); min-height: 100vh;
+  }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: background var(--transition), border-color var(--transition); }
+  .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition); flex-shrink: 0; }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+  .btn-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.85rem; font-family: inherit; transition: all var(--transition); white-space: nowrap; }
+  .btn-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-tab:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+  .main { max-width: var(--reading-width); margin: 0 auto; padding: 88px 32px 80px; }
+  .content-section { display: none; } .content-section.active { display: block; }
+
+  /* 章节内 姐弟篇 / 兄妹篇 切换 */
+  .story-switch { position: sticky; top: 56px; z-index: 50; display: flex; justify-content: center; gap: 10px; padding: 14px 0; background: var(--bg); margin: -24px 0 8px; }
+  .btn-story { padding: 9px 26px; border-radius: 24px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; font-size: 0.95rem; font-family: inherit; letter-spacing: 0.04em; transition: all var(--transition); box-shadow: var(--shadow); white-space: nowrap; }
+  .btn-story.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 16px rgba(194,73,106,0.25); }
+  .btn-story:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+  .story-section { display: none; } .story-section.active { display: block; }
+
+  .hero { text-align: center; padding: 40px 0 36px; }
+  .hero-tag { display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
+  .hero .divider { width: 48px; height: 3px; background: var(--accent); margin: 28px auto; border-radius: 2px; opacity: 0.6; }
+  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; line-height: 1.4; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 40px 0 12px; color: var(--text-secondary); letter-spacing: 0.03em; border-left: 3px solid var(--accent); padding-left: 14px; }
+  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; }
+  p.no-indent { text-indent: 0; }
+  .scene-marker { text-align: center; margin: 44px 0 28px; color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
+  .chapter-divider { text-align: center; margin: 40px 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5; user-select: none; }
+  [contenteditable] { border-bottom: 2px dashed transparent; border-radius: 4px; padding: 2px 8px; outline: none; transition: border-color var(--transition); cursor: text; display: inline-block; }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--accent); }
+  .dialogue { margin: 8px 0 8px 2em; padding: 0; text-indent: 0; color: var(--text-secondary); font-style: italic; }
+  .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; box-shadow: var(--shadow); transition: background var(--transition), border-color var(--transition); }
+  .insight-card .card-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .insight-card ul { list-style: none; padding: 0; }
+  .insight-card li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; transition: border-color var(--transition); }
+  .insight-card li:last-child { border-bottom: none; }
+  .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
+  .highlight-block { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 18px 24px; margin: 28px 0; border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; color: var(--text-secondary); text-indent: 0; }
+  .highlight-block p { text-indent: 0; margin: 0; }
+  .big-quote { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--accent); padding: 40px 20px; letter-spacing: 0.06em; line-height: 1.8; }
+  .big-quote::before { content: '「'; } .big-quote::after { content: '」'; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; }
+  .tag { font-size: 0.78rem; padding: 3px 12px; border-radius: 16px; background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); transition: all var(--transition); }
+  .postscript { margin-top: 64px; padding: 32px 28px; background: var(--surface-alt); border-radius: var(--radius); border: 1px dashed var(--border); transition: all var(--transition); }
+  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; }
+  .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
+  .chapter-nav { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+  .end-mark { text-align: center; color: var(--text-muted); margin-top: 48px; letter-spacing: 0.15em; }
+  @media (max-width: 600px) { html { font-size: 15px; } .main { padding: 80px 18px 48px; } .hero h1 { font-size: 1.8rem; } .topbar { padding: 0 12px; } .btn-tab { padding: 5px 12px; font-size: 0.78rem; } .btn-story { padding: 8px 18px; font-size: 0.88rem; } .insight-card { padding: 16px 18px; } .topbar-title { font-size: 0.9rem; } }
+  @media print { .topbar { position: static; } .main { padding-top: 24px; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar-title" id="topbar-book">📖 泪莉的小故事</span>
+  <div class="topbar-actions">
+    <button class="btn-tab active" data-tab="novel" onclick="switchTab('novel')">轻小说</button>
+    <button class="btn-tab" data-tab="analysis" onclick="switchTab('analysis')">思绪分析</button>
+    <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换主题">🌓</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ====== 轻小说 ====== -->
+  <section class="content-section active" id="tab-novel">
+
+    <div class="hero">
+      <span class="hero-tag">Light Novel · 第八章</span>
+      <h1 id="ch-title" contenteditable="true">差几岁</h1>
+      <p class="subtitle" id="book-subtitle" contenteditable="true">泪莉的小故事</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="story-switch">
+      <button class="btn-story active" data-story="jd" onclick="switchStory('jd')">🌙 姐弟篇</button>
+      <button class="btn-story" data-story="xm" onclick="switchStory('xm')">🌻 兄妹篇</button>
+    </div>
+
+    <!-- ===== 姐弟篇 ===== -->
+    <div class="story-section active" id="story-jd">
+    <div class="scene-marker">【1】</div>
+
+    <p>你叫海鸥。</p>
+    <p>名字是你爸起的。他说，海鸥不是多稀罕的鸟，可它飞得远，认路，冬天到了就知道往南，春天来了就知道回来。说这话的时候，你还是个被抱在怀里、连东南西北都分不清的小孩。那时候你当然不懂这些。你只记得，隔壁住着一个姐姐，叫泪莉。</p>
+    <p>泪莉姐姐比你大六七岁。这个"大"，在小时候的你眼里，是一道模模糊糊、却又清清楚楚的边界：她会写字，你会画圈；她上高中，你上小学；她能一个人骑自行车去很远的地方，你只能跟在她身后，踩着还够不到地的踏板。可你并不觉得这有什么不好。恰恰相反，她比你大，这件事本身，就像夏天会热、冬天会冷一样，天经地义，又让人安心。</p>
+    <p>你小时候对她的印象，大多攒在暑假和寒假。上学的时候，日子过得浑浑噩噩，像一盒被翻来覆去、颜色都磨旧了的蜡笔。可一到假期，你就变成了另一个人——不是因为作业少了，而是因为，隔壁的姐姐，终于闲了下来。</p>
+    <p>上学期间，你其实也能见到她。中午放学的路上，你总能在校门口那条巷子里撞见她。她穿着蓝色的校服，长长的头发扎成马尾，走起路来，马尾在背后一晃一晃的。她脸上有几颗小雀斑，淡淡的，像是被谁不小心撒上去的芝麻。你每次看见她，都会莫名其妙地加快步子。而她呢，多半是在赶着回家吃饭，看见你，会停下来，朝你笑一下。那个笑很轻，很急，像是一句来不及说完的话。然后她就转身，匆匆地走了，马尾甩过拐角，人就不见了。</p>
+    <p>你那时候想，这个姐姐，笑起来真好看。可你不好意思说出来。小孩子嘴硬，心里喜欢，嘴上偏要装出一副"哦，隔壁的"的样子。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>你最讨厌夏天，也最喜欢夏天。</p>
+    <p>讨厌，是因为热。南方的夏天，热得像一口倒扣下来的蒸笼，柏油路晒得发软，蝉从早叫到晚，叫得人心里发慌。可你又说不上来地喜欢夏天。因为一到夏天，泪莉姐姐就脱下了那身蓝色的校服，解开了那根马尾。</p>
+    <p>她会换上一条白色的吊带连衣裙。头发不再扎起来，而是盘成一个松松的髻，发间别上一朵栀子花。那朵花是院子里现摘的，白得晃眼，香气一缕一缕地往你鼻子里钻。你头一回看见那样的她，整个人都愣住了，像是一个你认识了很多年的人，突然在某个午后，变成了一个你从没见过的、更漂亮的人。</p>
+    <p>可她其实没有变。她还是那个姐姐。会弯下腰，替你擦掉嘴边的饭粒；会在你摔了跤、膝盖磕破皮的时候，蹲下来，一边数落你毛手毛脚，一边轻轻给你吹气。你只是觉得，她好像被夏天泡过一遍，连说话的声音，都变得软了、亮了。</p>
+    <p>她有一顶遮阳的草帽。午后的阳光打下来，从草帽的缝隙里漏下许多细碎的光斑，那些光斑落在她的笑脸上，一跳一跳的。风从巷子口吹过来，掀起她的裙摆，像掀起一匹白色的、薄薄的云。她牵着你的小手，带你去街角的小卖部买雪糕。</p>
+    <p>她的手很软。牵着你的时候，力道很轻，轻得你总担心，一个不留神，就会从她手心里滑出去。那种小心翼翼的、悬着心的感觉，你很多年以后才明白，原来不是怕失去一根雪糕，而是怕失去那只手。</p>
+    <p>雪糕是"冰工厂"的。包装纸上画着一座冒着冷气的小工厂，你到现在都记得。你吃得满嘴都是，奶油化了，顺着你的手指往下淌。她蹲在你面前，拿出湿纸巾，一点一点擦掉你嘴边的雪糕汁，又捧起你那两只脏兮兮的小手，仔仔细细地擦。她的睫毛在眼下投下一小片阴影，嘴唇抿着，认认真真的。</p>
+    <p>你看着她，心跳忽然快了起来。</p>
+    <p>那种快，不是跑了一百米的快，是轻轻的、痒痒的，像有一只小虫，在你胸口里扑腾了一下翅膀。你那时候不知道这叫心动，只觉得不好意思，觉得这个姐姐，怎么可以这么温柔，这么好看。你赶紧别过脸去，假装在看天，看云，看什么都行，就是不敢再看她。</p>
+    <p>有几滴汗，顺着她的脸颊滑下来，落在她扬起的下巴上。她的腿，在白色的裙摆下若隐若现，在阳光里白得晃眼。你偷偷瞥了一眼，又飞快地挪开。你那时候才七八岁，什么都还不懂，可你就是知道，有些东西，看见了，心里会乱。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>那一年，她带你去了一次水上乐园。</p>
+    <p>这是你整个童年里，记得最牢、又最不敢对人讲的一个夏天。</p>
+    <p>她穿的，是一件白色的泳衣，吊带的款式。外面，还套着一件白色的丝质外套，薄薄的一层，说是用来挡太阳的。可那层薄纱，挡不住什么。它只是把底下的轮廓，遮得若有若无，遮得你心里，像有一千只蚂蚁在爬。</p>
+    <p>你在水池边，看着人群里的她，眼睛就不受控制了。你想看，又不敢看；不敢看，又忍不住。那种若隐若现的感觉，比什么都更让人发慌。你年纪还小，说不出那是什么，只觉得胸口堵得厉害，喉咙发干，连喊"姐姐"这两个字，都变得结结巴巴。</p>
+    <p>她从水里浮起来，湿透的头发贴在肩头，水珠顺着锁骨一路滑下去。她朝你招手，笑，喊你的小名。阳光、水汽、喧闹的人群，全都在那一刻糊成一片。你站在岸边，脚趾抠着滚烫的地砖，整个人像被钉在了原地。</p>
+    <p>你忽然有点生自己的气。你明明是来玩的，可你满脑子都是她。</p>
+    <p>后来你才知道，那种想看又不敢看、想靠近又不敢靠近的感觉，就是夏天留给你的第一课。你这一生对夏天的全部定义，都被那一天定了格：阳光里眯起来的笑，冰工厂雪糕的甜，泪莉姐姐牵着你的那只手，栀子花的香气，还有她身上那种，隔着薄纱、若有若无的、让你心跳漏拍的身材。</p>
+    <p>而所有这些，都裹着一层懵懂。因为你才七岁。七岁的心动，是干净的，是单纯的，是连你自己都说不清、道不明的一团雾气。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>到了寒假，姐姐又是另一个样子。</p>
+    <p>她变得好可爱，好温柔。脖子上围着一条红色的围巾，身上套一件棕色的呢子大衣，整个人像一只暖烘烘的、刚出炉的糖炒栗子。她常和朋友出去玩，有时候带着你，有时候玩到一半，会绕路回来，把你接去她家。</p>
+    <p>每次去她家，你都能得到一杯热可可。那杯热可可，是冬天里最实在的安慰——捧在手里，热气扑在脸上，甜，暖，从喉咙一路烫到胃里。</p>
+    <p>冬天的夜晚，尤其好。你洗完澡，穿着睡衣，窝在她开着暖气的房间里。暖气把整个屋子烘得暖洋洋的，你裹着一条毛茸茸的毯子，坐在床上看《海绵宝宝》，手边放着一堆零食。那条毯子，是她去洗澡之前，亲手给你裹好的；连电视里播的动画片，都是她帮你调好的。她做这些事的时候，熟练得就像在照顾一个再自然不过的小东西。</p>
+    <p>然后她回到房间，开始吹头发。吹风机嗡嗡地响，声音盖过了海绵宝宝。可你一点不觉得烦。因为你的眼睛，总忍不住往她身上飘。</p>
+    <p>刚洗完澡的姐姐，穿着一件软乎乎的睡衣。头发半干，披在肩上，整个人都是暖的、蓬松的。你忽然发现，姐姐好像没有你印象里那么高。是你长高了吗？你偷偷在心里比划着。那时候你当然不懂，一个七岁小孩仰头看一个高中女生，和一个渐渐长大的少年平视她，是两种完全不同的心情。</p>
+    <p>睡觉前，她会给你讲童话。讲得最多的，是美人鱼。那是你最爱的篇章。你每次都听得入神，还会装作不经意地，一点一点，往她身上靠。靠着靠着，就把脑袋枕到了她的肩上。她也不推开你，只是把声音放得更轻。</p>
+    <p>你没有那种"长大以后要怎么样"的念头。那时候的你，就是单纯地喜欢她。很单纯的、属于小孩子的喜欢。喜欢她身上的香气，喜欢她念故事时软软的声音，喜欢她偶尔伸手，揉一揉你的头发。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>后来，姐姐毕业了，要去武汉读大学。也就是那一年，你小学毕业。</p>
+    <p>临走那天，她把一本手账本送给了你。</p>
+    <p>那本子很漂亮，封皮是素净的布纹，边角上挂着一个鼓鼓的小香包，凑近了闻，还有一点淡淡的、说不上名字的花香。本子已经用过一点点，前面几页，被她做得格外用心：有她画的小画，有剪下来的票根，有工工整整写下的、几句摘抄来的句子。中间还夹着一张照片，是她和几个朋友的合照——三个女孩子，两个男孩子。</p>
+    <p>你盯着那张合照看了很久。那两个男孩子，和姐姐是什么关系呢？你心里冒出一个念头，又很快把它按了下去。你没有细想。你只是把本子收好，像收下一件了不得的宝贝。</p>
+    <p>从那以后，你就用这本手账本写日记。你的字，歪歪扭扭；你的画，也学着她，摸鱼似地乱画几笔。可你很认真地写。写着写着，就会不自觉地，在页脚、在角落，一笔一划地，写下她的名字。</p>
+    <p>"泪莉"。</p>
+    <p>有时候写满一整页，你就赶紧翻过去，像做了什么亏心事。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>初中的寒暑假，你还能见到她。</p>
+    <p>可你总觉得，有什么东西，隔在你们中间了。像一层薄薄的纱，你看得见她，她也在那里，可你就是不能再像小时候那样，大大方方地靠过去，把脑袋枕在她肩上。</p>
+    <p>她开始化妆了。眉毛描得细细的，嘴唇上多了一层亮亮的光。你头一回看见化妆的她，愣了好一会儿。她真的、真的好漂亮。可那种漂亮，忽然变得有点陌生，像是隔着一扇擦得太亮的玻璃，你只能隔着看，摸不到了。</p>
+    <p>你注意到，她的手腕上，多了一条银色的手链。</p>
+    <p>链子在袖口若隐若现，随着她端茶、翻书的动作，一晃一晃的。你想问：这是谁送的？还是你自己买的？可话到嘴边，你又咽了回去。你问不出口。而她也从没有打算告诉你。或许在她眼里，你还是那个连雪糕都要她帮忙擦嘴的小孩子，这些大人的事，没必要对你说。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>高中三年，你被学业压得喘不过气。</p>
+    <p>她比你更忙。你读高二那一年，她去找了工作。从那以后，她就再没有暑假了。寒假也只是匆匆回来几天，露个面，又匆匆地走。你们之间，连那层薄薄的纱，都快要变得可有可无。</p>
+    <p>有时候你深夜刷完题，会突然想起她。想起她扎着马尾、穿着蓝校服，在巷子口冲你笑的那一下。想起她盘着头发、别着栀子花，牵着你买雪糕的那个午后。然后你就把这些念头，像折纸一样折起来，塞进日记本最里面，继续刷下一道题。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>高三毕业，家里给你办了升学宴。</p>
+    <p>亲戚朋友坐了好几桌，觥筹交错，热闹得很。她也被邀请了来。你远远地看见她，脚步就慢了半拍。</p>
+    <p>她画着淡妆，头发披下来，比你记忆里十六岁那年的样子，短了一些——也可能只是你的错觉。她穿了一条白色的裙子，比那年暑假那条吊带裙更华丽，也更内敛，像是一朵从栀子花，开成了白玫瑰。小白袜下面，是一双淡绿色的面包鞋，鞋面软软地覆着她的脚。</p>
+    <p>你这才发觉，你已经比她高出快一个头了。</p>
+    <p>她端着酒杯走过来，站定了，仰起脸看你。她笑着说：</p>
+    <p class="dialogue">"你长大了。可以谈女朋友了。"</p>
+    <p>那或许只是一句玩笑话。可在你心里，某种沉寂了很久的思绪，又被轻轻地拨动了一下。像一根压在水底的芦苇，忽然弹了起来，水面荡开一圈一圈的波纹。</p>
+    <p>你笑了笑，尽量让自己听起来轻松些：</p>
+    <p class="dialogue">"莉姐有谈恋爱吗？"</p>
+    <p>回应你的，是邻座那些亲戚、邻居轰然的笑声。他们笑得很大声，像是听见了什么油嘴滑舌的、小孩子的口嗨。你最想问的那个问题，就这样，被那一阵笑声轻飘飘地敷衍了过去。</p>
+    <p>你忽然觉得很没意思。</p>
+    <p>满桌的酒菜、满屋的笑声，都像是隔着一层水。你看着被笑声簇拥着的她，她也在笑，笑得那样得体，那样好。可你发现，你其实一直都不知道，她到底过得好不好，有没有喜欢的人，手腕上那条银手链，到底是谁给她戴上的。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【9】</div>
+
+    <p>时间过得很快。一转眼，你大三了。</p>
+    <p>大学里，你谈过两段恋爱。都是比你小的学妹。她们很好，主动，热烈，缠绵的时候也很舒服，在一起的时候，你也确实快乐过。可你总觉得，缺了点什么。那种缺，你说不上来。不是她们不好，只是种种原因，都走不到最后。两段感情，都平平淡淡地开始，又平平淡淡地结束，像两杯不凉不热的白开水。</p>
+    <p>你并不抽烟。可在那段浑浑噩噩的日子里，你试着抽过。你想，抽烟的人，总显得很忧郁，很符合你当时的心境。可你终究没学会。烟夹在指间，燃着，烟灰一点一点往下掉，你忽然会想——</p>
+    <p>姐姐，也会和别的男人做过吗？她也会那样主动，那样缠绵吗？</p>
+    <p>这个念头一冒出来，就像一根刺，扎得你心口发疼。你把烟按灭，烟头在指尖烫出一个小小的、褐色的印子。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【10】</div>
+
+    <p>大三那年的寒假，她忽然对你说，这次放假挺长的。</p>
+    <p>于是你们久违地，约着一起出去玩。</p>
+    <p>那天傍晚，你们在河边散步。天是灰蓝灰蓝的，河面结着一层薄薄的暮色。你讲着大学里的事——社团、课业、室友、食堂——什么都讲，唯独没有讲，你谈过两个女朋友。她走在你旁边，安安静静地听着，偶尔笑一笑。</p>
+    <p>你注意到，她的手上，有一圈戒指勒出来的印子。</p>
+    <p>那印子很浅，在无名指的根部，淡淡的，像一枚被摘掉的、看不见的戒指。你的眼睛在那里停了一瞬，又飞快地移开。你没有问。就像那年你没有问她手腕上的银手链一样。</p>
+    <p>路过一家商场，门口有一家奶茶店。她忽然停下脚步，望着那家店，笑着说：</p>
+    <p class="dialogue">"还记得我以前，经常给你带热可可吗？"</p>
+    <p>你当然记得。你一直记得。只是你没想到，她也记得。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【11】</div>
+
+    <p>那段时间，你们天天约着出去玩。</p>
+    <p>有时候是开家里的车，有时候是骑电动车。你和她都考了驾照。出门前，总会有那么一句：</p>
+    <p class="dialogue">"你开，还是我开？"</p>
+    <p class="dialogue">"你开。"</p>
+    <p>很平常的一句话。有时候是她开，有时候是你开；有时候她骑电动车，有时候你骑。明明只是再普通不过的日常，可你就是觉得，你长大了，你和姐姐一样，是个大人了。</p>
+    <p>你们一起逛街，散步，买衣服，吃烧烤，喝奶茶。有一天，她给你买了一条围巾——和她自己那条一模一样的同款。你接过围巾的时候，心里"咯噔"了一下。你会想，这样，是不是就像小情侣在约会一样。</p>
+    <p>这个念头，在你心里滚了好多天。终于有一天，你忍不住，脱口而出：</p>
+    <p class="dialogue">"我们这样，感觉像小情侣一样。"</p>
+    <p>她先是一愣，然后笑了。</p>
+    <p class="dialogue">"哦？是吗？小屁孩，说什么呢。"</p>
+    <p>说着，她很自然地挽住了你的胳膊。那样子，像姐姐挽着弟弟，再自然不过。可你眼角的余光，分明看见，她耳朵的轮廓，一点一点，红了。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【12】</div>
+
+    <p>你说你从没逛过酒吧，要她带你去。</p>
+    <p>她笑了，说你小孩子，还没逛过酒吧。可她还是带你去了。</p>
+    <p>那晚，你俩都有点微醺。从酒吧出来，夜风一吹，酒意上头，人晕乎乎的。你们走在回去的路上，各自缩在各自的大衣和围巾里，肩靠着肩，慢慢地走。路灯把你的影子和她的人，拉得很长，又搅在一起。</p>
+    <p>她忽然开口：</p>
+    <p class="dialogue">"海鸥，你谈过恋爱吗？"</p>
+    <p>你愣了一下，说：</p>
+    <p class="dialogue">"有过两段。"</p>
+    <p>那一晚，你们聊了很多很多。聊工作，聊生活，聊这些年的各自。到最后，她问：</p>
+    <p class="dialogue">"你觉得，谈恋爱，是什么感觉？"</p>
+    <p>你沉默了很久，说：</p>
+    <p class="dialogue">"说不清，道不明。姐姐有什么感觉吗？"</p>
+    <p>她没回答。只是把脸往围巾里又缩了缩。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【13】</div>
+
+    <p>第二天，你俩双双发了烧。</p>
+    <p>两家的家长聚在一起，又好气又好笑，说两个这么大的人了，居然出去玩玩，把自己玩病了。</p>
+    <p>你裹着厚厚的睡衣，到她家沙发上休息。阿姨给你泡了药，放在茶几上。你在沙发这头，她在沙发那头，中间隔着老远。家长打牌去了，屋里一时安静下来，只剩墙上挂钟"嗒嗒"地走。</p>
+    <p>也不知过了多久，你们俩很默契地，一点一点，朝对方挪过去。最后，挨着坐到了一起。烧得昏昏沉沉的，人一挨着，就像找到了小时候那股熟悉的暖意，眼皮一沉，就这么睡了过去。像小时候一样。</p>
+    <p>晚饭的时候，她拖着昏沉的身子，和阿姨一起在厨房忙活。吃饭时，她不停地给你夹菜，夹一样，就眼巴巴地问一句"好不好吃"。那神情，像只等待夸奖的小猫。</p>
+    <p>你后来才知道，那一桌子菜，其实都是她一个人做的。不过话说回来，的确很好吃。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【14】</div>
+
+    <p>后天，姐姐就要回去上班了。</p>
+    <p>临走前一晚，你们又去河边散步。河水还是那样，不紧不慢地流。你走在她身后，看着她自顾自地往前走，嘴里絮絮叨叨说着什么。你一个字都没听进去。</p>
+    <p>你忽然有一种强烈的、近乎惶恐的感觉：今晚要是不说，就好像要失去什么了。</p>
+    <p>她还在前面说着。你一个箭步上前，猛地牵起了她那只、有戒指印的手。</p>
+    <p class="dialogue">"泪莉姐姐，我不想被你当弟弟看待。"</p>
+    <p>她的脚步，一下子停住了。</p>
+    <p>她没有回头。过了几秒，她慢慢地转过身来，双手攀上你的脖子，把你往下拉，直到你们的鼻尖，碰在了一起。她呼出的气，又轻又软，拂在你脸上。</p>
+    <p class="dialogue">"那你想做我的什么？"</p>
+    <p>她的声音很酥，很软，像一勺刚融化的蜜。</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【15】</div>
+
+    <p>那一晚，你们没有回家。</p>
+    <p>你们去了附近一家酒店。电梯上升的几十秒，像被拉成了一整个世纪。走廊铺着厚厚的地毯，脚步落上去，悄无声息。刷卡，"滴"的一声，门开了。屋里的灯还没亮，只有窗帘缝里漏进来一点城市的、暧昧的微光。</p>
+    <p>门在身后合上的那一刻，她把你按在了墙上。</p>
+    <p>没有过渡，没有寒暄。她的手抵着你的胸口，隔着毛衣，你几乎能感觉到她的心跳，快得和你一样。她的嘴唇贴上来，带着一点未散的酒意，还有你从七岁那年就记得的、栀子花一样的香。</p>
+    <p>这个吻很凶，又很软。像是把积攒了很多很多年的东西，一次性，全部倒了出来。你被她吻得节节败退，退到床边，退无可退，膝盖一软，就坐了下去。</p>
+    <p>她居高临下地看着你。逆着光，你看不清她的表情，只看见她眼睛亮得吓人。</p>
+    <p class="dialogue">"小海鸥，"她伸出手，挑起你的下巴，"你等这一天，等多久了？"</p>
+    <p>你张了张嘴，声音是哑的：</p>
+    <p class="dialogue">"从七岁，买雪糕那天开始。"</p>
+    <p>她笑了。那笑声很轻，像一片羽毛，扫过你的耳廓。然后她低下头，重新吻住了你。这一次，是你先交出了自己。</p>
+    <p>你心甘情愿地，把主导权，全都交到了她手里。你愿意做那个弱势的一方。你愿意当她的m。</p>
+    <p>而她也乐意做你的s。</p>
+    <p>她从包里拿出一条项圈，皮质，黑色，触手微凉。她把它扣在你的颈间，动作很慢，很稳，像在完成一件郑重其事的仪式。项圈的另外一边，连着一副手铐。</p>
+    <p class="dialogue">"你知道吗，"她贴着你的耳根，气息滚烫，"项圈的另外一边，是手铐。"</p>
+    <p class="dialogue">"她控制着我的时候，她也只属于我。"</p>
+    <p>这句话，不是她说的，是你心里冒出来的。可在那一刻，你却觉得，这就是你们之间，全部秘密的注脚。</p>
+    <p>她把你的手，反剪到背后，铐上。金属冰凉的触感贴上手腕，你浑身轻轻一颤。失去了双手的支撑，你只能仰起头，把最脆弱的咽喉，毫无保留地，暴露给她。那是一种近乎献祭的姿态。</p>
+    <p>她的指尖，从你的喉结，一路向下滑。像在描摹一件她珍藏多年的、终于到手的器物。她看着你，眼里有怜惜，有占有，有某种你从没见过、却一眼就懂的东西——这么多年，她也在等。</p>
+    <p>衣服一件件落地，像褪下一层又一层不属于你们的、白天的壳。房间里只开了一盏床头灯，暖黄的光，把你们纠缠的影子，投在墙上，投在天花板上，投成两个再也分不开的人形。</p>
+    <p>她骑坐在你身上。颈间的项圈，被她的手指勾着，轻轻往后一带，你就被迫仰起头，把呼吸交到她掌心。空气里全是她的气息，混着你的，混着空调低低的嗡鸣，混着窗外这座城市沉默的、永不停歇的心跳。</p>
+    <p>她慢条斯理地，一点一点，把你拆开，又一点一点，把你重新拼好。你像一条被海浪反复冲刷的岸，起伏，颤抖，臣服。你听见自己喉咙里溢出的、不成句的声音，听见她低低的、带着笑意的喘息。你觉得羞耻，又觉得幸福。</p>
+    <p>她的手指，像在弹奏一件乐器。从你的锁骨，到你的腰，再到更深处，每一寸都细细地抚过，不疾不徐，带着一种让你发疯的从容。她的指甲，在你背上留下浅浅的痕迹，不疼，却痒，痒得你骨头都在发颤。你咬紧了牙，可喉咙里溢出的，却是一声一声，你自己都不认得的、破碎的喘息。</p>
+    <p>她喜欢你这样。她俯下身，含住你的耳垂，温热的气息全灌进你的耳朵。她说，你现在的样子，和七岁那年，抱着她的胳膊撒娇时，一模一样。你羞得想躲，可项圈被你一动，就勒得更紧，反而把最脆弱的脖颈，往她手心里又送了送。</p>
+    <p>屋子里暖黄的灯光，把一切都照得暧昧。你仰面躺着，看着她骑在你身上，长发散下来，落在你的胸膛上，扫得你心头发麻。她的腰很细，也很软，动起来的时候，像一尾游进深海的、白色的鱼。你伸手想抱她，手腕却被手铐铐着，动弹不得。你只能看着她，看着她眼里那一点点、居高临下的、温柔又恶劣的笑。</p>
+    <p class="dialogue">"想要吗？"她问，声音又低又媚。</p>
+    <p>你张了张嘴，声音哑得不成样子：</p>
+    <p class="dialogue">"想……"</p>
+    <p class="dialogue">"说清楚，想什么。"</p>
+    <p class="dialogue">"想姐姐……想姐姐要我。"</p>
+    <p>她满意地笑了。那笑容，像奖励，也像折磨。她低下头，吻你，吻得很深，深得你几乎喘不过气。而你只能，把这一切，全都受下来，全都记住。</p>
+    <p>空气里，混着你们的喘息、空调低低的嗡鸣，和窗外这座城市，永不停歇的、遥远的心跳。你分不清，那是她的心跳，还是你的。它们搅在一起，跳得一样快，一样乱。你觉得，自己像一件被她亲手拆开的、又亲手拼回去的礼物。而她，就是这个世上，唯一知道你每一颗零件，该放在哪里的人。</p>
+    <p class="dialogue">"叫我。"她俯下身，命令道。</p>
+    <p class="dialogue">"姐姐……"</p>
+    <p class="dialogue">"不是这个。"</p>
+    <p class="dialogue">"主人。"</p>
+    <p>她满意地笑了，奖励似地，吻了吻你的眼睛。</p>
+    <p>在最失控的那一刻，你分不清，是你在她身下，还是她早已被你困在了心上。项圈锁着你，可她攥着锁链的手，也在发抖。她控制着你，可她却只属于你。这世上，再没有比这更彻底、更荒唐、又更无法挣脱的彼此占有了。</p>
+    <p>天快亮的时候，你们才终于安静下来。她解开你的手铐，摘掉项圈，看见你手腕上被勒出的红痕，眼圈一下子就红了。她捧起你的手，放在唇边，轻轻吹，轻轻吻，像小时候，你摔破了膝盖，她蹲在地上，给你吹气那样。</p>
+    <p>你看着她，忽然笑了。</p>
+    <p class="dialogue">"姐姐，我是不是很没出息。"</p>
+    <p>她抬起眼，瞪了你一眼，又软了下去，把你揽进怀里，让那颗栀子花一样的头，埋进你的颈窝。</p>
+    <p class="dialogue">"是挺没出息的。"她说，"可我就喜欢你没出息。"</p>
+
+    <div class="chapter-divider">· · · 🕊 · · ·</div>
+
+    <div class="scene-marker">【16】</div>
+
+    <p>后来的日子，你们很恩爱。</p>
+    <p>她回武汉上班，你在武汉读大学。你们经常见面，经常缠绵。她成了你的"泪莉宝宝"——一个在外人面前雷厉风行、独立能干的姐姐，一个在你面前，会撒娇、会软成一滩水的小女人。</p>
+    <p>你常去她公司楼下接她。下班的人潮里，她一眼就能看见你，然后眼睛弯起来，朝你小跑过来。她会自然地挽住你的胳膊，像那年冬天那样，只是这一次，你们都不再需要任何"姐姐"或"弟弟"的借口。</p>
+    <p>你们同居了。她的出租屋离你学校很近，于是很自然地，你的东西一点一点搬了进去——牙刷，课本，游戏机，还有那本她送你的手账本。你把它放在床头，和她的照片摆在一起。那本子已经很旧了，边角磨得起毛，可你一直没舍得换。</p>
+    <p>有时候，你半夜醒来，会看见她蜷在你身边，睡得很熟。你会想起七岁那年，那个牵着你买雪糕的姐姐；想起水上乐园里，那个隔着薄纱、让你心跳漏拍的身影；想起河边，她转过身，鼻尖碰着鼻尖问你"那你想做我的什么"。</p>
+    <p>你想，你们之间，差的这几岁，从来不是距离。</p>
+    <p>它是她先你一步长大，先你一步看尽世界的模样，却还是愿意回过头来，牵起你的手。它也是你，用很多很多年，一点点追上的、那几岁。</p>
+    <p>至于以后会怎样，你不知道。你们谁都没有说破。像那杯她只问过、却没答的热可可，像那条她一直没告诉你来历的银手链。有些话，不必说尽。</p>
+    <p>故事到这里，先停一停。剩下的，就交给时间吧。</p>
+
+    <p class="end-mark">（姐弟篇 · 完）</p>
+    </div>
+
+    <!-- ===== 兄妹篇 ===== -->
+    <div class="story-section" id="story-xm">
+    <div class="scene-marker">【1】</div>
+
+    <p>你叫海鸥。住在泪莉家隔壁，比她大六七岁。</p>
+    <p>在别人眼里，你这个人，闷。走路总是慢半拍，说话前要先推一推鼻梁上的眼镜，像要把每一个字都先在脑子里过一遍，才肯吐出来。你习惯把日子过得井井有条：水杯放固定位置，钥匙挂固定钩子，出门前检查三遍煤气。邻居的阿姨常笑着说，这孩子，年纪不大，倒像个小大人。</p>
+    <p>可你心里清楚，你不是闷。你只是，习惯先把什么都想好了，再做。</p>
+    <p>泪莉刚会走路那会儿，整天趿着一双大了好几码的凉鞋，"啪嗒啪嗒"地跟在你屁股后头。你走到哪，她跟到哪，像条甩不掉的小尾巴。你蹲下来，替她把鞋带重新系好，一本正经地教她："鞋带要打蝴蝶结，才不容易松。"她仰着小脸，似懂非懂地点头。</p>
+    <p>那是你第一次照顾她。后来的很多很多年里，你一直在做这件事。</p>
+    <p>她上小学那几年，你正读初中，成绩还算不错。她妈妈总把她往你家塞，说："让你海鸥哥哥给你辅导作业。"你也不推辞，只把眼镜往上推一推，搬两张凳子，一左一右坐下。</p>
+    <p>她坐不住。写两个字，就要抬头看窗外；算一道题，就要在草稿纸上画小人。你耐着性子，把题目拆成一小步一小步，讲给她听。她不听，你就用铅笔，轻轻敲一下她的手背。</p>
+    <p class="dialogue">"认真点。"</p>
+    <p class="dialogue">"海鸥哥哥，我渴了。"</p>
+    <p class="dialogue">"写完这页，我给你倒水。"</p>
+    <p>她撅起嘴，可到底还是低头去写了。你发现，对付这个小不点，讲道理没用，可只要你答应她点什么，她就格外听话。你把这套"先谈条件，再讲道理"的办法，用在了她身上，一用就是很多年。</p>
+    <p>有一回，她发高烧，烧到三十九度。她妈妈值夜班，家里没人，半夜拍你家的门。你二话不说，套上外套就过去了。那一晚，你几乎没合眼——用湿毛巾给她敷额头，隔一会儿就换一次；量体温，一笔一笔记在本子上；还熬了一锅白粥，温在炉子上，等她醒了喝。</p>
+    <p>天快亮的时候，她烧退了，迷迷糊糊睁开眼，看见你还守在床边，忽然"哇"地一声就哭了。</p>
+    <p class="dialogue">"海鸥哥哥，你别走……"</p>
+    <p>你伸手，擦掉她脸上的泪，把被角重新掖好。</p>
+    <p class="dialogue">"我不走。"你说，"你睡吧，我就在这儿。"</p>
+    <p>她这才安心地闭上眼。你看着她烧得通红、又渐渐褪去血色的小脸，心里想，这小孩，怎么这么能折腾人。可你擦眼泪的动作，却轻得不能再轻。</p>
+    <p>还有一次，她被同班一个胖乎乎的男孩抢走了新买的文具盒，一路哭着跑回来，扑进你怀里。你蹲下来，问她怎么了。她抽抽搭搭，说不清，只一个劲地往你身上钻。你把她抱起来，去学校找了老师。那个男孩被你冷冷地看了一眼，自己就先怂了，把文具盒还了回来。</p>
+    <p>回家的路上，她骑在你脖子上，两只小手抱着你的脑袋，兴高采烈地喊："海鸥哥哥最厉害了！"</p>
+    <p>你没说话，只把她的两条腿，往肩上又紧了紧。那时候你就知道，这个小姑娘，从今往后，归你罩着。</p>
+    <p>她"占有"的心思，大概也是那时候冒出来的。有一回，你给邻居家另一个小女孩讲题，被她撞见了。她站在门口，小脸绷得紧紧的，一句话不说，扭头就走。你追出去，问她怎么了。她憋了半天，才红着眼睛，憋出一句：</p>
+    <p class="dialogue">"海鸥哥哥，只能对我一个人好。"</p>
+    <p>你愣住了。过了好一会儿，你才笑出来，蹲下身，揉揉她的脑袋：</p>
+    <p class="dialogue">"行，只对你好。"</p>
+    <p>她这才破涕为笑。你那时候只当是小孩子的任性，却不知道，这句童言，会在很多年后，以一种你始料未及的方式，重新回到你耳边。</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>夏天的夜晚，你最常做的事，是带她上天台数星星。</p>
+    <p>老房子的天台很宽，铺着旧旧的、被太阳晒得发烫的水泥板。一到晚上，热气退下去，风从屋顶上呼呼地过。你们一人搬一个小马扎，并排坐着，仰头看天。城市的灯太亮，能看清的星星不多，可你们还是数，数着数着，就数乱了。</p>
+    <p class="dialogue">"海鸥哥哥，那颗是不是北斗七星？"</p>
+    <p class="dialogue">"不是，北斗七星是七颗，像一把勺子。你数，一、二、三……"</p>
+    <p>你伸手指向夜空，教她认星座。她数不过来，就把脑袋往你肩上一歪，说："反正有海鸥哥哥在，我数错也没关系。"</p>
+    <p>你拿她没办法，只是把手里的蒲扇，一下一下，给她扇着风。扇着扇着，她就靠着你的肩，睡着了。你轻轻把她背起来，下楼，送她回家。她的头发扫过你的脖子，痒痒的，混着夏夜里草木的、热烘烘的气味。</p>
+    <p>那时候你还不懂，这种"被一个小不点全然地依赖着"的感觉，会在很多年后，变成你戒不掉的东西。</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>冬天是另一回事。</p>
+    <p>南方的冬天，冷得往人骨头缝里钻。小泪莉最怕冷，一到冬天就缩成小小的一团，像只找不到窝的猫。</p>
+    <p>有一回，她放学回来，在巷子口等你，冻得直跺脚，嘴唇都紫了。你二话不说，把自己身上那件厚厚的大衣脱下来，兜头裹到她身上。</p>
+    <p>那件大衣，对你来说刚刚好，可裹到她身上，就显得大得离谱。袖子长出一大截，下摆一直垂到她的小腿。她整个人，像是被塞进了一床会走路的棉被里，只露出一张冻得红扑扑的小脸，和两只亮晶晶的眼睛。</p>
+    <p class="dialogue">"海鸥哥哥，你的外套好大。"她仰起头，声音闷闷的，从衣领里传出来。</p>
+    <p>你伸出手，替她把领口拢紧，又把那两条过长的袖子，往上卷了两圈。</p>
+    <p class="dialogue">"大才暖和。"你说。</p>
+    <p>大大的外套，小小的人。这幅画面，你记了很多年。</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>你做饭一绝。</p>
+    <p>这件事，街坊邻里都知道。你家的厨房，总飘出让人走不动道的香味。红烧肉要炒糖色，番茄牛腩要慢炖两小时，连一碗最普通的蛋炒饭，你也要把蛋液打得起泡，把米饭炒得粒粒分明。小泪莉是你厨艺的头号食客。她坐在餐桌前，两腿晃啊晃，眼睛盯着锅里，口水都快掉下来了。</p>
+    <p class="dialogue">"海鸥哥哥，今天吃什么？"</p>
+    <p class="dialogue">"你爱吃的。"</p>
+    <p>你头也不回，手上翻炒不停。锅铲和铁锅相碰，叮叮当当，油花噼啪，厨房里全是人间的、热腾腾的烟火气。她最爱吃你做的糖醋排骨。你总能掐准火候，把排骨烧得外酥里嫩，收汁收到刚刚挂壁。她吃得满嘴油光，还不忘朝你竖起大拇指。</p>
+    <p>你一边数落她"吃相难看"，一边拿纸巾，擦掉她嘴角的酱汁。这动作熟练得，像刻进了骨子里。</p>
+    <p>邻居总调侃你，说你一个大男孩，怎么比当妈的还操心。你也不反驳，只淡淡地"嗯"一声，继续低头择菜。你知道，你对她的好，从来不需要什么名分。</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>后来，你上了大学，又毕了业，进了公司，工作还算顺利。</p>
+    <p>你依然戴眼镜，依然理性，做任何决定前都要权衡再三。可同事们都说，你这个人，看着冷，其实最靠得住。项目出了岔子，找你；数据对不上，找你；谁心情不好，也都爱找你聊聊。你成了那种，让人一看见就安心的存在。</p>
+    <p>而小泪莉，也一天一天长大了。</p>
+    <p>她不再是那个跟在你身后、鞋带都要你系的黄毛丫头。她抽了条，长高了，出落成一个漂亮的大姑娘。可她还是黏你。放假回家，第一个跑来找的人，是你；遇到解不开的难题，第一个打电话的，也是你。</p>
+    <p>她总说，海鸥哥哥是世界上最好的人。</p>
+    <p>你每次都只笑笑，把眼镜往上推一推，说一句"少来"。</p>
+    <p>可你心里，有什么东西，正在一点一点地，变味。</p>
+    <p>她上高中了。</p>
+    <p>个子蹿得很快，婴儿肥慢慢褪去，五官渐渐长开，像一朵正在舒展的花。你偶尔回家，会在巷子口撞见她。她背着书包，远远地看见你，眼睛一亮，就朝你跑过来。跑近了，又放慢脚步，装出一副若无其事的样子，喊你一声"海鸥哥哥"。</p>
+    <p>你发现，她看你的眼神，和从前不一样了。</p>
+    <p>从前，那是依赖，是崇拜，是"我哥什么都行"。如今，那里面多了点别的什么，闪闪烁烁的，像藏着一句说不出口的话。你看见了，却不敢接。你告诉自己，她还小，她只是把你当成最亲的人。</p>
+    <p>她开始收到情书。有男生把信塞进她的抽屉，托人带话，在操场拦住她表白。她通通不理。有一回，她回家，把一沓情书摊在你面前，仰着脸，半开玩笑半认真地问：</p>
+    <p class="dialogue">"海鸥哥哥，这些男生，你说，谁靠谱一点？"</p>
+    <p>你瞥了那些信一眼，淡淡道：</p>
+    <p class="dialogue">"都不靠谱。高中，先把书读好。"</p>
+    <p>她"哦"了一声，把信一股脑儿塞进垃圾桶，笑得眉眼弯弯：</p>
+    <p class="dialogue">"我就知道你会这么说。所以我谁都没理。"</p>
+    <p>你没再接话，转身去厨房做饭。可你切菜的动作，明显比平时慢了半拍。你心里清楚，你刚才那句话，说得冠冕堂皇，底下藏着的那点私心，你自己都骗不过去。</p>
+    <p>她高考那年，你请了假，回家陪她。送她进考场那天，她穿着校服，站在考点门口，回头朝你招手。阳光很好，落在她身上，你恍惚看见很多年前，那个趿着大凉鞋、跟在你身后的小不点。</p>
+    <p>她考得不错，去了市里的大学。你送她去报到，替她扛行李、铺床、挂蚊帐、把宿舍的边边角角都擦了一遍。她室友看见了，悄悄问她："那是你男朋友吗？好帅，好贴心。"</p>
+    <p>她红着脸摇头："不是，是邻居哥哥。"</p>
+    <p>可说这话的时候，她的耳朵根，红了。</p>
+    <p>你站在门外，听得一清二楚。你低头，把眼镜摘下来，慢慢擦着镜片。擦了很久。</p>
+    <p>有一年冬天，你重感冒，病倒了。她知道了，专程请了假，从学校赶回来，照顾你。她学着你的样子，给你熬粥，结果把厨房弄得一团糟；给你量体温，又笨手笨脚地差点把体温计摔了。你躺在床上，看着这个曾经连鞋带都要你系的小不点，如今围着你忙前忙后，心里忽然说不出是什么滋味。</p>
+    <p class="dialogue">"海鸥哥哥，我是不是很没用？"她端着半碗卖相难看的粥，眼眶红红的，"连粥都熬不好。"</p>
+    <p>你接过碗，也不管那粥到底熟没熟，几口就喝了下去。</p>
+    <p class="dialogue">"挺好喝的。"你说。</p>
+    <p>她破涕为笑，坐到你床边，伸手探你的额头。那动作，和你当年照顾她时，一模一样。</p>
+    <p>也就是那一刻，你忽然清醒地意识到：她已经长大了。大到，会反过来照顾你了。</p>
+    <p>而你，却还一直，把她当作那个需要你裹在大衣里的小女孩。</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>她上大学后，有一年冬天，回家过年。</p>
+    <p>除夕夜里，家里人都睡下了，你听见有人敲你的门。打开一看，是她，裹着那件——不知从哪翻出来的、你很多年前的旧大衣。那件大衣早就小了，穿在她身上，如今却显得刚刚好，甚至有点旧旧的好看。</p>
+    <p class="dialogue">"海鸥哥哥，"她的眼睛亮晶晶的，像藏着星星，"我睡不着，陪我出去走走吧。"</p>
+    <p>你们走到巷子口。除夕的夜很静，偶尔有远处的鞭炮声，稀稀落落。冷风一吹，她把那件旧大衣又裹紧了些。</p>
+    <p>她忽然说：</p>
+    <p class="dialogue">"小时候你总把你的外套给我。那时候我就想，要是能一直被你这样'占有'着，该多好。"</p>
+    <p>你愣了一下。"占有"这两个字，从她嘴里说出来，像一根细针，轻轻扎了你一下。</p>
+    <p>她停下脚步，仰起脸看你。她的眼睛，在夜色里亮得惊人。</p>
+    <p class="dialogue">"海鸥哥哥，我不只是想当你的妹妹。"</p>
+    <p>你看着她，喉咙发紧。很多话在舌尖滚了一圈，又被你咽了回去。你太习惯做一个理性的人，太习惯把什么都压下去。可这一刻，你发现，你那套引以为傲的理性，一点用都没有。</p>
+    <p class="dialogue">"我知道我小你很多岁，"她往前走了一步，几乎贴进你怀里，"可我对你，从来不只是依赖。"</p>
+    <p>她踮起脚，飞快地，在你唇上碰了一下。很轻，像一片雪花，落在你唇上，又化了。</p>
+    <p class="dialogue">"我长大了，海鸥哥哥。我想被你拥有。就像小时候那样。"</p>
+    <p>你终于伸出手，把她拉进了怀里。这一次，你没再推开。</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>那个除夕夜，你们回了你的屋子。</p>
+    <p>暖气开到最大，可真正让你燥热的，不是暖气。门一关，外面的爆竹声、寒风声，就全被隔绝了。屋里静得能听见彼此的呼吸。她站在你面前，还穿着那件你的旧大衣，仰着头，眼睛一眨不眨地望着你，像在等你一个回应。</p>
+    <p>你摘下眼镜，放到玄关的柜子上。这个动作，你做得极慢。没了镜片的遮挡，你的眼神，第一次这样直白地落在她身上，滚烫，又不加掩饰。</p>
+    <p class="dialogue">"你确定？"你问。声音比你想象中还要低。</p>
+    <p class="dialogue">"我确定。"她答得干脆，"我早就确定了。"</p>
+    <p>你终于不再克制。你握住她的手腕，不重，却不容她挣脱，把她轻轻按在了门板上。她顺从地靠了上去，像一朵主动低下来的花。</p>
+    <p>你吻了她。这个吻，从她的眉心开始，一路往下，掠过鼻尖，最后落在她的唇上。温柔，绵长，像你用很多年攒下来的、所有的耐心。她环住你的脖子，踮着脚，笨拙又热烈地回应你。你闻到她身上淡淡的洗衣液香，混着一丝寒夜带进来的冷气，还有一点点，属于小时候那件旧大衣的、陈旧而熟悉的气味。</p>
+    <p class="dialogue">"海鸥哥哥……"她喘息着，叫你。叫得你心口发烫。</p>
+    <p>你把她抱起来，走向卧室。她好轻，轻得你几乎怀疑，这些年，她到底有没有真的长大。可她的心跳，隔着两层衣物，一下一下，擂在你胸口，那么有力，那么急切。</p>
+    <p>你把她放在床上。那件旧大衣，从她肩上滑落，堆在地板上。你俯身看着她。暖黄的灯光里，她的脸颊是红的，眼里盛着水汽，写满了信赖，和一种近乎献身的期待。</p>
+    <p>她就是你的小m。这一点，你们心照不宣。她想要被你占有，想要回到小时候那种、被你的外套整个裹住、再也不用害怕冷的感觉。而你想要给她的，也正是这个——一个温柔却不容置疑的、彻底的占有。</p>
+    <p>你并不粗暴。恰恰相反，你耐心得可怕。你一点一点地、一寸一寸地，让她习惯你的靠近。你的手指，描过她的眉，她的唇，她的锁骨，像是在重新认识这个，你看着长大的女孩。你听见她的呼吸，一声比一声乱。</p>
+    <p class="dialogue">"叫我的名字。"你低声说。</p>
+    <p class="dialogue">"海鸥……哥哥……"</p>
+    <p class="dialogue">"错了。"你惩罚似地，轻轻咬了一下她的耳垂，"现在，你该叫我什么？"</p>
+    <p class="dialogue">"海鸥。"她终于改口，声音软得几乎要化掉，"海鸥，我的海鸥。"</p>
+    <p>你笑了。那笑容，是奖励。</p>
+    <p>你覆上她的时候，动作是温柔的，可那份温柔底下，藏着一股不容抗拒的、克制的占有。你把她圈在身下，像小时候，用那件过大的外套，把她整个包起来，包得严严实实，包得她哪里也去不了。她的指甲，陷进你的背。她仰起下巴，眼里泛起泪光，可那不是难受，是一种被彻底填满的、近乎委屈的幸福。</p>
+    <p>她一遍遍地叫你的名字，叫得支离破碎。你一遍遍地回应她，把她的每一个音节，都吞进吻里。你们像两个在寒夜里互相取暖的人，又像两枚终于严丝合缝、嵌在一起的齿轮。</p>
+    <p class="dialogue">"小时候，你就是这样'占有'我的。"她在最失神的时候，贴着你耳边说，"把你的外套给我，把我裹起来，让我只能属于你。"</p>
+    <p class="dialogue">"现在，也是这样。"你哑着嗓子，"你只能属于我。"</p>
+    <p>这句话落下去，她浑身都软了，彻底地、毫无保留地，交到了你手里。</p>
+    <p>你感受得到她的颤抖，也感受得到她的滚烫。她像一尾被温热海水托起的鱼，在你怀里，轻轻地、一下一下地摆着，摆得你心口发紧。你贴着她的耳畔，哄她，叫她别怕。你的声音很轻，可你的动作，却带着一种不容拒绝的、温柔的坚决。</p>
+    <p>你想起很多年前的冬天，她冻得嘴唇发紫，你把那件大外套整个裹到她身上。那时候，她还那么小，小到你一只手，就能把她拎起来。如今，她还是那样小，只是这种"小"，换了一种方式——她把自己缩成小小的一团，全都缩进你的怀里，像在说：我哪里也不去，我就在这里。</p>
+    <p>你把她圈得更紧。她的腿缠上你的腰，她的呼吸扑在你的颈侧，热得发烫。她一遍遍叫你的名字，叫你的小名，叫"海鸥哥哥"，叫到后来，只剩下断断续续的、不成调的气音。你低头，吻掉她眼角溢出的泪。那泪水是热的，带着一点咸，像夏天夜里，海风的味道。</p>
+    <p>你忽然有一种近乎虔诚的、想要珍重她的冲动。这个女孩，是你看着长大的。她的哭，她的笑，她每一次摔跤、每一次发烧、每一次在深夜里跑来找你，你都记得。如今，她把自己最柔软、最私密的一切，都摊开在你面前，只为了告诉你一句话——她想被你拥有，想永远被你拥有。</p>
+    <p>于是你给了她。不疾不徐，又势不可挡。像一场酝酿了很久的雨，终于落下来，落在干渴的、等待的土地上。你们在彼此的呼吸里，一起沉下去，又一起浮上来。窗外零星的烟火，明一阵，暗一阵，把这一屋子的情动，都镀上了一层忽明忽暗的、温柔的光。</p>
+    <p>你把她翻过来，又或是抱起来，让她整个人都悬在你身上。你并不着急，你有的是耐心，像炖一锅需要慢火慢熬的汤。你一点点地、一寸寸地，把她推到快要崩溃的边缘，又在她即将跌下去的前一刻，稳稳地接住她。她哭，她求，她软成一滩水，把所有的重量都交给你。而你，全都照单全收。</p>
+    <p>你喜欢看她仰起下巴的样子。那一刻，她的眼里只有你，只有你一个人的倒影。那种被一个人全然地、彻底地需要的滋味，让你生出一种近乎霸道的心疼。你把她圈进怀里，一遍遍地对她说：</p>
+    <p class="dialogue">"你是我的。"</p>
+    <p class="dialogue">"我是你的。"她回应你，声音细得像猫叫。</p>
+    <p>她越是这样乖，你就越想占有她。你吻她的后颈，吻她的背，把一个个滚烫的印记，都烙在她身上。她也不躲，只是把身子更紧地贴向你，像一株向着光、义无反顾的藤。你们在那一方小小的天地里，滚烫地纠缠，抵死地缠绵，直到再也分不清，是谁在救赎谁，又是谁在占有谁。</p>
+    <p>窗外，不知谁家，又放起了一串迟来的烟火。火光在窗帘上，明明灭灭地跳。你和她交叠的影子，被投在墙上，纠缠成一片，分不清谁是谁。</p>
+    <p>很久之后，一切才归于平静。她蜷在你怀里，像只餍足的猫。你替她掖好被角，又把她往怀里紧了紧。她迷迷糊糊地，把脸埋进你的颈窝，咕哝了一句：</p>
+    <p class="dialogue">"海鸥哥哥，你的外套，还是那么暖。"</p>
+
+    <div class="chapter-divider">· · · 🌻 · · ·</div>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>那之后的事，顺理成章，又水到渠成。</p>
+    <p>你依旧做饭，只是餐桌上，多了一双永远等你回家的眼睛。你依旧理性，把日子过得井井有条，只是你的计划表里，从此多了一个她。她依旧黏你，只是这种"黏"，从妹妹对哥哥的依赖，变成了一个女人，对一个男人的、甘之如饴的沉溺。</p>
+    <p>你开始习惯，下班路上，顺手买她爱吃的糖；习惯在深夜，替她把踢掉的被子重新盖好；习惯在每一个她需要的时刻，把她圈进怀里，像小时候那样，用你的整个生命，去"占有"她，也去护她周全。</p>
+    <p>而你，也终于明白，为什么那些年，你对谁都温温吞吞，唯独对她，操碎了心。</p>
+    <p>因为从一开始，她就是你世界里，那个你必须、也只愿意去照顾一辈子的人。</p>
+    <p>至于以后——你们谁都没有说破。差着的这几岁，在你们这里，从来不是阻碍。它只是，让你先她一步长大，好在她摇摇晃晃来到这世界的时候，有一个足够稳的怀抱，能接住她。</p>
+    <p>第二年夏天，你们回了一趟老家。</p>
+    <p>老房子的天台还在，只是旧了些。那架铁楼梯，踩上去"吱呀吱呀"地响，像在替这许多年，说一些欲言又止的话。你们又搬了两把小马扎，并排坐着，仰头看天。城市的灯，如今更亮了，能看清的星星，比当年更少。可你们还是仰着头。</p>
+    <p class="dialogue">"海鸥哥哥，那颗，还是不是北斗七星？"她伸手，指着一个方向，问得一本正经。</p>
+    <p>你顺着她的手指看过去，笑了。</p>
+    <p class="dialogue">"不是。北斗七星是七颗，像一把勺子。你数，一、二、三……"</p>
+    <p>话还没说完，你忽然停住了。因为这句话，很多年前，你就对她说过。一模一样。</p>
+    <p>她也想起来了。她转过头，看着你，眼睛亮晶晶的，里面映着满天的星。</p>
+    <p class="dialogue">"其实我从来就没数对过。"她小声说，"我就是想，听你教我。"</p>
+    <p>你看着她，心口像被什么软软的东西，轻轻撞了一下。你伸出手，把她揽过来，让她靠在你肩上。和很多年前一样。只是这一次，她的脑袋，刚刚好，能靠稳了。</p>
+    <p>夜风拂过屋顶，拂过你们交叠的影子。你忽然觉得，什么"差几岁"，都不重要了。</p>
+    <p>重要的是，从今往后的每一个夏夜，都有一个人，愿意陪着你，把数不清的星星，一颗一颗，慢慢数下去。</p>
+    <p>故事到这里，先停一停。剩下的，就交给时间吧。</p>
+
+    <p class="end-mark">（兄妹篇 · 完）</p>
+    </div>
+
+    <div class="chapter-nav">
+      <a href="../目录/index.html" class="tag" style="text-decoration:none;cursor:pointer;">📂 目录</a>
+      <a href="../画画/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第一章</a>
+      <a href="../零食/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第二章</a>
+      <a href="../恋爱观/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第三章</a>
+      <a href="../自我介绍/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第四章</a>
+      <a href="../堂姐/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第五章</a>
+      <a href="../朋友——柚子/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第六章</a>
+      <a href="../大树/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第七章</a>
+      <span class="tag" style="background:var(--accent);color:#fff;border-color:var(--accent);" id="nav-ch8">第八章</span>
+    </div>
+
+  </section>
+
+  <!-- ====== 思绪分析 ====== -->
+  <section class="content-section" id="tab-analysis">
+
+    <div class="hero">
+      <span class="hero-tag">Analysis</span>
+      <h1>思绪与情感分析</h1>
+      <p class="subtitle">《差几岁》双篇解读 · 姐弟篇 & 兄妹篇</p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>改编说明：一面"差几岁"的双面镜</h2>
+    <p>这一章，把同一个故事拆成了两面，写成了<strong>互相对照的两篇</strong>。核心手法是<strong>第二人称</strong>——通篇用"你"来称呼海鸥，把读者放进海鸥的眼睛里，去看"别人眼中的泪莉"。同一个泪莉，在姐弟篇里是年长六七岁、牵着你买雪糕的邻家姐姐；在兄妹篇里，又成了小你六七岁、被你裹在大衣里的邻家妹妹。</p>
+    <div class="highlight-block"><p>这面镜子最动人的地方，不是年龄的互换，而是"照顾"与"被照顾"的互换。两篇里，先一步长大的人，都成了那个回头伸手的人。</p></div>
+
+    <h2>一、双篇结构对照</h2>
+    <div class="insight-card">
+      <div class="card-label">姐弟篇</div>
+      <ul>
+        <li><strong>年龄差：</strong>泪莉大六七岁。她是先长大的那一个。</li>
+        <li><strong>夏：</strong>白吊带裙、栀子花、冰工厂雪糕、水上乐园的白色泳衣——懵懂悸动。</li>
+        <li><strong>冬：</strong>红色围巾、热可可、暖房里的童话——单纯依赖。</li>
+        <li><strong>信物：</strong>她送你的手账本，和那枚你没问出口的银手链。</li>
+        <li><strong>成人：</strong>你甘愿当她的m，项圈另一边是手铐——她控制你，也独属于你。</li>
+      </ul>
+    </div>
+    <div class="insight-card">
+      <div class="card-label">兄妹篇</div>
+      <ul>
+        <li><strong>年龄差：</strong>海鸥大六七岁。他是先长大的那一个。</li>
+        <li><strong>夏：</strong>天台上数星星、蒲扇、背睡着的她回家——可靠的邻家大哥哥。</li>
+        <li><strong>冬：</strong>过大的外套裹住小小的人——"占有"的雏形。</li>
+        <li><strong>信物：</strong>那件她长大后还翻出来穿的旧大衣。</li>
+        <li><strong>成人：</strong>她甘愿当你的m，想被占有——像小时候被你裹住那样。</li>
+      </ul>
+    </div>
+
+    <h2>二、人物定位</h2>
+    <div class="insight-card">
+      <div class="card-label">泪莉</div>
+      <p class="no-indent">两篇里，她都是"被看见"的那个人。姐弟篇里，她是从蓝校服马尾、到白裙栀子花、再到职场淡妆的姐姐，温柔、成熟、藏着你不懂的过去（银手链、戒指印）。兄妹篇里，她是跟在你身后的小尾巴，是"想被占有"的m。她的核心，是<strong>一个先一步（或后一步）长大、却始终把你放在心尖上的人</strong>。</p>
+      <div class="tag-row"><span class="tag">温柔</span><span class="tag">被需要</span><span class="tag">占有欲</span></div>
+    </div>
+    <div class="insight-card">
+      <div class="card-label">海鸥（你）</div>
+      <p class="no-indent">姐弟篇里，你是年下的一方，从七岁的懵懂悸动，追到二十岁的甘愿臣服。兄妹篇里，你是年长的邻家大哥哥——戴眼镜、理性、做饭一绝、可靠到"男妈妈"，你从不把"我是邻家大哥哥"挂在嘴上，却用系鞋带、数星星、给外套、做饭，把这件事做得滴水不漏。你的核心，是<strong>用很多年，追上（或守住）那几岁</strong>。</p>
+      <div class="tag-row"><span class="tag">克制</span><span class="tag">可靠</span><span class="tag">温柔占有</span></div>
+    </div>
+
+    <h2>三、"差几岁"到底在说什么</h2>
+    <p>标题《差几岁》，字面是一道年龄的差距，写进去的，却是三个东西。</p>
+    <p><strong>第一，是"追"与"等"。</strong>姐弟篇里，你追着她的背影长大，从够不到她的身高，到高她快一个头；兄妹篇里，你走在她前面，回头接住她的每一次摇摇晃晃。两篇合起来，是一句话：先长大的那个人，会回过头来牵你。</p>
+    <p><strong>第二，是"占有"与"被占有"。</strong>姐弟篇里，你甘愿当m，是因为臣服于她，才能确认"她也只属于你"；兄妹篇里，她想当m，是因为被你占有，才能回到小时候被外套裹住的安全感。成人内容的明线是欲望，暗线，是<strong>两个孤独的人，用彼此的身体，确认自己不是一个人</strong>。</p>
+    <div class="highlight-block"><p>项圈的另外一边是手铐；过大的外套裹着小小的人。一个在说"她控制我时也属于我"，一个在说"被占有才不害怕冷"。这是同一枚硬币的两面。</p></div>
+    <p><strong>第三，是"留白"。</strong>两篇都没有写"从此以后"。银手链的来历没问，戒指印没问，热可可那句没答，将来也没说破。因为真正的爱，本就不必把每句话都说尽。差着的那几岁，从来不是距离——它只是，让一个人先来到这世界，好在另一个人需要的时候，稳稳地，接住他（她）。</p>
+
+  </section>
+
+
+    <!-- giscus 评论区 -->
+    <div style="max-width:var(--reading-width);margin:64px auto 0;padding:0 32px;">
+      <h2 style="text-align:center;margin-bottom:24px;">💬 评论区</h2>
+      <script src="https://giscus.app/client.js"
+        data-repo="yigui041128-boop/leili-stories"
+        data-repo-id="R_kgDOTsveLg"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTsveLs4DCuus"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="1"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px;">💡 评论区由 giscus 驱动 · 需登录 GitHub 账号</p>
+    </div></main>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchStory(name) {
+    document.querySelectorAll('.story-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-story').forEach(b => b.classList.remove('active'));
+    document.getElementById('story-' + name).classList.add('active');
+    document.querySelector('[data-story="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const THEME_KEY = 'chaji-sui-ch8-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+  var DEFAULTS = { book: '泪莉的小故事', ch8: '差几岁' };
+  function getSaved(k, f) { return localStorage.getItem(k) || f; }
+  function saveAll() {
+    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
+    var ch8 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch8;
+    localStorage.setItem('book-title', book); localStorage.setItem('ch8-title', ch8);
+    syncAllRefs(book, ch8);
+  }
+  function syncAllRefs(book, ch8) {
+    document.title = book + ' - ' + ch8;
+    document.getElementById('topbar-book').textContent = '📖 ' + book;
+    document.getElementById('book-subtitle').textContent = book;
+    document.getElementById('ch-title').textContent = ch8;
+    document.getElementById('nav-ch8').textContent = '第八章：' + ch8;
+  }
+  function initTitles() { syncAllRefs(getSaved('book-title', DEFAULTS.book), getSaved('ch8-title', DEFAULTS.ch8)); }
+  document.getElementById('book-subtitle').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.book; this.textContent = v; saveAll(); });
+  document.getElementById('ch-title').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.ch8; this.textContent = v; saveAll(); });
+  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  initTitles();
+  window.addEventListener('storage', function(e) { if (e.key === 'book-title' || e.key === 'ch8-title') initTitles(); });
+</script>
+
+</body>
+</html>
