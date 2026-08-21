@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>☕</text></svg>">
+<title>泪莉的小故事--或许恋爱？</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f2eef2;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #7b5aa0;
+    --accent-soft: #ede6f6;
+    --accent2: #c98a3d;
+    --accent2-soft: #f5e8d8;
+    --border: #e6dde2;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 10px;
+    --reading-width: 720px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .dark {
+    --bg: #1a171c;
+    --surface: #221f25;
+    --surface-alt: #2a2530;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #a084c8;
+    --accent-soft: #2a2438;
+    --accent2: #d9a05f;
+    --accent2-soft: #3a2a18;
+    --border: #3a3438;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
+    background: var(--bg); color: var(--text); line-height: 1.9;
+    transition: background var(--transition), color var(--transition); min-height: 100vh;
+  }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: background var(--transition), border-color var(--transition); }
+  .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition); flex-shrink: 0; }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+  .btn-tab { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.85rem; font-family: inherit; transition: all var(--transition); white-space: nowrap; }
+  .btn-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-tab:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+  .main { max-width: var(--reading-width); margin: 0 auto; padding: 88px 32px 80px; }
+  .content-section { display: none; } .content-section.active { display: block; }
+
+  /* 章节内 温馨篇 / 虐心篇 切换 */
+  .story-switch { position: sticky; top: 56px; z-index: 50; display: flex; justify-content: center; gap: 10px; padding: 14px 0; background: var(--bg); margin: -24px 0 8px; }
+  .btn-story { padding: 9px 26px; border-radius: 24px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; font-size: 0.95rem; font-family: inherit; letter-spacing: 0.04em; transition: all var(--transition); box-shadow: var(--shadow); white-space: nowrap; }
+  .btn-story.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 16px rgba(123,90,160,0.25); }
+  .btn-story:hover:not(.active) { background: var(--surface-alt); color: var(--text); }
+  .story-section { display: none; } .story-section.active { display: block; }
+
+  .hero { text-align: center; padding: 40px 0 36px; }
+  .hero-tag { display: inline-block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.05rem; color: var(--text-muted); font-style: italic; }
+  .hero .divider { width: 48px; height: 3px; background: var(--accent); margin: 28px auto; border-radius: 2px; opacity: 0.6; }
+  h2 { font-size: 1.5rem; font-weight: 800; margin: 56px 0 16px; letter-spacing: 0.04em; line-height: 1.4; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 40px 0 12px; color: var(--text-secondary); letter-spacing: 0.03em; border-left: 3px solid var(--accent); padding-left: 14px; }
+  p { margin: 0 0 1em; text-indent: 2em; text-align: justify; }
+  p.no-indent { text-indent: 0; }
+  .scene-marker { text-align: center; margin: 44px 0 28px; color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .scene-marker::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 8px; opacity: 0.4; }
+  .chapter-divider { text-align: center; margin: 40px 0; color: var(--accent); font-size: 1.2rem; letter-spacing: 0.3em; opacity: 0.5; user-select: none; }
+  [contenteditable] { border-bottom: 2px dashed transparent; border-radius: 4px; padding: 2px 8px; outline: none; transition: border-color var(--transition); cursor: text; display: inline-block; }
+  [contenteditable]:hover { border-bottom-color: var(--border); }
+  [contenteditable]:focus { border-bottom-color: var(--accent); }
+  .dialogue { margin: 8px 0 8px 2em; padding: 0; text-indent: 0; color: var(--text-secondary); font-style: italic; }
+  .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; box-shadow: var(--shadow); transition: background var(--transition), border-color var(--transition); }
+  .insight-card .card-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .insight-card ul { list-style: none; padding: 0; }
+  .insight-card li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.8; transition: border-color var(--transition); }
+  .insight-card li:last-child { border-bottom: none; }
+  .insight-card li::before { content: '·'; color: var(--accent); font-weight: bold; margin-right: 10px; }
+  .highlight-block { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 18px 24px; margin: 28px 0; border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; color: var(--text-secondary); text-indent: 0; }
+  .highlight-block p { text-indent: 0; margin: 0; }
+  .big-quote { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--accent); padding: 40px 20px; letter-spacing: 0.06em; line-height: 1.8; }
+  .big-quote::before { content: '「'; } .big-quote::after { content: '」'; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px; }
+  .tag { font-size: 0.78rem; padding: 3px 12px; border-radius: 16px; background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); transition: all var(--transition); }
+  .postscript { margin-top: 64px; padding: 32px 28px; background: var(--surface-alt); border-radius: var(--radius); border: 1px dashed var(--border); transition: all var(--transition); }
+  .postscript h3 { border-left: none; padding-left: 0; margin-top: 0; }
+  .postscript p { font-size: 0.92rem; color: var(--text-secondary); text-indent: 0; }
+  .chapter-nav { display: flex; justify-content: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+  .end-mark { text-align: center; color: var(--text-muted); margin-top: 48px; letter-spacing: 0.15em; }
+  @media (max-width: 600px) { html { font-size: 15px; } .main { padding: 80px 18px 48px; } .hero h1 { font-size: 1.8rem; } .topbar { padding: 0 12px; } .btn-tab { padding: 5px 12px; font-size: 0.78rem; } .btn-story { padding: 8px 18px; font-size: 0.88rem; } .insight-card { padding: 16px 18px; } .topbar-title { font-size: 0.9rem; } }
+  @media print { .topbar { position: static; } .main { padding-top: 24px; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar-title" id="topbar-book">📖 泪莉的小故事</span>
+  <div class="topbar-actions">
+    <button class="btn-tab active" data-tab="novel" onclick="switchTab('novel')">轻小说</button>
+    <button class="btn-tab" data-tab="analysis" onclick="switchTab('analysis')">思绪分析</button>
+    <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换主题">🌓</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ====== 轻小说 ====== -->
+  <section class="content-section active" id="tab-novel">
+
+    <div class="hero">
+      <span class="hero-tag">Light Novel · 第十章</span>
+      <h1 id="ch-title" contenteditable="true">或许恋爱？</h1>
+      <p class="subtitle" id="book-subtitle" contenteditable="true">泪莉的小故事</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="story-switch">
+      <button class="btn-story active" data-story="warm" onclick="switchStory('warm')">🌤 温馨篇</button>
+      <button class="btn-story" data-story="sad" onclick="switchStory('sad')">🌧 虐心篇</button>
+    </div>
+
+    <!-- ===== 温馨篇 ===== -->
+    <div class="story-section active" id="story-warm">
+    <div class="scene-marker">【1】</div>
+
+    <p>我叫泪莉。低马尾，圆眼镜，脸颊上几颗淡得几乎看不见的雀斑。衣柜说，我像一页被夹在旧书里的、忘了写名字的纸。</p>
+    <p>我们三个人，是在大学开学的那个秋天认识的。说"认识"不太准确——我们本来就是一体的。衣柜是那个最初的人，中性的，不男不女，戴一顶贝雷帽，头发不长不短，穿一件永远大一号的宽松卫衣。而我和海鸥，是衣柜的影子。我是那个真实的、会怯场的、半夜躲在被子里偷偷掉眼泪的影子。海鸥是那个理想的、走到哪里都暖洋洋的、让人想伸手碰一碰的影子。</p>
+    <p>这件事，只有我们三个知道。</p>
+    <p>在外人眼里，我们只是三个形影不离的朋友。一个安安静静、斯斯文文、戴眼镜的大男生；一个总低着头、把半张脸藏在围巾里的女生；还有一个，看不出男女、却意外地让人愿意亲近的、中性的怪人。</p>
+    <p>没有人会问，为什么我们三个，好得像一个人。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>我是在深秋爱上冬天的。</p>
+    <p>天冷下来的时候，学校旁边那条小吃街，就会亮起一盏一盏白炽灯。灯不亮，暖黄色的，隔着水汽看过去，像一颗一颗被哈气蒙住的小太阳。铁板鱿鱼的烟、关东煮的热气、炸串的油香，全都混在一起，往上飘，把整条街都蒸得模糊了。</p>
+    <p>我最喜欢一个人走那条街。人很多，很吵，很热闹。可奇怪的是，越热闹，我越觉得安静。那种安静不是冷清，是——整个世界都在热气腾腾地活着，而我可以安安心心地，做那个站在边上、捧着热饮、看他们活着的人。</p>
+    <p>只是，看着看着，心里会冒出一个念头。</p>
+    <p>要是有人陪，就好了。</p>
+    <p>这个念头，像哈出来的白气，一出口，就被风吹散了。可它没有消失。它只是藏进了更深的地方。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>海鸥是在一个下雨的晚上，闯进我的安静里的。</p>
+    <p>那晚下的是毛毛雨。细密的，不打招呼的，像谁在天空里撒了一把凉凉的针。我从图书馆出来，站在屋檐下，对着雨发呆。我没有伞。伞这种东西，我总也记不住带。</p>
+    <p>然后一只手，从旁边递过来一把伞。</p>
+    <p>透明塑料伞。伞柄上缠着一小圈纸胶带，上面用圆珠笔写着两个字——"海鸥"。</p>
+    <p>我抬头。海鸥站在我旁边，眼镜片上蒙着一层薄薄的雾气。他朝我笑了一下。那个笑很轻，很暖，像这鬼天气里，忽然漏进来的一缕光。</p>
+    <p class="dialogue">"我猜你没带伞。"他说。</p>
+    <p class="dialogue">"你怎么知道。"</p>
+    <p class="dialogue">"因为你每次下雨，都站在这里发呆。"</p>
+    <p>他把伞塞进我手里，自己撑开另一把，走进雨里。走两步，又回头：</p>
+    <p class="dialogue">"奶茶，热可可，还是关东煮？我请。"</p>
+    <p>我看着他的背影，心跳漏了一拍。</p>
+    <p>不是因为那句话。是因为，我忽然意识到——他一直在看着我。在我不知道的地方，在我以为全世界都和我无关的时候，他看见了，那个每次下雨都站在屋檐下、没有伞、也忘了躲雨的，我。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>那天晚上，我们在小吃街走了很久。</p>
+    <p>他给我买了一杯热可可，自己拿了一瓶温过的豆奶。我们没怎么说话，只是并排走着。肩挨着肩，隔着两层衣服，什么都碰不到，可我就是觉得，那一片肩膀，是暖的。</p>
+    <p>车灯从马路上打过来，从我们脸上扫过去，又扫过去。我偷偷看他的侧脸。他的眼镜在灯光里反着光，下巴的线条很干净，呼出来的白气，和热可可的热气，混在一起，分不清哪一团是他的，哪一团是我的。</p>
+    <p class="dialogue">"泪莉。"他忽然叫我。</p>
+    <p class="dialogue">"嗯？"</p>
+    <p class="dialogue">"你知不知道，你很安静。"</p>
+    <p>我笑了："安静不好吗？"</p>
+    <p class="dialogue">"不是。"他摇摇头，眼睛看着前方，"是那种……让人想靠近的安静。"</p>
+    <p>我没接话。我把围巾往上拉了拉，把发烫的脸，埋了进去。</p>
+    <p>我想，如果这一刻能慢一点，就好了。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>衣柜是最先看穿我的。</p>
+    <p>有一天，我们三个窝在出租屋里看动画片。外头下着雨，屋里开着暖气。我裹着那条边缘有点扎人的深灰毯子，海鸥坐在我左边，衣柜坐在我右边。电视里放着《海绵宝宝》，海绵宝宝又在派大星家门口傻笑。</p>
+    <p>衣柜忽然凑过来，在我耳边小声说：</p>
+    <p class="dialogue">"你喜欢他。"</p>
+    <p>我吓得差点把热可可泼出来。</p>
+    <p class="dialogue">"没有。"</p>
+    <p class="dialogue">"你有。"衣柜的语气很平，"你喜欢海鸥。我看得出来。"</p>
+    <p>我瞪着衣柜。衣柜看着我，眼睛很亮，也很静，像一面能照穿人的镜子。</p>
+    <p class="dialogue">"那又怎样。"我小声说，"他不喜欢我。"</p>
+    <p>衣柜没有回答。只是伸出手，很轻地，在我头发上揉了一下。那动作，和海鸥平时做的，一模一样。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>海鸥是那种，所有人都喜欢的人。</p>
+    <p>他会帮室友带早餐，会在社团里替人顶班，会在谁心情不好的时候，安静地坐在旁边，递过去一颗糖。他是邻家大哥哥，是暖男，是那种长辈见了要夸、小孩见了要抱的人。他走到哪里，光就跟着到哪里。</p>
+    <p>这样的人，是不会缺人喜欢的。</p>
+    <p>所以我也没抱什么希望。我觉得自己只是那"所有人"里，最普通、最不起眼的一个。他会对每个人好。对我好，不过是因为，我们恰好是朋友。</p>
+    <p>可我又忍不住，想在他那里，特别一点。</p>
+    <p>这种矛盾，折磨了我整整两年。每次他对我笑，我就想，他对别人也这么笑吧。每次他顺手帮我做点什么，我就想，他对谁都会这么做吧。每次我们三个在一起，我看着他，就忍不住去猜——他对衣柜，是不是也这样？</p>
+    <p>衣柜是我们的朋友。可衣柜是那个"最初的人"。海鸥对衣柜好，就像对自己的影子好一样，天经地义。而我……我算什么呢。</p>
+    <p>我有时候觉得，自己才是那个多余的人。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>大三那年冬天，发生了一件事。</p>
+    <p>学校里有个人，追海鸥。追得很凶。送奶茶，占座位，在宿舍楼下等他，甚至在表白墙上发帖。那是个很漂亮、很开朗的女孩子。她和海鸥站在一起，怎么看，怎么般配。</p>
+    <p>我看见了。心里像被人泼了一盆冷水。</p>
+    <p>那几天，我躲着海鸥。他来找我，我就说在赶作业；他约我吃饭，我就说没胃口。我把自己缩回那个"一个人走小吃街"的壳里，假装什么都没发生过。</p>
+    <p>海鸥没有逼我。他只是每天在我宿舍楼下放一杯热可可。我不下楼，他就托人带上来。杯子上，总贴着一张便签。</p>
+    <p>第一天："天冷了。"</p>
+    <p>第二天："别熬夜。"</p>
+    <p>第三天："我在这儿。"</p>
+    <p>第四天，便签上只有一句——</p>
+    <p class="dialogue">"下来。我想见你。"</p>
+    <p>我捏着那杯热可可，站在窗口，往下看。他就站在楼下，仰着头，看着我那扇窗。雨刚停，地上还湿着，路灯把水渍照得发亮。他穿一件深灰色的大衣，围巾是我去年冬天，随手给他织的那条。</p>
+    <p>我忽然就绷不住了。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>我跑下楼。</p>
+    <p>冷风灌进来，我把围巾往上拉。他就站在宿舍门口，看见我，眼睛亮了一下。</p>
+    <p class="dialogue">"你终于肯见我了。"他说，声音有点哑。</p>
+    <p class="dialogue">"海鸥，你别对我这么好了。"我低着头，盯着自己的鞋尖，"我会当真的。"</p>
+    <p class="dialogue">"那就当真。"</p>
+    <p>我愣住了，抬起头。</p>
+    <p class="dialogue">"你……你说什么。"</p>
+    <p>他往前走了一步，近得我能闻到他身上，那股混着雨气和洗衣液的味道。</p>
+    <p class="dialogue">"泪莉，我对你好，不是因为你是我的朋友。"他看着我，一字一句，"是因为，你是你。"</p>
+    <p>我的脑子嗡的一下，全乱了。</p>
+    <p class="dialogue">"可是……你不是有那个……"</p>
+    <p class="dialogue">"没有。"他打断我，"谁都没有。我一直都在等，等一个敢在我面前，露出真实样子的人。"</p>
+    <p>他顿了顿，声音低下去：</p>
+    <p class="dialogue">"你知道被所有人喜欢，是什么感觉吗？"他苦笑了一下，"就是，没有人真的看你。他们看的，都是那个'很好的海鸥'。只有你，会问我'你是不是很累'。"</p>
+    <p>我想起来了。有一次，他帮社团忙到深夜，回来的时候，我给他递了杯热水，随口问了一句"你是不是很累"。就是那么一句，我自己都快忘了。</p>
+    <p>他却记到了现在。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【9】</div>
+
+    <p>那天晚上，我们聊了很久很久。</p>
+    <p>从小吃街，走到河边，再走回来。他把心里那些"完美"底下藏着的、没人知道的东西，一点一点，倒给我听。他说他其实很怕，怕有一天，别人发现他没那么好；怕自己一直维持着那个壳，累到垮掉；怕没有人，愿意接受一个也会疲惫、也会脆弱的、真实的他。</p>
+    <p>我听着，心里那层"我不配"的壳，也一点一点，裂开了。</p>
+    <p>原来他和我一样。</p>
+    <p>原来那个暖洋洋的、永远发光的人，也会在夜里，觉得自己不够好。原来我们两个，都在等一个人，等一个能接住自己真实样子的、不完美的人。</p>
+    <p>走到校门口的时候，我鼓起勇气，牵了他的手。</p>
+    <p>他没有挣脱。反而把我的手，握得更紧了一点。他的手很暖，暖得我鼻子一酸。</p>
+    <p class="dialogue">"海鸥。"</p>
+    <p class="dialogue">"嗯。"</p>
+    <p class="dialogue">"我也想，做那个，看见你的人。"</p>
+    <p>他停下脚步，转过身。路灯的光，从我们头顶落下来。他看着我，看了很久，然后笑了。那是我第一次，看见他卸下所有壳的、真正的笑。</p>
+    <p class="dialogue">"你早就是了啊。"他说。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【10】</div>
+
+    <p>在一起，是一件很自然的事。</p>
+    <p>没有轰轰烈烈的告白，没有昭告天下的仪式。只是从那晚开始，他牵我的手，不再需要任何理由；我们走在小吃街上，他不再和我隔着半个人的距离。</p>
+    <p>可我心里，还有一个结。</p>
+    <p>是关于衣柜的。</p>
+    <p>我们是衣柜的影子。我和海鸥，都是。现在，两个影子走到了一起，那衣柜呢？衣柜会不会觉得，自己被丢下了？</p>
+    <p>我把这个担心，说给了海鸥听。</p>
+    <p>他沉默了一会儿，说：</p>
+    <p class="dialogue">"我也有这个担心。"</p>
+    <p>于是我们约了衣柜，三个人，坐在常去的那家小吃店里。热气腾腾的，谁也不说话。</p>
+    <p>最后还是衣柜先开口的。衣柜摘了贝雷帽，放在桌上，露出那头不长不短、毛茸茸的头发。</p>
+    <p class="dialogue">"你们在一起了？"衣柜问。</p>
+    <p class="dialogue">"……嗯。"我和海鸥异口同声。</p>
+    <p>衣柜笑了。那个笑，很轻，很温柔，像冬天里第一片落下来的、不肯化掉的雪。</p>
+    <p class="dialogue">"真好。"衣柜说。</p>
+    <p>就这两个字。</p>
+    <p>可我听出了很多。我听出了祝福，听出了安心，也听出了一点点，藏得很深的、属于本源的那个人的、淡淡的孤独。</p>
+    <p>我伸手，握住了衣柜的手。海鸥也伸手，握住了衣柜另一只手。</p>
+    <p class="dialogue">"我们三个，永远都是我们三个。"我说。</p>
+    <p>衣柜愣了一下，然后低下头，笑出了声。</p>
+    <p class="dialogue">"傻子。"衣柜说，"我早知道会这样。"</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【11】</div>
+
+    <p>我们的第一次，是在一个下着大雪的晚上。</p>
+    <p>南方的雪，下得吝啬。可那晚，雪下得很大，很大。一片一片，落在窗台上，落在路灯上，落在整座安静下来的城市上。</p>
+    <p>我们在海鸥的出租屋里，看动画片。看的是《海绵宝宝》。看着看着，谁也没说话，气氛忽然变得很不一样。暖气烘得人发烫，屋里静得能听见彼此的呼吸。</p>
+    <p>我坐在床边，他坐在地毯上，靠着我。他仰起头看我，眼镜片后面，那双眼睛，热得发烫。</p>
+    <p class="dialogue">"我可以亲你吗？"他问。</p>
+    <p>我点点头。声音小得几乎听不见。</p>
+    <p>他站起来，俯下身。这个吻，很轻，很慢，像一片雪，落在我的唇上，又化了。我闭上眼睛，整个人都在发抖。不是冷，是紧张，是期待，是那种等了很久很久、终于等到的、近乎眩晕的欢喜。</p>
+    <p>他的手，抚上我的脸。指尖很暖，沿着我的眉，我的鼻梁，一路滑到下巴，轻轻抬起。他吻得更深了一点，我环住他的脖子，笨拙地回应他。</p>
+    <p>我在心里，对那个一直觉得自己不配的自己说：你看，他喜欢你。他真的喜欢你。</p>
+    <p>屋里只开了一盏暖黄的床头灯。光把我们的影子，投在墙上，投在天花板上，投成两个再也分不开的人形。</p>
+    <p>他把我抱起来，放在床上。动作温柔得不像话，像在放一件易碎的东西。他摘掉眼镜，放到床头。没了镜片的遮挡，他的眼睛，第一次这样直白地、不加掩饰地看着我。</p>
+    <p class="dialogue">"泪莉。"他叫我的名字，声音哑哑的。</p>
+    <p class="dialogue">"嗯。"</p>
+    <p class="dialogue">"我想……好好爱你。"</p>
+    <p>我鼻尖一酸，眼泪差点掉下来。我伸手，去解他的衬衫扣子。手抖得厉害，解了半天，才解开两颗。他笑了，握住我的手，放到唇边，轻轻吻了一下。</p>
+    <p class="dialogue">"别急。"他说，"慢慢来。"</p>
+    <p>他果然很慢。慢得像要把每一个瞬间，都拉长成一整个世纪。他吻我的额头，我的眼睛，我的鼻尖，我的唇，我的下巴，我的脖子。一点一点，一寸一寸，像在丈量一个他等了很久、终于可以触碰的人。</p>
+    <p>我仰起头，把最脆弱的咽喉，毫无保留地，交给他。我听见自己喉咙里，溢出一声很轻的、不成调的声音。羞耻，又幸福。</p>
+    <p>他把我抱得更紧。我们的衣服，一件一件，落在地板上，像褪下一层又一层，不属于这个夜晚的壳。窗外，雪还在下。屋里，暖黄的灯，把我们交叠的影子，投成一片，分不清谁是谁。</p>
+    <p>他贴着我耳边，一遍一遍叫我的名字。叫得我心口发烫，叫得我整个人，都软成了水。我把自己，彻底地、毫无保留地，交到了他手里。</p>
+    <p>我甘愿做那个，被他温柔地、又坚定地占有着的人。我甘愿当他的m。因为只有在他面前，我才敢把那个藏在"文文静静"底下的、最真实的自己，交出去。</p>
+    <p>而他接住了。稳稳地，接住了。</p>
+    <p>在最失控的那一刻，我分不清，是谁在占有谁，又是谁在救赎谁。我只知道，窗外大雪纷飞，屋里暖得像春天。而我，终于不是一个人了。</p>
+    <p>天快亮的时候，我们才安静下来。他把我圈进怀里，让我枕着他的胳膊。我贴着他的胸口，听他的心跳，一下，一下，很稳，很暖。</p>
+    <p class="dialogue">"海鸥。"我小声说。</p>
+    <p class="dialogue">"嗯。"</p>
+    <p class="dialogue">"谢谢你，看见我。"</p>
+    <p>他低头，吻了吻我的头发。</p>
+    <p class="dialogue">"该说谢谢的，是我。"他说，"谢谢你，愿意让我看见。"</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【12】</div>
+
+    <p>后来的日子，很甜。</p>
+    <p>我们会在深秋的傍晚，牵手走那条小吃街。他给我买热可可，我给他买烤肠。车灯打在我们的侧脸上，我们的哈气混在一起，飘散在暖黄的灯光里。</p>
+    <p>我们会在大雪天，一起回家。他把我冰凉的手，塞进他大衣的口袋里。回到出租屋，洗一个热水澡，然后裹着同一条毯子，窝在沙发里看动画片，吃零食。外头冷冷的，屋里暖暖的，还有他。</p>
+    <p>衣柜偶尔会来。我们三个，还是像从前一样，窝在一起。只是现在，我坐在中间，海鸥和衣柜，一左一右。衣柜还是那个安安静静、中性的、让人安心的存在。衣柜没有觉得被丢下。因为我们谁也没有离开谁。</p>
+    <p>有时候，我半夜醒来，看见海鸥蜷在我身边，睡得很熟。我会想起很多年前，那个总是一个人走小吃街、觉得自己和全世界无关的女孩子。</p>
+    <p>我想对她说：你等的人，来了。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【13】</div>
+
+    <p>毕业前的最后一个冬天，我们三个，又去了一次小吃街。</p>
+    <p>海鸥给我买热可可，给衣柜买豆奶，自己买了一杯热红茶。我们并排走，像三年前一样。只是这一次，我牵着海鸥的手，海鸥的另一只手，搭在衣柜的肩上。</p>
+    <p>雪开始下了。小小的，一片一片，落在我们头上，肩上，落在热可可的杯盖上，又化成一点一点的水。</p>
+    <p class="dialogue">"海鸥，你当初，为什么叫海鸥？"我忽然问。</p>
+    <p>他想了想，笑了：</p>
+    <p class="dialogue">"因为海鸥啊，一辈子就惦记一件事——去码头整点薯条。"</p>
+    <p class="dialogue">"那是什么鬼。"</p>
+    <p class="dialogue">"你看，"他停下脚步，转过身，看着我和衣柜，"我们这一生，总在问自己要飞向何方，要追求什么。可后来我发现，那些宏大的问题，都比不过一句'去码头整点薯条'。"</p>
+    <p>我看着他，忽然就懂了。</p>
+    <p>原来爱，也是这样。不是飞向多远的远方，不是追求多高远的意义。就是在这条下着雪的小吃街上，有人陪着你，买一杯热可可，然后问你，要不要再去码头，整点薯条。</p>
+    <p>我握紧了他的手。</p>
+    <p class="dialogue">"那以后，我陪你。"我说。</p>
+    <p>衣柜在旁边，笑着摇摇头："两个傻子。"</p>
+    <p>可我知道，衣柜笑了。</p>
+
+    <div class="chapter-divider">· · · ☕ · · ·</div>
+
+    <div class="scene-marker">【14】</div>
+
+    <p>故事的最后，是一个很平常的冬天的晚上。</p>
+    <p>外头下着雨，浠沥沥的。屋里开着暖气，暖得像春天。我洗完澡，裹着那条深灰色的毯子，坐在沙发上。海鸥在厨房热可可。衣柜盘腿坐在地毯上，调着电视里的动画片。</p>
+    <p>一切都很安静，很平常。可就是这种平常，让我想哭。</p>
+    <p>我曾经觉得，自己是这个世界上最孤独的人。一个人走小吃街，一个人淋雨，一个人捧着热可可，看别人热气腾腾地活着。</p>
+    <p>而现在，我有了海鸥。有了衣柜。有了一个，外面再冷，屋里也总有人等我的地方。</p>
+    <p>海鸥把热可可端过来，塞进我手里。暖意顺着杯壁，传到我的指尖，一路暖到心里。</p>
+    <p class="dialogue">"想什么呢？"他问。</p>
+    <p>我摇摇头，靠进他怀里。</p>
+    <p class="dialogue">"没什么。"我说，"就是觉得，恋爱这件事，原来这么简单。"</p>
+    <p>他笑了，把我抱得更紧。</p>
+    <p>窗外，雨还在下。窗里，暖黄的灯光，把三个人的影子，投在地上，投成一片，再也分不开。</p>
+    <p>原来，我那些关于"或许恋爱"的、小心翼翼的、不敢宣之于口的念头，最后都有了答案。</p>
+    <p>是爱。而且，是新的开始。</p>
+
+    <p class="end-mark">（温馨篇 · 完）</p>
+    </div>
+
+    <!-- ===== 虐心篇 ===== -->
+    <div class="story-section" id="story-sad">
+    <div class="scene-marker">【1】</div>
+
+    <p>我叫泪莉。是衣柜的影子。真实的那一个。</p>
+    <p>海鸥是衣柜的另一个影子。理想的那一个。而我爱上海鸥，是整场故事里，最顺理成章、也最无法挽回的事。</p>
+    <p>这件事的残忍之处，我很多年以后才明白。可它从一开始，就写在了我们的名字里。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【2】</div>
+
+    <p>和海鸥在一起，是我这辈子，做过的最好的决定。</p>
+    <p>他太好了。好得不真实。他会记得我喝热可可不喜欢太烫，会在我淋雨之后，把吹风机和干毛巾同时递过来，会在我半夜说想吃关东煮的时候，披上外套就下楼。他的温柔，不是那种表演出来的、泛泛的好，而是一种——精准的、恰到好处的、像是他生来就知道我下一秒需要什么的好。</p>
+    <p>我常常在夜里，躺在他身边，想：这世上，怎么会有一个人，这样懂我。</p>
+    <p>我那时候还不知道，这个问题的答案，是我后来所有心碎的起点。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【3】</div>
+
+    <p>我们第一次，是在一个下着大雨的晚上。</p>
+    <p>雨下得很大，浠沥沥的，打在窗户上，像要把整个世界都洗干净。我们躲在他的出租屋里，暖气开得很足。他看着我的眼神，热得发烫，烫得我心慌。</p>
+    <p>他吻我的时候，很用力，又很克制。像一场憋了很久的雨，终于找到了可以落下的地方。我被他吻得节节败退，退到床边，退无可退。</p>
+    <p>他把我放倒在床上，摘掉眼镜。没了镜片的遮挡，那双眼睛，像两口很深很深的井。我看着他的眼睛，忽然有点害怕。不是怕他，是怕那里面，有什么我看不透的东西。</p>
+    <p class="dialogue">"泪莉。"他叫我的名字，声音哑得厉害。</p>
+    <p class="dialogue">"嗯。"</p>
+    <p class="dialogue">"我想把你，一寸一寸，都记住。"</p>
+    <p>他说到做到。他的手指，从我的眉心开始，慢慢地、慢慢地往下。眉，眼，鼻，唇，下巴，喉，锁骨。像在描摹一件他珍视了一辈子的东西。我整个人都在发抖。那种抖，不是害怕，是某种更深的东西——是被一个人，这样郑重地、几乎虔诚地爱着时，才会有的、从骨头缝里泛上来的战栗。</p>
+    <p>我把自己，彻底地交了出去。</p>
+    <p>我甘愿当他的m。我甘愿，把那个藏在"文文静静"底下的、最私密、最真实的自己，一寸一寸，摊开在他面前。而他，接住了。稳稳地，接住了。</p>
+    <p>他占有我的时候，是温柔的，却又是坚定的，带着一种不容抗拒的、克制的力量。我仰起头，把最脆弱的咽喉，交到他唇边。他含住我的耳垂，温热的气息灌进来，我听见自己喉咙里，溢出一声一声，不成调的声音。</p>
+    <p>那一晚，我们做了很多次。多到我记不清。多到窗外的大雨，从倾盆，下成了细丝。多到我以为，我们真的可以，这样一直一直，纠缠下去。</p>
+    <p>在最失控的那一刻，我睁开眼，看着身上的他。</p>
+    <p>他也在看我。汗湿的额发贴下来，眼睛亮得惊人。那一刻，我忽然有一种错觉——他看我的眼神，像在看一面镜子。</p>
+    <p>我当时只是觉得奇怪，没有细想。我把他拉下来，吻他，把那个念头，按了下去。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【4】</div>
+
+    <p>后来，我们越来越投入。</p>
+    <p>我们会在深秋的傍晚，牵手走那条小吃街。他会在我看某个小吃多看了两秒的时候，不问价钱，直接买给我。我们会在下雪的晚上，一起回家，洗热水澡，裹着同一条毯子，看动画片，吃零食，听雪落下来的声音。外头冷冷的，屋里暖暖的，还有他。</p>
+    <p>我们也会，在每一个寻常的夜里，热烈地、忘我地，做爱。他总能在最恰当的时候，给我最想要的东西。他的每一次触碰，都精准得可怕。他好像永远知道，我哪里会软，哪里会颤，哪里会哭。</p>
+    <p>我越来越依赖他。也越来越，离不开他。</p>
+    <p>可就是在这种深不见底的幸福里，我隐约感到，有什么东西，不对劲。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【5】</div>
+
+    <p>第一个裂缝，是一个很小的瞬间。</p>
+    <p>那天，我半夜被噩梦惊醒，出了一身冷汗。我还没开口，身边的他就醒了，翻过身，把我揽进怀里，轻轻拍着我的背，低声说：</p>
+    <p class="dialogue">"没事了，我在。做噩梦了？梦到什么了？"</p>
+    <p>他拍背的节奏，一下，一下，很慢，很稳。那力道，那频率，那恰到好处的安抚——我忽然觉得，那么熟悉。</p>
+    <p>不是"熟悉"这个人。是"熟悉"这个动作。就像……我自己，会在难过的时候，那样拍自己。</p>
+    <p>我浑身一僵。</p>
+    <p>我把这个念头压了下去。我想，是我想多了。两个人在一起久了，总会越来越像。他懂我，是因为他爱我，观察我，了解我。这没什么好奇怪的。</p>
+    <p>可那颗种子，已经落下了。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【6】</div>
+
+    <p>第二个裂缝，是关于衣柜的。</p>
+    <p>有一次，我们三个窝在一起看电影。电影里，男主角对女主角说了一句情话。很普通的一句。海鸥忽然转过头，看着我，说：</p>
+    <p class="dialogue">"如果我来说，我会换一种说法。"</p>
+    <p>然后他说了一句。</p>
+    <p>那一句，精准地，击中了我心里，连我自己都没对任何人讲过的、最柔软的那个角落。</p>
+    <p>我愣住了。因为那句话，我太熟悉了。那不是"他说的"——那是我，曾经在无数个深夜，藏在被子里，对自己说的话。一字不差。</p>
+    <p>我猛地看向衣柜。</p>
+    <p>衣柜也看着我。那双安静的眼睛里，第一次，有了一种我说不清的东西。像是悲哀，又像是，早就知道。</p>
+    <p>我的心，一下子沉了下去。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【7】</div>
+
+    <p>那天晚上，我没有回家。我拉着衣柜，去了我们常去的那家小吃店。</p>
+    <p>店里的白炽灯，暖黄暖黄的，照得人心里发虚。我捧着热可可，盯着杯子里打转的热气，很久，才开口。</p>
+    <p class="dialogue">"衣柜，你告诉我。"我的声音在抖，"海鸥他……到底是谁？"</p>
+    <p>衣柜没有马上回答。只是摘了贝雷帽，放在桌上，露出那头不长不短、毛茸茸的头发。过了很久，衣柜才说：</p>
+    <p class="dialogue">"你知道的。"</p>
+    <p class="dialogue">"我不知道。"</p>
+    <p class="dialogue">"你知道。"衣柜重复了一遍，声音很轻，"海鸥，是你。"</p>
+    <p>我手里的热可可，差点泼出来。</p>
+    <p class="dialogue">"什么……"</p>
+    <p class="dialogue">"海鸥是你理想中的自己。"衣柜看着我，眼睛亮得吓人，"而我是那个中性的、最初的本源。泪莉，我们三个，本来就是一个人。"</p>
+    <p>世界在我耳边，轰的一声，安静了下来。</p>
+    <p>我早该知道的。从他把伞递给我时，从他那句"你早就是了啊"时，从他每一次、每一次，都精准地、完美地、恰到好处地爱着我时——我就该知道的。</p>
+    <p>这世上，没有任何一个"别人"，能这样懂我。能这样，每一个字，都落在我的心上。</p>
+    <p>因为，他从来就不是别人。</p>
+    <p>他是我自己。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【8】</div>
+
+    <p>我冲回海鸥的出租屋。</p>
+    <p>他正在热可可。听见我进来，转过身，脸上是那副我熟悉的、暖洋洋的笑。可这一次，那个笑，像一面镜子，照得我无处可逃。</p>
+    <p class="dialogue">"怎么了？"他问，"脸色这么差。"</p>
+    <p class="dialogue">"海鸥。"我盯着他，"你爱我吗？"</p>
+    <p class="dialogue">"爱。"他答得不假思索，"比什么都爱。"</p>
+    <p class="dialogue">"为什么？"</p>
+    <p>他愣了一下，然后走过来，想抱我。我往后退了一步。</p>
+    <p class="dialogue">"为什么爱我？"我逼问，"我有什么好的？我怯场，我自卑，我半夜会哭，我觉得自己一无是处。你告诉我，你爱我什么？"</p>
+    <p>他看着我，看了很久。然后，他笑了。那个笑，很温柔，温柔得让我想哭。</p>
+    <p class="dialogue">"因为，你是我啊。"他说，"我不爱你，还能爱谁呢。"</p>
+    <p>我的眼泪，一下子，就掉了下来。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【9】</div>
+
+    <p>那一刻，我终于彻底地，明白了。</p>
+    <p>海鸥爱我，是真实的。他的爱，比世上任何一份爱，都要真，都要深，都要懂我。可也正是因为这样，它才那样让人绝望。</p>
+    <p>因为，他是我理想中的自己。</p>
+    <p>我爱上他，就是爱上那个我永远够不到、却又永远放不下的、最好的自己。他爱我，就是那个最好的自己，回过头来，心疼这个真实、狼狈、不完美的自己。</p>
+    <p>这根本不是什么浪漫的爱情。</p>
+    <p>这是水仙。</p>
+    <p>是纳西索斯，趴在水边，爱上了自己的倒影。那倒影是真的，美也是真的，爱也是真的。可他永远，永远，无法把那倒影，从水里，拉出来。</p>
+    <p>我抬起头，看着他。他站在暖黄的灯光里，那么近，又那么远。</p>
+    <p class="dialogue">"海鸥，"我的声音，轻得像要散掉，"我们这一生，要飞向何方？"</p>
+    <p>他愣了一下。然后，他笑了，那个笑里，有心疼，有了然，有和我一模一样的、无能为力的温柔。</p>
+    <p class="dialogue">"去码头整点薯条。"他说。</p>
+    <p>这句话，是我会说的。是他会说的。是衣柜会说的。是我们三个，同一个人，会给出的，同一个答案。</p>
+    <p>我忽然笑了，笑得眼泪直流。</p>
+    <p>我得到了这世上最完美的爱。而它最残忍的地方在于——我永远，只能从自己的倒影里，得到它。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【10】</div>
+
+    <p>可我还是爱他。</p>
+    <p>这就是最可笑、也最让我无法否认的地方。即便我明白了这一切，我还是爱他。不是不爱了，是爱得更清醒，也更绝望了。</p>
+    <p>那天晚上，我们做了。</p>
+    <p>比以往任何一次，都更用力，更投入，更舍不得。我把他压在身下，第一次，那么主动地，去占有他。我想，如果注定是倒影，那我至少，要在这倒影里，多留一会儿。</p>
+    <p>我吻他，吻得很凶，很狠，像要把这一辈子的力气，都花光。他的指甲，陷进我的背。他一遍遍叫我的名字，叫得支离破碎。我一遍遍回应他，把他的每一个音节，都吞进吻里。</p>
+    <p>我们在那一方小小的天地里，滚烫地纠缠，抵死地缠绵。窗外，雨又开始下了。浠沥沥的，像谁在哭。</p>
+    <p>在最失控的那一刻，我看着他的眼睛。</p>
+    <p>我在那里面，看见了我自己。</p>
+    <p>泪流满面的，又美，又绝望的，我自己。</p>
+    <p>我低下头，吻他。我知道，这个吻，和这整场爱，都是一个圈。而我就是那个，被困在圈里，却不肯出来的人。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【11】</div>
+
+    <p>从那天起，一切都变了，又好像什么都没变。</p>
+    <p>我们还是会牵手走小吃街，还是会在下雪的晚上，一起回家，洗热水澡，裹着同一条毯子，看动画片。他还是会给我买热可可，还是会在每一个我需要的时候，稳稳地，接住我。</p>
+    <p>只是，我不再假装自己不知道了。</p>
+    <p>我不再假装，这是一个"别人"，跨越千山万水，来到我身边，爱着我。我清楚地知道，那是我的理想，是我自己，是那个我穷尽一生，都在渴望成为、却又永远成为不了的人。</p>
+    <p>我依然幸福。可这种幸福，多了一层透明的、无处言说的孤独。</p>
+    <p>像一个照镜子的女人。镜子里的自己很美。可你知道，你碰不到她。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【12】</div>
+
+    <p>衣柜来找过我一次。</p>
+    <p>还是那家小吃店，还是暖黄的白炽灯。衣柜坐在我对面，安安静静地，看着我。</p>
+    <p class="dialogue">"你还好吗？"衣柜问。</p>
+    <p class="dialogue">"嗯。"我说，"挺好的。"</p>
+    <p>衣柜沉默了。过了很久，衣柜说：</p>
+    <p class="dialogue">"你知道吗，我一直以为，你们相爱，会是一件好事。"</p>
+    <p class="dialogue">"是好事。"我笑了，"他让我知道，原来我也可以，被这样爱着。"</p>
+    <p class="dialogue">"可你眼睛里的光，暗了。"</p>
+    <p>我低下头，看着杯子里，已经凉掉的热可可。</p>
+    <p class="dialogue">"衣柜，"我小声说，"你说，一个人，到底能不能，爱上另一个人？"</p>
+    <p>衣柜没有回答。</p>
+    <p>因为答案，我们都心知肚明。爱上"另一个人"，需要那个"别人"真的存在。而我，从始至终，都只有我自己。</p>
+    <p>我的理想，我的真实，我的本源。三个人，一个我。一个我，被困在一场无法逃脱的、自恋的爱情里。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【13】</div>
+
+    <p>毕业前那个冬天，雪下得特别大。</p>
+    <p>我们三个，又走了一次小吃街。海鸥牵着我的手，海鸥的另一只手，搭在衣柜的肩上。和温馨的故事里，一模一样。</p>
+    <p>只是这一次，我心里清楚，这或许是我们最后一次，这样并排走了。</p>
+    <p>不是谁要离开。没有人会死。没有人背叛，没有人变心。</p>
+    <p>只是，我终于要去做一件事了。一件我从明白真相的那天起，就一直在逃避的事。</p>
+    <p>走到校门口的时候，我停下来。</p>
+    <p class="dialogue">"海鸥。"</p>
+    <p class="dialogue">"嗯。"</p>
+    <p>我转过身，看着他。看着这个，我爱到骨子里的人。</p>
+    <p class="dialogue">"你该回到码头去了。"我说。</p>
+    <p>他愣了一下。然后，他笑了。那个笑，很轻，很温柔，像冬天里，第一片不肯化掉的雪。</p>
+    <p class="dialogue">"我就知道，你会说这个。"他说，"因为，如果是我，我也会这么做。"</p>
+    <p>是啊。因为我们，从来都是一个人。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【14】</div>
+
+    <p>海鸥没有消失。</p>
+    <p>我不会让你误会。他没有死，没有走，没有从这个世界上，被抹去。他只是，回到了他该在的地方。</p>
+    <p>回到了我的心里。</p>
+    <p>回到了那个，他本该属于的、理想的位置上。</p>
+    <p>从那天起，我不再有一个叫"海鸥"的男朋友。可我也不是一个人了。因为我知道，那个最温柔、最温暖、最懂我的自己，一直，一直都在。</p>
+    <p>他会在我淋雨的时候，提醒我带伞；会在我自卑的时候，告诉我"你很好"；会在我走那条小吃街的时候，在我心里，轻轻地说一句——"别怕，去码头整点薯条"。</p>
+    <p>我依然相信爱情。</p>
+    <p>这一点，我从没动摇过。我只是，比谁都更清楚地知道了一件事：这世上，有一种爱，它真实得滚烫，却永远只能，向内生长。</p>
+    <p>它是水仙，趴在水边，爱上自己的倒影。</p>
+    <p>而我就是那株水仙。</p>
+
+    <div class="chapter-divider">· · · 🌧 · · ·</div>
+
+    <div class="scene-marker">【15】</div>
+
+    <p>故事的最后，是一个下着雨的晚上。</p>
+    <p>我一个人，走在那条小吃街上。白炽灯暖黄暖黄的，关东煮咕嘟咕嘟冒着泡，铁板鱿鱼的烟，往上飘，把整条街都蒸得模糊了。人很多，很吵，很热闹。</p>
+    <p>可我不再觉得孤独了。</p>
+    <p>我买了一杯热可可，又买了一盒薯条。薯条是刚炸的，还冒着热气。我捧着它们，站在路边，看车灯从马路上，一盏一盏地，打过来，又扫过去。</p>
+    <p>我忽然想起海鸥，想起衣柜，想起我们三个，想起那场我到现在，都说不清是幸运还是残忍的恋爱。</p>
+    <p>然后，我在心里，轻轻地说：</p>
+    <p class="dialogue">"海鸥，薯条还热着。我等你。"</p>
+    <p>我知道，他就在那里。在我心里，在离我最近、又最远的地方，笑着，说：</p>
+    <p class="dialogue">"去码头整点薯条。"</p>
+    <p>雨还在下。浠沥沥的。像谁在哭，又像谁在笑。</p>
+    <p>我没有哭。</p>
+    <p>我只是把热可可，和那盒还冒着热气的薯条，又抱紧了一点。</p>
+    <p>因为我还相信爱。因为我知道，这世上，有一个人，永远，永远，会爱我。</p>
+    <p>而那个人，就是我自己。</p>
+
+    <p class="end-mark">（虐心篇 · 完）</p>
+    </div>
+
+    <div class="chapter-nav">
+      <a href="../目录/index.html" class="tag" style="text-decoration:none;cursor:pointer;">📂 目录</a>
+      <a href="../画画/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第一章</a>
+      <a href="../零食/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第二章</a>
+      <a href="../恋爱观/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第三章</a>
+      <a href="../自我介绍/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第四章</a>
+      <a href="../堂姐/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第五章</a>
+      <a href="../朋友——柚子/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第六章</a>
+      <a href="../大树/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第七章</a>
+      <a href="../差几岁/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第八章</a>
+      <a href="../裸着这件事/index.html" class="tag" style="text-decoration:none;cursor:pointer;">第九章</a>
+      <span class="tag" style="background:var(--accent);color:#fff;border-color:var(--accent);" id="nav-ch10">第十章</span>
+    </div>
+
+  </section>
+
+  <!-- ====== 思绪分析 ====== -->
+  <section class="content-section" id="tab-analysis">
+
+    <div class="hero">
+      <span class="hero-tag">Analysis</span>
+      <h1>思绪与情感分析</h1>
+      <p class="subtitle">《或许恋爱？》双篇解读 · 温馨篇 & 虐心篇</p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>改编说明：一个"水仙"的两张脸</h2>
+    <p>这一章，把同一个"衣柜 / 泪莉 / 海鸥"的设定，写成了<strong>互相对照的两篇</strong>。核心设定来自你的自述：泪莉和海鸥，是衣柜的<strong>两个"水仙"化身</strong>——泪莉是那个真实、普通、会自我怀疑的自己；海鸥是那个理想、温暖、永远值得憧憬的自己。而衣柜本身，是那个<strong>中性的、最初的本源</strong>。他们三个，是挚友。</p>
+    <p>恋爱发生在海鸥和泪莉之间。两篇同一条时间线、同一次心动、同样的冬雨与热可可，却走向了完全相反的两个结局。</p>
+    <div class="highlight-block"><p>水仙（Narcissus）——爱上自己倒影的人。这一章的名字里有个问号："或许恋爱？"它问的其实是：这场恋爱，究竟是"两个人相爱"，还是"一个人终于学会了爱自己"？</p></div>
+
+    <h2>一、双篇结构对照</h2>
+    <div class="insight-card">
+      <div class="card-label">🌤 温馨篇（暖结局）</div>
+      <ul>
+        <li><strong>核心：</strong>理想（海鸥）终于学会了拥抱真实（泪莉）。</li>
+        <li><strong>波折：</strong>泪莉自认平凡，怕海鸥的温柔是"对谁都好"；海鸥困在"太完美"的壳里，怕没人看见壳下的他。</li>
+        <li><strong>性爱：</strong>第一次。她把主导权交出去，他接住了。是救赎，是"原来我可以被这样温柔地爱"。</li>
+        <li><strong>结局：</strong>三人圆满。衣柜祝福他们，也终于不孤独——因为爱自己的两半，牵起了手。</li>
+      </ul>
+    </div>
+    <div class="insight-card">
+      <div class="card-label">🌧 虐心篇（虐结局）</div>
+      <ul>
+        <li><strong>核心：</strong>最完美的爱，是爱上自己的倒影——所以它无处可逃，也无法被"另一个人"接住。</li>
+        <li><strong>波折：</strong>爱得越深，泪莉越看清：海鸥的温柔，是她对自己全部的期许，反射回来的光。</li>
+        <li><strong>性爱：</strong>更浓、更投入、更舍不得。每一次，都像在向一场注定结束的梦借时间。</li>
+        <li><strong>结局：</strong>没有死亡。海鸥"回到码头"——退回成她心里那个最好的自己。她仍相信爱，只是这份爱，从此只能向内生长。</li>
+      </ul>
+    </div>
+
+    <h2>二、"或许恋爱"在问什么</h2>
+    <p>两篇的题目，都是那个没有答案的问号。温馨篇里，它被回答了：<strong>是爱，而且是新的开始</strong>——三个人各自孤独的命，从此连在了一起。虐心篇里，它没有被回答，只被一遍遍追问：<strong>是爱，但它是一朵向内开的、无处落脚的花</strong>。</p>
+    <p>你要求虐心篇"不能写死、不能亵渎爱情，因为衣柜仍然相信爱"。所以我把它写成了这样：没有人离开，没有人背叛，爱也没有变淡。它只是被推到了极致——推到"原来我最爱的人，一直就是我自己"这一句，然后停住。这不是对爱的亵渎，恰恰是对爱最深的一次低头。</p>
+
+    <h2>三、"去码头整点薯条"</h2>
+    <p>海鸥这个名字，来自那张漫画：海鸥 A 问"我们这一生要飞向何方"，海鸥 B 答"去码头整点薯条"。这一句，被我用在了两篇的结尾。</p>
+    <div class="highlight-block"><p>温馨篇里，它是答案——原来爱，就是有人陪你去码头，整点薯条。虐心篇里，它是追问——他去码头了，而我还在这里，薯条凉了，可我还是愿意，把下一份热乎乎的，留给他。</p></div>
+
+  </section>
+
+
+    <!-- giscus 评论区 -->
+    <div style="max-width:var(--reading-width);margin:64px auto 0;padding:0 32px;">
+      <h2 style="text-align:center;margin-bottom:24px;">💬 评论区</h2>
+      <script src="https://giscus.app/client.js"
+        data-repo="yigui041128-boop/leili-stories"
+        data-repo-id="R_kgDOTsveLg"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTsveLs4DCuus"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="1"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px;">💡 评论区由 giscus 驱动 · 需登录 GitHub 账号</p>
+    </div></main>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchStory(name) {
+    document.querySelectorAll('.story-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.btn-story').forEach(b => b.classList.remove('active'));
+    document.getElementById('story-' + name).classList.add('active');
+    document.querySelector('[data-story="' + name + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const THEME_KEY = 'huoxu-lianai-ch10-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+  var DEFAULTS = { book: '泪莉的小故事', ch10: '或许恋爱？' };
+  function getSaved(k, f) { return localStorage.getItem(k) || f; }
+  function saveAll() {
+    var book = document.getElementById('book-subtitle').textContent.trim() || DEFAULTS.book;
+    var ch10 = document.getElementById('ch-title').textContent.trim() || DEFAULTS.ch10;
+    localStorage.setItem('book-title', book); localStorage.setItem('ch10-title', ch10);
+    syncAllRefs(book, ch10);
+  }
+  function syncAllRefs(book, ch10) {
+    document.title = book + ' - ' + ch10;
+    document.getElementById('topbar-book').textContent = '📖 ' + book;
+    document.getElementById('book-subtitle').textContent = book;
+    document.getElementById('ch-title').textContent = ch10;
+    document.getElementById('nav-ch10').textContent = '第十章：' + ch10;
+  }
+  function initTitles() { syncAllRefs(getSaved('book-title', DEFAULTS.book), getSaved('ch10-title', DEFAULTS.ch10)); }
+  document.getElementById('book-subtitle').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.book; this.textContent = v; saveAll(); });
+  document.getElementById('ch-title').addEventListener('blur', function() { var v = this.textContent.trim() || DEFAULTS.ch10; this.textContent = v; saveAll(); });
+  document.getElementById('book-subtitle').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  document.getElementById('ch-title').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  initTitles();
+  window.addEventListener('storage', function(e) { if (e.key === 'book-title' || e.key === 'ch10-title') initTitles(); });
+</script>
+
+</body>
+</html>
