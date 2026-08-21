@@ -29,6 +29,8 @@
     --accent7-soft: #eee7f6;
     --accent8: #c2496a;
     --accent8-soft: #f6e0e8;
+    --accent9: #c98a3d;
+    --accent9-soft: #f5e8d8;
     --border: #e5ddd0;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
     --radius: 12px;
@@ -57,6 +59,8 @@
     --accent7-soft: #2a2438;
     --accent8: #d4688a;
     --accent8-soft: #3a252c;
+    --accent9: #d9a05f;
+    --accent9-soft: #3a2a18;
     --border: #3a3428;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
@@ -137,6 +141,7 @@
 .chapter-card.ch6:hover { border-color: var(--accent6); }
 .chapter-card.ch7:hover { border-color: var(--accent7); }
 .chapter-card.ch8:hover { border-color: var(--accent8); }
+.chapter-card.ch9:hover { border-color: var(--accent9); }
 
   .chapter-card .ch-num { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
   .chapter-card.ch1 .ch-num { color: var(--accent); }
@@ -147,6 +152,7 @@
 .chapter-card.ch6 .ch-num { color: var(--accent6); }
 .chapter-card.ch7 .ch-num { color: var(--accent7); }
 .chapter-card.ch8 .ch-num { color: var(--accent8); }
+.chapter-card.ch9 .ch-num { color: var(--accent9); }
 
   .chapter-card .ch-title { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
   .chapter-card .ch-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
@@ -236,6 +242,13 @@
       <div class="ch-hint">姐弟 · 兄妹 · 双面镜 · 年龄差</div>
     </a>
 
+    <a href="../裸着这件事/index.html" class="chapter-card ch9" id="ch9-card">
+      <span class="ch-icon">🌤</span>
+      <div class="ch-num">第九章</div>
+      <div class="ch-title" id="ch9-link-title">裸着这件事</div>
+      <div class="ch-hint">身体 · 自由 · 自我接纳</div>
+    </a>
+
   </div>
 
   <p class="edit-hint">💡 点击书名即可修改，章节标题会自动同步到各页面</p>
@@ -264,6 +277,7 @@
   const DEFAULT_CH6 = '名为柚子的女孩';
   const DEFAULT_CH7 = '不在场证明';
   const DEFAULT_CH8 = '差几岁';
+  const DEFAULT_CH9 = '裸着这件事';
 
   function getSaved(key, fallback) {
     return localStorage.getItem(key) || fallback;
@@ -281,6 +295,7 @@
     document.getElementById('ch6-link-title').textContent = getSaved('ch6-title', DEFAULT_CH6);
     document.getElementById('ch7-link-title').textContent = getSaved('ch7-title', DEFAULT_CH7);
     document.getElementById('ch8-link-title').textContent = getSaved('ch8-title', DEFAULT_CH8);
+    document.getElementById('ch9-link-title').textContent = getSaved('ch9-title', DEFAULT_CH9);
   }
 
   // 第六章隐藏入口
@@ -303,6 +318,7 @@
   document.getElementById('ch6-link-title').textContent = getSaved('ch6-title', DEFAULT_CH6);
   document.getElementById('ch7-link-title').textContent = getSaved('ch7-title', DEFAULT_CH7);
   document.getElementById('ch8-link-title').textContent = getSaved('ch8-title', DEFAULT_CH8);
+  document.getElementById('ch9-link-title').textContent = getSaved('ch9-title', DEFAULT_CH9);
   document.title = getSaved('book-title', DEFAULT_BOOK);
 
   // Book title editable
