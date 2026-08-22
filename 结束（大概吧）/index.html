@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🍂</text></svg>">
+<title>泪莉的小故事--结束（大概吧）</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fffefb;
+    --surface-alt: #f5f0e8;
+    --text: #2c2416;
+    --text-secondary: #6b5e4a;
+    --text-muted: #9b8c74;
+    --accent: #b8783c;
+    --accent-soft: #f2e4d0;
+    --border: #e5ddd0;
+    --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
+    --radius: 12px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .dark {
+    --bg: #1a1814;
+    --surface: #221f1a;
+    --surface-alt: #2a2620;
+    --text: #e8e0d0;
+    --text-secondary: #b0a590;
+    --text-muted: #7a7060;
+    --accent: #d4985a;
+    --accent-soft: #3a2a1a;
+    --border: #3a3428;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Songti SC", "Hiragino Mincho ProN", "YuMincho", serif;
+    background: var(--bg); color: var(--text); line-height: 2.0;
+    transition: background var(--transition), color var(--transition); min-height: 100vh;
+  }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: background var(--transition), border-color var(--transition); }
+  .topbar-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+  .btn-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition); }
+  .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
+  .main { max-width: 640px; margin: 0 auto; padding: 120px 32px 96px; }
+  .divider { width: 56px; height: 2px; background: var(--accent); margin: 0 auto 56px; border-radius: 1px; opacity: 0.5; }
+  .book-icon { text-align: center; font-size: 2.2rem; margin-bottom: 24px; opacity: 0.8; }
+  h1 { text-align: center; font-size: 1.9rem; font-weight: 900; letter-spacing: 0.12em; margin-bottom: 12px; }
+  .subtitle { text-align: center; font-size: 0.95rem; color: var(--text-muted); font-style: italic; margin-bottom: 56px; }
+  p { margin: 0 0 1.4em; text-indent: 2em; text-align: justify; color: var(--text); }
+  p.no-indent { text-indent: 0; }
+  .names { text-align: center; margin: 48px 0; }
+  .names span { display: inline-block; margin: 0 18px; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.2em; color: var(--accent); }
+  .names span::before { content: '·'; color: var(--text-muted); margin-right: 22px; font-weight: 400; }
+  .names span:first-child::before { content: ''; margin: 0; }
+  .signature { text-align: right; margin-top: 64px; font-size: 1.05rem; letter-spacing: 0.06em; color: var(--text-secondary); }
+  .signature .name { color: var(--text); font-weight: 700; }
+  .end-mark { text-align: center; color: var(--text-muted); margin-top: 72px; letter-spacing: 0.2em; font-size: 0.95rem; }
+  .end-mark::before { content: '◆'; display: block; font-size: 0.5rem; margin-bottom: 12px; opacity: 0.4; }
+  .back-nav { text-align: center; margin-top: 72px; }
+  .tag { display: inline-block; font-size: 0.82rem; padding: 8px 22px; border-radius: 20px; background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); text-decoration: none; transition: all var(--transition); }
+  .tag:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (max-width: 600px) { html { font-size: 15px; } .main { padding: 96px 22px 64px; } h1 { font-size: 1.5rem; } .names span { margin: 0 10px; font-size: 1.1rem; } .names span::before { margin-right: 14px; } }
+  @media print { .topbar { position: static; } .main { padding-top: 24px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-title">📖 泪莉的小故事</span>
+  <button class="btn-icon" onclick="toggleTheme()" title="切换明暗主题" aria-label="切换主题">🌓</button>
+</div>
+
+<main class="main">
+
+  <div class="book-icon">🍂</div>
+  <h1>结束（大概吧）</h1>
+  <p class="subtitle">结束章 · 后言</p>
+  <div class="divider"></div>
+
+  <p>故事到这里，好像，该说点什么了。</p>
+
+  <p>如果你是从第一章，一篇一篇读到这里的——谢谢你。如果你只是恰好，翻到了这一页——也谢谢你。因为无论是哪一种，你都已经和我一起，走完了这一程。这一程不算长，十来篇而已。可对我来说，它很重。</p>
+
+  <p>我一直不知道，该怎么向别人介绍这些故事。它们不是回忆录，也不完全是小说。它们是我心里的一些念头，一些乱糟糟的、堵在胸口的、说不清道不明的东西。有些东西，我写完了，还是说不清自己到底在写什么。因为它们，本来就只可意会，不可言传。</p>
+
+  <p>于是，我把它们，放进了一个个名字里。</p>
+
+  <div class="names">
+    <span>衣柜</span><span>泪莉</span><span>海鸥</span>
+  </div>
+
+  <p>衣柜是我。泪莉也是我。海鸥，大概也是我。他们是我不同的样子，是我在不同的时候，想要成为、或者害怕成为、或者，其实早就是了的，那个自己。我让他们各自去爱，去痛，去淋一场雨，去在深秋的小吃街上，捧一杯热可可，等一个也许永远不会来的人。</p>
+
+  <p>说到底，我不过是在借他们的手，摸一摸那个，我一直不太敢面对的、真实的自己。</p>
+
+  <p>写这些的时候，有些段落，是我真真切切经历过的；有些，和我的生活只有七分像，剩下三分，是我偷偷改掉的；还有些，从头到尾，都只是我脑子里一闪而过的念头。可不管哪一种，我都很喜欢。喜欢到，哪怕它们不够好，我也舍不得，把它们藏起来。</p>
+
+  <p>本来，我只打算写十章。写到这里，居然，真的写完了。我自己都有点不敢相信——原来那些堵在心里的、乱糟糟的念头，一件一件写出来，也能，成为这样一册东西。</p>
+
+  <p>快开学了。所以，就让故事，停在这里吧。</p>
+
+  <p>不过，说是结束，其实我也不确定。所以这一章的题目里，藏着一个"大概吧"。因为我不甘心，就这么，画上句号。</p>
+
+  <p>我可能还会写。下一次，也许让海鸥当主角——那个戴眼镜、斯斯文文、总爱说"去码头整点薯条"的男孩子。可是，也说不定。我好像，还是更喜欢那个低马尾、有雀斑、总在深夜里偷偷掉眼泪的女孩子。</p>
+
+  <p>她叫泪莉。</p>
+
+  <p>我大概，还会，再写她。</p>
+
+  <p>那么，就到这里吧。</p>
+
+  <p>谢谢你，看到这里。</p>
+
+  <div class="signature">—— <span class="name">衣柜</span></div>
+
+  <div class="end-mark">结束章（大概吧）</div>
+
+  <div class="back-nav">
+    <a href="../目录/index.html" class="tag">📂 回到目录</a>
+  </div>
+
+</main>
+
+<script>
+  const THEME_KEY = 'jieshu-end-theme';
+  function toggleTheme() {
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem(THEME_KEY) === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else if (!localStorage.getItem(THEME_KEY) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+
+</body>
+</html>
