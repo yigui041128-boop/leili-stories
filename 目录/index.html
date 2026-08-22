@@ -16,27 +16,18 @@
     --accent: #c7512e;
     --accent-soft: #f2e0d6;
     --accent2: #3a7ca5;
-    --accent2-soft: #e0edf5;
     --accent3: #9b4d8a;
-    --accent3-soft: #f2e0ed;
     --accent4: #5a8a6a;
-    --accent4-soft: #e0f0e6;
     --accent5: #b8783c;
-    --accent5-soft: #f2e4d0;
     --accent6: #c46a7a;
-    --accent6-soft: #f5e0e5;
     --accent7: #6a4a9b;
-    --accent7-soft: #eee7f6;
     --accent8: #c2496a;
-    --accent8-soft: #f6e0e8;
     --accent9: #c98a3d;
-    --accent9-soft: #f5e8d8;
     --accent10: #7b5aa0;
-    --accent10-soft: #ede6f6;
     --border: #e5ddd0;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
     --radius: 12px;
-    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 0.2s ease;
   }
   .dark {
     --bg: #1a1814;
@@ -48,23 +39,14 @@
     --accent: #e0784a;
     --accent-soft: #3a2820;
     --accent2: #5a9ec2;
-    --accent2-soft: #1a2a34;
     --accent3: #c070a4;
-    --accent3-soft: #3a2834;
     --accent4: #6aaa7a;
-    --accent4-soft: #1a3424;
     --accent5: #d4985a;
-    --accent5-soft: #3a2a1a;
     --accent6: #d48a94;
-    --accent6-soft: #3a2228;
     --accent7: #9b84c0;
-    --accent7-soft: #2a2438;
     --accent8: #d4688a;
-    --accent8-soft: #3a252c;
     --accent9: #d9a05f;
-    --accent9-soft: #3a2a18;
     --accent10: #a084c8;
-    --accent10-soft: #2a2438;
     --border: #3a3428;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
@@ -80,7 +62,7 @@
     line-height: 1.9;
     transition: background var(--transition), color var(--transition);
     min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center;
   }
 
   .topbar {
@@ -101,9 +83,9 @@
   }
   .btn-icon:hover { background: var(--surface-alt); color: var(--text); }
 
-  .container { text-align: center; padding: 48px 32px; max-width: 600px; }
+  .container { text-align: center; padding: 80px 32px 72px; max-width: 560px; width: 100%; }
 
-  .book-icon { font-size: 3rem; margin-bottom: 16px; }
+  .book-icon { font-size: 2.6rem; margin-bottom: 16px; }
 
   .book-title {
     font-size: 2rem; font-weight: 900; letter-spacing: 0.08em;
@@ -116,65 +98,56 @@
   .book-title:focus { border-bottom-color: var(--accent); }
 
   .book-author {
-    font-size: 0.95rem; color: var(--text-muted);
-    margin-bottom: 48px; font-style: italic;
+    font-size: 0.92rem; color: var(--text-muted);
+    margin-bottom: 40px; font-style: italic;
   }
 
   .divider-line {
     width: 60px; height: 2px; background: var(--accent);
-    margin: 0 auto 40px; border-radius: 1px; opacity: 0.5;
+    margin: 0 auto 32px; border-radius: 1px; opacity: 0.5;
   }
 
-  .chapter-list { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .chapter-list { display: flex; flex-direction: column; gap: 4px; align-items: stretch; text-align: left; }
 
-  .chapter-card {
-    display: block; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 20px 28px;
-    width: 100%; max-width: 420px; text-align: left;
-    box-shadow: var(--shadow);
-    transition: all var(--transition);
+  .toc-item {
+    display: flex; align-items: baseline;
+    text-decoration: none; padding: 9px 10px; border-radius: 8px;
+    transition: background var(--transition);
   }
-  .chapter-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-  .chapter-card.ch1:hover { border-color: var(--accent); }
-  .chapter-card.ch2:hover { border-color: var(--accent2); }
-  .chapter-card.ch3:hover { border-color: var(--accent3); }
+  .toc-item:hover { background: var(--surface-alt); }
+  .toc-item .toc-num { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--text-muted); white-space: nowrap; font-weight: 600; min-width: 3.2em; }
+  .toc-item .toc-title { font-size: 1.02rem; font-weight: 600; color: var(--text); letter-spacing: 0.03em; white-space: nowrap; transition: color var(--transition); }
+  .toc-item .toc-dots { flex: 1; border-bottom: 1px dotted var(--text-muted); margin: 0 10px; opacity: 0.55; transform: translateY(-4px); }
+  .toc-item .toc-icon { font-size: 0.9rem; white-space: nowrap; opacity: 0.55; }
 
-  .chapter-card.ch4:hover { border-color: var(--accent4); }
-  .chapter-card.ch5:hover { border-color: var(--accent5); }
-.chapter-card.ch6:hover { border-color: var(--accent6); }
-.chapter-card.ch7:hover { border-color: var(--accent7); }
-.chapter-card.ch8:hover { border-color: var(--accent8); }
-.chapter-card.ch9:hover { border-color: var(--accent9); }
-.chapter-card.ch10:hover { border-color: var(--accent10); }
+  .toc-item.ch1:hover .toc-title { color: var(--accent); }
+  .toc-item.ch2:hover .toc-title { color: var(--accent2); }
+  .toc-item.ch3:hover .toc-title { color: var(--accent3); }
+  .toc-item.ch4:hover .toc-title { color: var(--accent4); }
+  .toc-item.ch5:hover .toc-title { color: var(--accent5); }
+  .toc-item.ch6:hover .toc-title { color: var(--accent6); }
+  .toc-item.ch7:hover .toc-title { color: var(--accent7); }
+  .toc-item.ch8:hover .toc-title { color: var(--accent8); }
+  .toc-item.ch9:hover .toc-title { color: var(--accent9); }
+  .toc-item.ch10:hover .toc-title { color: var(--accent10); }
 
-  .chapter-card .ch-num { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
-  .chapter-card.ch1 .ch-num { color: var(--accent); }
-  .chapter-card.ch2 .ch-num { color: var(--accent2); }
-  .chapter-card.ch3 .ch-num { color: var(--accent3); }
-  .chapter-card.ch4 .ch-num { color: var(--accent4); }
-.chapter-card.ch5 .ch-num { color: var(--accent5); }
-.chapter-card.ch6 .ch-num { color: var(--accent6); }
-.chapter-card.ch7 .ch-num { color: var(--accent7); }
-.chapter-card.ch8 .ch-num { color: var(--accent8); }
-.chapter-card.ch9 .ch-num { color: var(--accent9); }
-.chapter-card.ch10 .ch-num { color: var(--accent10); }
+  .toc-item.toc-preface { margin-bottom: 10px; border-bottom: 1px solid var(--border); border-radius: 0; }
+  .toc-item.toc-preface:hover { background: transparent; }
+  .toc-item.toc-preface .toc-title { font-style: italic; color: var(--accent); }
+  .toc-item.toc-preface:hover .toc-title { color: var(--accent); }
 
-  .chapter-card .ch-title { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
-  .chapter-card .ch-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
-
-  .chapter-card .ch-icon { float: right; font-size: 1.5rem; opacity: 0.5; margin-top: -4px; }
+  .toc-secret { cursor: pointer; }
 
   .edit-hint {
-    margin-top: 40px; font-size: 0.78rem; color: var(--text-muted);
+    margin-top: 36px; font-size: 0.78rem; color: var(--text-muted);
     opacity: 0.6;
   }
 
   @media (max-width: 600px) {
     html { font-size: 15px; }
-    .container { padding: 32px 18px; }
+    .container { padding: 56px 18px 56px; }
     .book-title { font-size: 1.6rem; }
-    .chapter-card { padding: 16px 20px; }
+    .toc-item .toc-title { font-size: 0.98rem; }
   }
 </style>
 </head>
@@ -192,74 +165,81 @@
   <div class="divider-line"></div>
 
   <div class="chapter-list">
-    <a href="../画画/index.html" class="chapter-card ch1" id="ch1-card">
-      <span class="ch-icon">✏</span>
-      <div class="ch-num">第一章</div>
-      <div class="ch-title" id="ch1-link-title">卡密的幻影</div>
-      <div class="ch-hint">青春 · 画画 · 自我追寻</div>
+    <a href="../前言/index.html" class="toc-item toc-preface">
+      <span class="toc-num"></span>
+      <span class="toc-title">前言</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🍂</span>
     </a>
 
-    <a href="../零食/index.html" class="chapter-card ch2" id="ch2-card">
-      <span class="ch-icon">🌧</span>
-      <div class="ch-num">第二章</div>
-      <div class="ch-title" id="ch2-link-title">雨夜便利店的归途</div>
-      <div class="ch-hint">冬日 · 零食 · 温柔憧憬</div>
+    <a href="../画画/index.html" class="toc-item ch1">
+      <span class="toc-num">第一章</span>
+      <span class="toc-title" id="ch1-link-title">卡密的幻影</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">✏</span>
     </a>
 
-    <a href="../恋爱观/index.html" class="chapter-card ch3" id="ch3-card">
-      <span class="ch-icon">💭</span>
-      <div class="ch-num">第三章</div>
-      <div class="ch-title" id="ch3-link-title">不知名的恋爱病</div>
-      <div class="ch-hint">回南天 · 恋爱 · 自我审视</div>
+    <a href="../零食/index.html" class="toc-item ch2">
+      <span class="toc-num">第二章</span>
+      <span class="toc-title" id="ch2-link-title">雨夜便利店的归途</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🌧</span>
     </a>
 
-    <a href="../自我介绍/index.html" class="chapter-card ch4" id="ch4-card">
-      <span class="ch-icon">🪞</span>
-      <div class="ch-num">第四章</div>
-      <div class="ch-title" id="ch4-link-title">衣柜与海鸥</div>
-      <div class="ch-hint">名字 · 身份 · 自我认知</div>
+    <a href="../恋爱观/index.html" class="toc-item ch3">
+      <span class="toc-num">第三章</span>
+      <span class="toc-title" id="ch3-link-title">不知名的恋爱病</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">💭</span>
     </a>
 
-    <a href="../堂姐/index.html" class="chapter-card ch5" id="ch5-card">
-      <span class="ch-icon">🍽</span>
-      <div class="ch-num">第五章</div>
-      <div class="ch-title" id="ch5-link-title">洗碗池边的倒影</div>
-      <div class="ch-hint">家族 · 镜像 · 代际理解</div>
+    <a href="../自我介绍/index.html" class="toc-item ch4">
+      <span class="toc-num">第四章</span>
+      <span class="toc-title" id="ch4-link-title">衣柜与海鸥</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🪞</span>
     </a>
 
-    <a href="../朋友——柚子/index.html" class="chapter-card ch6" id="ch6-card">
-      <span class="ch-icon" id="ch6-secret" title="✝" style="cursor:pointer;" onclick="event.preventDefault();event.stopPropagation();promptSecret()">✝</span>
-      <div class="ch-num">第六章</div>
-      <div class="ch-title" id="ch6-link-title">名为柚子的女孩</div>
-      <div class="ch-hint">友情 · 贝斯 · 学会说"不"</div>
+    <a href="../堂姐/index.html" class="toc-item ch5">
+      <span class="toc-num">第五章</span>
+      <span class="toc-title" id="ch5-link-title">洗碗池边的倒影</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🍽</span>
     </a>
 
-    <a href="../大树/index.html" class="chapter-card ch7" id="ch7-card">
-      <span class="ch-icon">🧠</span>
-      <div class="ch-num">第七章</div>
-      <div class="ch-title" id="ch7-link-title">不在场证明</div>
-      <div class="ch-hint">都市 · 悬疑 · 本格推理 · 智斗</div>
+    <a href="../朋友——柚子/index.html" class="toc-item ch6">
+      <span class="toc-num">第六章</span>
+      <span class="toc-title" id="ch6-link-title">名为柚子的女孩</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon toc-secret" title="✝" onclick="event.preventDefault();event.stopPropagation();promptSecret()">✝</span>
     </a>
 
-    <a href="../差几岁/index.html" class="chapter-card ch8" id="ch8-card">
-      <span class="ch-icon">🕊</span>
-      <div class="ch-num">第八章</div>
-      <div class="ch-title" id="ch8-link-title">差几岁</div>
-      <div class="ch-hint">姐弟 · 兄妹 · 双面镜 · 年龄差</div>
+    <a href="../大树/index.html" class="toc-item ch7">
+      <span class="toc-num">第七章</span>
+      <span class="toc-title" id="ch7-link-title">不在场证明</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🧠</span>
     </a>
 
-    <a href="../裸着这件事/index.html" class="chapter-card ch9" id="ch9-card">
-      <span class="ch-icon">🌤</span>
-      <div class="ch-num">第九章</div>
-      <div class="ch-title" id="ch9-link-title">裸着这件事</div>
-      <div class="ch-hint">身体 · 自由 · 自我接纳</div>
+    <a href="../差几岁/index.html" class="toc-item ch8">
+      <span class="toc-num">第八章</span>
+      <span class="toc-title" id="ch8-link-title">差几岁</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🕊</span>
     </a>
 
-    <a href="../或许恋爱？/index.html" class="chapter-card ch10" id="ch10-card">
-      <span class="ch-icon">☕</span>
-      <div class="ch-num">第十章</div>
-      <div class="ch-title" id="ch10-link-title">或许恋爱？</div>
-      <div class="ch-hint">水仙 · 自恋 · 理想与真实</div>
+    <a href="../裸着这件事/index.html" class="toc-item ch9">
+      <span class="toc-num">第九章</span>
+      <span class="toc-title" id="ch9-link-title">裸着这件事</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🌤</span>
+    </a>
+
+    <a href="../或许恋爱？/index.html" class="toc-item ch10">
+      <span class="toc-num">第十章</span>
+      <span class="toc-title" id="ch10-link-title">或许恋爱？</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">☕</span>
     </a>
 
   </div>
@@ -299,7 +279,6 @@
 
   function saveAndSync(key, value) {
     localStorage.setItem(key, value);
-    // Update all visible references on this page
     document.title = getSaved('book-title', DEFAULT_BOOK);
     document.getElementById('ch1-link-title').textContent = getSaved('ch1-title', DEFAULT_CH1);
     document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
