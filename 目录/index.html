@@ -24,6 +24,7 @@
     --accent8: #c2496a;
     --accent9: #c98a3d;
     --accent10: #7b5aa0;
+    --accent11: #3a7ca5;
     --border: #e5ddd0;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
     --radius: 12px;
@@ -47,6 +48,7 @@
     --accent8: #d4688a;
     --accent9: #d9a05f;
     --accent10: #a084c8;
+    --accent11: #5a9ec2;
     --border: #3a3428;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
@@ -130,6 +132,7 @@
   .toc-item.ch8:hover .toc-title { color: var(--accent8); }
   .toc-item.ch9:hover .toc-title { color: var(--accent9); }
   .toc-item.ch10:hover .toc-title { color: var(--accent10); }
+  .toc-item.ch11:hover .toc-title { color: var(--accent11); }
 
   .toc-item.toc-preface { margin-bottom: 10px; border-bottom: 1px solid var(--border); border-radius: 0; }
   .toc-item.toc-preface:hover { background: transparent; }
@@ -242,6 +245,13 @@
       <span class="toc-icon">☕</span>
     </a>
 
+    <a href="../重启/index.html" class="toc-item ch11">
+      <span class="toc-num">第十一章</span>
+      <span class="toc-title" id="ch11-link-title">重启</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">⏳</span>
+    </a>
+
   </div>
 
   <p class="edit-hint">💡 点击书名即可修改，章节标题会自动同步到各页面</p>
@@ -262,16 +272,12 @@
 
   // === Editable titles system ===
   const DEFAULT_BOOK = '泪莉的小故事';
-  const DEFAULT_CH1 = '卡密的幻影';
-  const DEFAULT_CH2 = '雨夜便利店的归途';
-  const DEFAULT_CH3 = '不知名的恋爱病';
-  const DEFAULT_CH4 = '衣柜与海鸥';
-  const DEFAULT_CH5 = '洗碗池边的倒影';
-  const DEFAULT_CH6 = '名为柚子的女孩';
-  const DEFAULT_CH7 = '不在场证明';
-  const DEFAULT_CH8 = '差几岁';
-  const DEFAULT_CH9 = '裸着这件事';
-  const DEFAULT_CH10 = '或许恋爱？';
+  const DEFAULTS = {
+    ch1: '卡密的幻影', ch2: '雨夜便利店的归途', ch3: '不知名的恋爱病', ch4: '衣柜与海鸥',
+    ch5: '洗碗池边的倒影', ch6: '名为柚子的女孩', ch7: '不在场证明', ch8: '差几岁',
+    ch9: '裸着这件事', ch10: '或许恋爱？', ch11: '重启'
+  };
+  const CHS = Object.keys(DEFAULTS);
 
   function getSaved(key, fallback) {
     return localStorage.getItem(key) || fallback;
@@ -280,16 +286,7 @@
   function saveAndSync(key, value) {
     localStorage.setItem(key, value);
     document.title = getSaved('book-title', DEFAULT_BOOK);
-    document.getElementById('ch1-link-title').textContent = getSaved('ch1-title', DEFAULT_CH1);
-    document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
-    document.getElementById('ch3-link-title').textContent = getSaved('ch3-title', DEFAULT_CH3);
-    document.getElementById('ch4-link-title').textContent = getSaved('ch4-title', DEFAULT_CH4);
-    document.getElementById('ch5-link-title').textContent = getSaved('ch5-title', DEFAULT_CH5);
-    document.getElementById('ch6-link-title').textContent = getSaved('ch6-title', DEFAULT_CH6);
-    document.getElementById('ch7-link-title').textContent = getSaved('ch7-title', DEFAULT_CH7);
-    document.getElementById('ch8-link-title').textContent = getSaved('ch8-title', DEFAULT_CH8);
-    document.getElementById('ch9-link-title').textContent = getSaved('ch9-title', DEFAULT_CH9);
-    document.getElementById('ch10-link-title').textContent = getSaved('ch10-title', DEFAULT_CH10);
+    CHS.forEach(function(c) { var el = document.getElementById(c+'-link-title'); if (el) el.textContent = getSaved(c+'-title', DEFAULTS[c]); });
   }
 
   // 第六章隐藏入口
@@ -304,16 +301,7 @@
 
   // Init
   document.getElementById('book-title').textContent = getSaved('book-title', DEFAULT_BOOK);
-  document.getElementById('ch1-link-title').textContent = getSaved('ch1-title', DEFAULT_CH1);
-  document.getElementById('ch2-link-title').textContent = getSaved('ch2-title', DEFAULT_CH2);
-  document.getElementById('ch3-link-title').textContent = getSaved('ch3-title', DEFAULT_CH3);
-  document.getElementById('ch4-link-title').textContent = getSaved('ch4-title', DEFAULT_CH4);
-  document.getElementById('ch5-link-title').textContent = getSaved('ch5-title', DEFAULT_CH5);
-  document.getElementById('ch6-link-title').textContent = getSaved('ch6-title', DEFAULT_CH6);
-  document.getElementById('ch7-link-title').textContent = getSaved('ch7-title', DEFAULT_CH7);
-  document.getElementById('ch8-link-title').textContent = getSaved('ch8-title', DEFAULT_CH8);
-  document.getElementById('ch9-link-title').textContent = getSaved('ch9-title', DEFAULT_CH9);
-  document.getElementById('ch10-link-title').textContent = getSaved('ch10-title', DEFAULT_CH10);
+  CHS.forEach(function(c) { var el = document.getElementById(c+'-link-title'); if (el) el.textContent = getSaved(c+'-title', DEFAULTS[c]); });
   document.title = getSaved('book-title', DEFAULT_BOOK);
 
   // Book title editable
