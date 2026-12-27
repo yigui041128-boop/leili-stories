@@ -25,6 +25,8 @@
     --accent9: #c98a3d;
     --accent10: #7b5aa0;
     --accent11: #3a7ca5;
+    --accent12: #c2496a;
+    --accent13: #3d8b86;
     --border: #e5ddd0;
     --shadow: 0 1px 3px rgba(44,36,22,0.06), 0 8px 24px rgba(44,36,22,0.04);
     --radius: 12px;
@@ -49,6 +51,8 @@
     --accent9: #d9a05f;
     --accent10: #a084c8;
     --accent11: #5a9ec2;
+    --accent12: #d4688a;
+    --accent13: #5fb0a8;
     --border: #3a3428;
     --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
   }
@@ -133,6 +137,8 @@
   .toc-item.ch9:hover .toc-title { color: var(--accent9); }
   .toc-item.ch10:hover .toc-title { color: var(--accent10); }
   .toc-item.ch11:hover .toc-title { color: var(--accent11); }
+  .toc-item.ch12:hover .toc-title { color: var(--accent12); }
+  .toc-item.ch13:hover .toc-title { color: var(--accent13); }
 
   .toc-item.toc-preface { margin-bottom: 10px; border-bottom: 1px solid var(--border); border-radius: 0; }
   .toc-item.toc-preface:hover { background: transparent; }
@@ -168,88 +174,109 @@
   <div class="divider-line"></div>
 
   <div class="chapter-list">
-    <a href="../前言/index.html" class="toc-item toc-preface">
+    <a href="../00 前言/index.html" class="toc-item toc-preface">
       <span class="toc-num"></span>
       <span class="toc-title">前言</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🍂</span>
     </a>
 
-    <a href="../画画/index.html" class="toc-item ch1">
+    <a href="../玩玩mbti/index.html" class="toc-item toc-preface" style="margin-bottom:10px;">
+      <span class="toc-num">番外</span>
+      <span class="toc-title">咱们</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🫂</span>
+    </a>
+
+    <a href="../01 第一章 画画（卡密的幻影）/index.html" class="toc-item ch1">
       <span class="toc-num">第一章</span>
       <span class="toc-title" id="ch1-link-title">卡密的幻影</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">✏</span>
     </a>
 
-    <a href="../零食/index.html" class="toc-item ch2">
+    <a href="../02 第二章 零食（雨夜便利店的归途）/index.html" class="toc-item ch2">
       <span class="toc-num">第二章</span>
       <span class="toc-title" id="ch2-link-title">雨夜便利店的归途</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🌧</span>
     </a>
 
-    <a href="../恋爱观/index.html" class="toc-item ch3">
+    <a href="../03 第三章 恋爱观（不知名的恋爱病）/index.html" class="toc-item ch3">
       <span class="toc-num">第三章</span>
       <span class="toc-title" id="ch3-link-title">不知名的恋爱病</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">💭</span>
     </a>
 
-    <a href="../自我介绍/index.html" class="toc-item ch4">
+    <a href="../04 第四章 自我介绍（衣柜与海鸥）/index.html" class="toc-item ch4">
       <span class="toc-num">第四章</span>
       <span class="toc-title" id="ch4-link-title">衣柜与海鸥</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🪞</span>
     </a>
 
-    <a href="../堂姐/index.html" class="toc-item ch5">
+    <a href="../05 第五章 堂姐（洗碗池边的倒影）/index.html" class="toc-item ch5">
       <span class="toc-num">第五章</span>
       <span class="toc-title" id="ch5-link-title">洗碗池边的倒影</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🍽</span>
     </a>
 
-    <a href="../朋友——柚子/index.html" class="toc-item ch6">
+    <a href="../06 第六章 朋友——柚子（名为柚子的女孩）/index.html" class="toc-item ch6">
       <span class="toc-num">第六章</span>
       <span class="toc-title" id="ch6-link-title">名为柚子的女孩</span>
       <span class="toc-dots"></span>
       <span class="toc-icon toc-secret" title="✝" onclick="event.preventDefault();event.stopPropagation();promptSecret()">✝</span>
     </a>
 
-    <a href="../大树/index.html" class="toc-item ch7">
+    <a href="../07 第七章 大树（不在场证明）/index.html" class="toc-item ch7">
       <span class="toc-num">第七章</span>
       <span class="toc-title" id="ch7-link-title">不在场证明</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🧠</span>
     </a>
 
-    <a href="../差几岁/index.html" class="toc-item ch8">
+    <a href="../08 第八章 差几岁/index.html" class="toc-item ch8">
       <span class="toc-num">第八章</span>
       <span class="toc-title" id="ch8-link-title">差几岁</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🕊</span>
     </a>
 
-    <a href="../裸着这件事/index.html" class="toc-item ch9">
+    <a href="../09 第九章 裸着这件事/index.html" class="toc-item ch9">
       <span class="toc-num">第九章</span>
       <span class="toc-title" id="ch9-link-title">裸着这件事</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">🌤</span>
     </a>
 
-    <a href="../或许恋爱？/index.html" class="toc-item ch10">
+    <a href="../10 第十章 或许恋爱？/index.html" class="toc-item ch10">
       <span class="toc-num">第十章</span>
       <span class="toc-title" id="ch10-link-title">或许恋爱？</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">☕</span>
     </a>
 
-    <a href="../重启/index.html" class="toc-item ch11">
+    <a href="../11 第十一章 重启/index.html" class="toc-item ch11">
       <span class="toc-num">第十一章</span>
       <span class="toc-title" id="ch11-link-title">重启</span>
       <span class="toc-dots"></span>
       <span class="toc-icon">⏳</span>
+    </a>
+
+    <a href="../12 第十二章 恋爱考察季/index.html" class="toc-item ch12">
+      <span class="toc-num">第十二章</span>
+      <span class="toc-title" id="ch12-link-title">恋爱考察季</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">❄</span>
+    </a>
+
+    <a href="../13 第十三章 小盒子/index.html" class="toc-item ch13">
+      <span class="toc-num">第十三章</span>
+      <span class="toc-title" id="ch13-link-title">小盒子</span>
+      <span class="toc-dots"></span>
+      <span class="toc-icon">🪟</span>
     </a>
 
   </div>
@@ -275,7 +302,7 @@
   const DEFAULTS = {
     ch1: '卡密的幻影', ch2: '雨夜便利店的归途', ch3: '不知名的恋爱病', ch4: '衣柜与海鸥',
     ch5: '洗碗池边的倒影', ch6: '名为柚子的女孩', ch7: '不在场证明', ch8: '差几岁',
-    ch9: '裸着这件事', ch10: '或许恋爱？', ch11: '重启'
+    ch9: '裸着这件事', ch10: '或许恋爱？', ch11: '重启', ch12: '恋爱考察季', ch13: '小盒子'
   };
   const CHS = Object.keys(DEFAULTS);
 
@@ -293,7 +320,7 @@
   function promptSecret() {
     var pw = prompt('✝');
     if (pw === '040813') {
-      window.location.href = '../朋友——柚子/hidden.html';
+      window.location.href = '../06 第六章 朋友——柚子（名为柚子的女孩）/hidden.html';
     } else if (pw !== null && pw !== '') {
       alert('✝');
     }
